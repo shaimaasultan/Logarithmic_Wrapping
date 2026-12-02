@@ -1,0 +1,439 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reciprocal Maps from Complex Powers and Logarithmic Wrapping},pdfauthor={shaimaa said soltan}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Arg}{Arg}
+\DeclareMathOperator{\Log}{Log}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\Z}{\mathbb{Z}}
+\setlength{\emergencystretch}{2em}
+\title{Reciprocal Maps from Complex Powers\\and Logarithmic Wrapping}
+\author{shaimaa said soltan\\[5pt]\small Written and reviewed by GPT}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a positive real input $S$, consider the principal complex power
+$F(S)=[\cos(\ln(1/S))+\ii\sin(\ln(1/S))]^{-\ii}$.
+This expository note derives an exact real formula for $F$, including
+its values at the logarithm's cut. The map agrees with $1/S$ on a
+fundamental interval and repeats under multiplication of its input by
+$\ee^{2\pi}$. Its successive pieces have the form $\ee^{2\pi n}/S$.
+We determine their endpoints, prove the even--odd formulas for inputs
+$k\ee^{n\pi}$, and explain how an integer recording the removed turns
+restores the full reciprocal. An equivalent formulation uses the
+positive real constant $q=(-1)^{\ii}=\ee^{-\pi}$ throughout.
+The construction is a direct application
+of standard complex logarithms and provides an explicit description of
+the information lost when a logarithmic angle is reduced modulo $2\pi$.
+\end{abstract}
+\noindent\textbf{Keywords:} complex powers; principal argument; reciprocal;
+logarithmic periodicity; phase wrapping.
+
+\section{Definition and branch convention}
+Throughout, $S>0$, $\ln S$ is the real natural logarithm, and
+$\ii^2=-1$. We select the argument in the half-open interval
+$(-\pi,\pi]$ and define
+\begin{equation}\label{eq:log}
+ \Log z=\ln|z|+\ii\Arg z,
+ \qquad z^w=\exp(w\Log z)\quad(z\ne0).
+\end{equation}
+In particular, $\Arg(-1)=\pi$ and $\Log(-1)=\ii\pi$.
+This pointwise convention extends the principal logarithm to its
+negative real cut; it does not make the logarithm continuous there.
+The distinction between the analytic branch off the cut and its
+selected boundary value is standard; see \cite[\S4.2(i), (4.2.5)]{nist-def}.
+
+We study
+\begin{equation}\label{eq:F}
+ F(S)=\left[\cos\!\left(\ln\frac1S\right)
+       +\ii\sin\!\left(\ln\frac1S\right)\right]^{-\ii}.
+\end{equation}
+Euler's identity gives the intermediate point
+\begin{equation}\label{eq:z}
+ z(S)=\ee^{-\ii\ln S},\qquad |z(S)|=1,
+ \qquad F(S)=\exp\bigl(-\ii\Log z(S)\bigr).
+\end{equation}
+Thus the logarithm of the input becomes an angle on the unit circle.
+The definitions and exponential identities used here are classical
+\cite[\S4.2(iii)--(iv)]{nist-def}.
+
+The operation in \eqref{eq:F} is exponentiation by $-\ii$.
+Multiplication by $\ii$, in contrast, rotates a complex number through
+$\pi/2$ and preserves its magnitude. The output of \eqref{eq:F}
+will be positive real; its principal angle is zero.
+
+\section{The exact wrapping formula}
+For a real angle $u$, let $W(u)$ denote its unique representative in
+$(-\pi,\pi]$ modulo $2\pi$. An explicit expression is
+\begin{equation}\label{eq:W}
+ W(u)=u-2\pi\left\lceil\frac{u-\pi}{2\pi}\right\rceil.
+\end{equation}
+Define the integer
+\begin{equation}\label{eq:N}
+ N(S)=\left\lfloor\frac{\ln S+\pi}{2\pi}\right\rfloor.
+\end{equation}
+This integer records how many multiples of $2\pi$ must be added
+to $-\ln S$ to obtain the selected angle.
+
+\begin{theorem}\label{thm:main}
+For every $S>0$, with the convention \eqref{eq:log},
+\begin{equation}\label{eq:main}
+ \boxed{F(S)=\exp(W(-\ln S))
+       =\exp(2\pi N(S)-\ln S)
+       =\frac{\ee^{2\pi N(S)}}{S}.}
+\end{equation}
+Consequently, $F(S)$ is real and
+\begin{equation}\label{eq:range}
+ \ee^{-\pi}<F(S)\le\ee^\pi.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $t=\ln S$ and $n=\lfloor(t+\pi)/(2\pi)\rfloor$.
+The definition of the floor gives
+\[
+ (2n-1)\pi\le t<(2n+1)\pi,
+ \qquad -\pi<-t+2\pi n\le\pi.
+\]
+Since $\ee^{-\ii t}=\ee^{\ii(-t+2\pi n)}$, its selected argument is
+$\theta=-t+2\pi n=W(-t)$. Its modulus is one, so
+$\Log z(S)=\ii\theta$. Therefore
+$F(S)=\exp((-\ii)(\ii\theta))=\ee^\theta$.
+The asserted identities and bounds follow.
+\end{proof}
+
+\begin{corollary}\label{cor:pieces}
+For every integer $n$,
+\begin{equation}\label{eq:pieces}
+ \ee^{(2n-1)\pi}\le S<\ee^{(2n+1)\pi}
+ \quad\Longrightarrow\quad
+ F(S)=\frac{\ee^{2\pi n}}{S}.
+\end{equation}
+In particular, $F(S)=1/S$ if and only if
+$\ee^{-\pi}\le S<\ee^\pi$.
+\end{corollary}
+\begin{proof}
+The stated interval is exactly the condition $N(S)=n$.
+Equality with $1/S$ in \eqref{eq:main} requires $N(S)=0$.
+\end{proof}
+
+For inputs $S\ge1$, the first intervals are
+\begin{equation}\label{eq:first}
+ F(S)=\begin{cases}
+  1/S,&1\le S<\ee^\pi,\\[2pt]
+  \ee^{2\pi}/S,&\ee^\pi\le S<\ee^{3\pi},\\[2pt]
+  \ee^{4\pi}/S,&\ee^{3\pi}\le S<\ee^{5\pi},\\
+  \vdots&
+ \end{cases}
+\end{equation}
+There are infinitely many wraps, at the odd logarithmic thresholds
+$S=\ee^{(2n+1)\pi}$. On each open interval between thresholds,
+$F'(S)=-F(S)/S<0$. As $S$ approaches a threshold from below,
+$F(S)$ tends to $\ee^{-\pi}$; at the threshold it takes the value
+$\ee^\pi$ and is right-continuous.
+
+\begin{remark}\label{rem:endpoints}
+With the alternative argument interval $[-\pi,\pi)$, the value at
+each threshold is instead $\ee^{-\pi}$, and the interval endpoints
+in \eqref{eq:pieces} are reversed: left-open and right-closed.
+Away from the thresholds, the two conventions agree.
+The two boundary logarithms of $-1$ are $\pm\ii\pi$
+\cite[(4.4.2)]{nist-special}.
+\end{remark}
+
+\section{Periodicity and the information retained}
+\begin{proposition}\label{prop:fibers}
+For $S>0$ and $m\in\Z$,
+\begin{equation}\label{eq:period}
+ F(S\ee^{2\pi m})=F(S).
+\end{equation}
+More precisely, for positive $S_1,S_2$,
+\begin{equation}\label{eq:fibers}
+ F(S_1)=F(S_2)
+ \quad\Longleftrightarrow\quad
+ S_2/S_1=\ee^{2\pi m}\text{ for some }m\in\Z.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Replacing $\ln S$ by $\ln S+2\pi m$ leaves $z(S)$ unchanged,
+which proves \eqref{eq:period}. Conversely, equality of the outputs
+implies equality of their real logarithms, hence
+$W(-\ln S_1)=W(-\ln S_2)$. The original angles therefore differ
+by $2\pi m$, yielding \eqref{eq:fibers}.
+\end{proof}
+
+In the real variable $t=\ln S$, the function $F(\ee^t)$ is periodic
+with period $2\pi$. This is periodicity in the logarithm, or
+multiplicative periodicity in $S$. The modular quantity is the angle
+$-\ln S$ modulo $2\pi$, rather than the usual real remainder of $S$.
+Also, the complex modulus $|z(S)|$ equals one for every input; it is
+distinct from this modular reduction.
+
+One can describe the information loss through the equivalence relation
+$S_1\sim S_2$ when $S_2/S_1\in\{\ee^{2\pi m}:m\in\Z\}$.
+The map identifies each such class with a unique reciprocal
+representative in $(\ee^{-\pi},\ee^\pi]$. It cannot determine
+the original positive input without an additional integer.
+
+\section{Even and odd exponential inputs}
+For integer $n$, $z(\ee^{n\pi})=(-1)^n$. Using
+$1^{-\ii}=1$ and $(-1)^{-\ii}=\ee^\pi$ under our convention gives
+\begin{equation}\label{eq:parity}
+ \boxed{F(\ee^{n\pi})=
+ \begin{cases}1,&n\text{ even},\\ \ee^\pi,&n\text{ odd}.
+ \end{cases}}
+\end{equation}
+The identities $\ee^{\pm\ii\pi}=-1$ and
+$\ee^{2\pi m\ii}=1$ are standard special values
+\cite[(4.4.5), (4.4.7)]{nist-special}.
+
+A positive coefficient $k$ shifts these formulas.
+\begin{proposition}\label{prop:shift}
+For $k>0$ and $m\in\Z$,
+\begin{align}
+ F(k\ee^{2m\pi})
+ &=\frac{\ee^{2\pi\lfloor(\ln k+\pi)/(2\pi)\rfloor}}{k},
+ \label{eq:evenk}\\
+ F(k\ee^{(2m+1)\pi})
+ &=\frac{\ee^{(2\lfloor\ln k/(2\pi)\rfloor+1)\pi}}{k}.
+ \label{eq:oddk}
+\end{align}
+\end{proposition}
+\begin{proof}
+For the even case, periodicity reduces the input to $k$, and
+\eqref{eq:main} applies. For the odd case,
+\[
+ N(k\ee^{(2m+1)\pi})
+ =m+1+\left\lfloor\frac{\ln k}{2\pi}\right\rfloor.
+\]
+Substitution into \eqref{eq:main} cancels $\ee^{(2m+1)\pi}$
+and gives \eqref{eq:oddk}.
+\end{proof}
+
+In particular, for $k\ge1$ the odd case reads
+\begin{equation}\label{eq:oddkpieces}
+ F(k\ee^{(2m+1)\pi})=
+ \begin{cases}
+ \ee^\pi/k,&1\le k<\ee^{2\pi},\\[2pt]
+ \ee^{3\pi}/k,&\ee^{2\pi}\le k<\ee^{4\pi},\\[2pt]
+ \ee^{5\pi}/k,&\ee^{4\pi}\le k<\ee^{6\pi},\\
+ \vdots&
+ \end{cases}
+\end{equation}
+The thresholds in the coefficient $k$ have shifted, while the
+thresholds in the full input $S$ remain those in \eqref{eq:pieces}.
+
+\section{Equivalent formulation using $(-1)^{\ii}$}
+The selected value of the complex power of $-1$ gives a convenient
+positive real constant:
+\begin{equation}\label{eq:q}
+ \boxed{q=(-1)^{\ii}=\exp(\ii\Log(-1))
+       =\exp(-\pi)\approx0.0432139182638.}
+\end{equation}
+Consequently, $0<q<1$, $\ln q=-\pi$, $\ee^\pi=q^{-1}$,
+and $\ee^{2\pi}=q^{-2}$. In this section $q$ always denotes this
+selected value. Powers of $q$ are ordinary positive-real powers,
+$q^a=\exp(a\ln q)$ for real $a$.
+
+Substituting $\pi=-\ln q$ into Theorem~\ref{thm:main} yields
+\begin{equation}\label{eq:qmain}
+ \boxed{F(S)=\frac{q^{-2N(S)}}{S},\qquad
+ N(S)=\left\lfloor\frac{1-\ln S/\ln q}{2}\right\rfloor.}
+\end{equation}
+The range and general wrap intervals become
+\begin{align}
+ &q<F(S)\le q^{-1},\label{eq:qrange}\\
+ &q^{1-2n}\le S<q^{-1-2n}
+ \quad\Longrightarrow\quad F(S)=\frac{q^{-2n}}{S},
+ \qquad n\in\Z.\label{eq:qintervals}
+\end{align}
+These intervals have the same order as in \eqref{eq:pieces}:
+because $q<1$, increasing the exponent of $q$ decreases its value.
+For $S\ge1$, they read
+\begin{equation}\label{eq:qpieces}
+ F(S)=\begin{cases}
+ 1/S,&1\le S<q^{-1},\\[2pt]
+ q^{-2}/S,&q^{-1}\le S<q^{-3},\\[2pt]
+ q^{-4}/S,&q^{-3}\le S<q^{-5},\\
+ \vdots&
+ \end{cases}
+\end{equation}
+The multiplicative periodicity and the parity pattern are equivalently
+\begin{align}
+ F(Sq^{2m})&=F(S),\qquad m\in\Z,\label{eq:qperiod}\\
+ F(q^{-n})&=\begin{cases}
+ 1,&n\text{ even},\\ q^{-1},&n\text{ odd},
+ \end{cases}\qquad n\in\Z.\label{eq:qparity}
+\end{align}
+
+For completeness, write
+\[
+ A(k)=\left\lfloor\frac{1-\ln k/\ln q}{2}\right\rfloor,
+ \qquad B(k)=\left\lfloor-\frac{\ln k}{2\ln q}\right\rfloor.
+\]
+Proposition~\ref{prop:shift} then takes the form, for $k>0$ and
+$m\in\Z$,
+\begin{align}
+ F(kq^{-2m})&=\frac{q^{-2A(k)}}{k},\label{eq:qevenk}\\
+ F(kq^{-(2m+1)})&=\frac{q^{-(2B(k)+1)}}{k}.\label{eq:qoddk}
+\end{align}
+In particular, for $k\ge1$ the odd case is
+\begin{equation}\label{eq:qoddpieces}
+ F(kq^{-(2m+1)})=\begin{cases}
+ q^{-1}/k,&1\le k<q^{-2},\\[2pt]
+ q^{-3}/k,&q^{-2}\le k<q^{-4},\\[2pt]
+ q^{-5}/k,&q^{-4}\le k<q^{-6},\\
+ \vdots&
+ \end{cases}
+\end{equation}
+For the examples with coefficient $24$, these identities give
+\begin{equation}\label{eq:qexamples}
+ F(24)=F(24q^{-2})=\frac{q^{-2}}{24},
+ \qquad F(24q^{-11})=\frac{q^{-1}}{24}.
+\end{equation}
+Finally, the full reciprocal is recovered by retaining $N(S)$:
+\begin{equation}\label{eq:qrecovery}
+ \boxed{\frac1S=F(S)q^{2N(S)}.}
+\end{equation}
+All formulas in this section are algebraic rewritings of the preceding
+results with the same argument convention. Selecting the alternative
+value $\Log(-1)=-\ii\pi$ would instead give $(-1)^{\ii}=\ee^\pi$;
+that is not the value denoted by $q$ here.
+
+\section{Examples}
+For $x=5,7,11$, take $y=1/x$ and $b=1/\sqrt y=\sqrt x$.
+Then $b^{2\ii}=\ee^{\ii\ln x}$, and since
+$\ln x\in(-\pi,\pi]$, its $(-\ii)$-power equals $x$.
+In the notation above, these are the values $F(1/x)=x$.
+
+The coefficient $24$ lies just above $\ee^\pi\approx23.14069263$.
+It follows that
+\begin{align*}
+ F(24)&=\ee^{2\pi}/24\approx22.31215231,\\
+ F(24\ee^{2\pi})&=F(24),\\
+ F(24\ee^{11\pi})&=\ee^\pi/24\approx0.9641955264.
+\end{align*}
+Thus the first two inputs have the same output, and the odd exponent
+produces a different value. The relevant wrap counts, along with
+additional examples, appear in Table~\ref{tab:examples}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact outputs under $\Arg(-1)=\pi$. Decimal values are rounded.}
+\label{tab:examples}
+\begin{tabular}{@{}lcl r@{}}
+\toprule
+Input $S$ & $N(S)$ & Exact $F(S)$ & Approximation\\
+\midrule
+$1/5$ & $0$ & $5$ & $5.000000000$\\
+$1/11$ & $0$ & $11$ & $11.00000000$\\
+$24$ & $1$ & $\ee^{2\pi}/24$ & $22.31215231$\\
+$24\ee^{2\pi}$ & $2$ & $\ee^{2\pi}/24$ & $22.31215231$\\
+$\ee^{4\pi}$ & $2$ & $1$ & $1.000000000$\\
+$\ee^{11\pi}$ & $6$ & $\ee^\pi$ & $23.14069263$\\
+$24\ee^{11\pi}$ & $6$ & $\ee^\pi/24$ & $0.9641955264$\\
+$\ee^{-\pi}$ & $0$ & $\ee^\pi$ & $23.14069263$\\
+$\ee^\pi$ & $1$ & $\ee^\pi$ & $23.14069263$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Recovering a reciprocal without losing turns}
+If $y=1/x>0$, Theorem~\ref{thm:main} gives
+\begin{equation}\label{eq:recoverx}
+ F(y)=\exp(W(\ln x)).
+\end{equation}
+It equals $x$ exactly when $\ln x\in(-\pi,\pi]$, that is,
+$\ee^{-\pi}<x\le\ee^\pi$. For unrestricted $x>0$,
+the complex point $\ee^{\ii\ln x}$ alone does not specify $x$:
+replacing $x$ by $x\ee^{2\pi m}$ leaves that point unchanged.
+
+The missing information is explicit in the general logarithm.
+For $z=z(S)$, all logarithm values are
+$\Log z+2\pi\ii j$, with $j\in\Z$; compare
+\cite[(4.8.8)]{nist-id}. Accordingly,
+\begin{equation}\label{eq:allpowers}
+ \left\{\exp\bigl[-\ii(\Log z(S)+2\pi\ii j)\bigr]:j\in\Z\right\}
+ =\{F(S)\ee^{2\pi j}:j\in\Z\}.
+\end{equation}
+This set contains the original reciprocal $1/S$, but does not select
+it without a choice of $j$. Taking $j=-N(S)$ gives the exact correction
+\begin{equation}\label{eq:correction}
+ \boxed{\frac1S=F(S)\ee^{-2\pi N(S)}.}
+\end{equation}
+Equivalently, retaining the unwrapped angle $-\ln S$ and using that
+chosen logarithm value yields $\exp(-\ln S)=1/S$ for every $S>0$.
+This explains why combining the exponents in a nested complex power
+without recording the branch can produce an incorrect result.
+
+\section{Evaluation and verification}
+An implementation can work directly with $t=\ln S$:
+\begin{equation}\label{eq:algorithm}
+ n=\left\lfloor\frac{t+\pi}{2\pi}\right\rfloor,
+ \qquad \theta=2\pi n-t,\qquad F(S)=\exp(\theta).
+\end{equation}
+This avoids forming $1/S$ or the potentially large factor
+$\ee^{2\pi n}$. If the input is already specified as $k\ee^{n\pi}$,
+the formulas of Proposition~\ref{prop:shift} avoid constructing that
+large input. Floating-point values close to a threshold require care:
+roundoff can choose the opposite side of the jump. At an exact known
+threshold, the declared convention fixes the answer as $\ee^\pi$.
+For extremely large $|t|$, sufficient precision must also be retained
+when reducing $t$ modulo $2\pi$.
+
+The accompanying verification script compares \eqref{eq:algorithm}
+against direct complex evaluation away from the cut, checks
+multiplicative periodicity and the shifted formulas, and checks
+thresholds using their exact integer indices. These checks supplement
+the proofs; the interval inequalities establish the endpoint values.
+
+\section{Closing observations}
+The map $F$ turns a positive magnitude into a logarithmic angle,
+reduces that angle to one turn, and converts the selected angle back
+to a positive magnitude. Its real output is a reciprocal multiplied
+by an integer power of $\ee^{2\pi}$. The even--odd patterns and
+all further wraps follow from the same floor formula. Recording the
+wrap count restores the full reciprocal; omitting it produces a
+function periodic in the logarithm. These results are elementary
+consequences of standard complex-power definitions, presented here
+as a unified account of this particular construction.
+
+\section*{Writing and review disclosure}
+Written and reviewed by GPT (OpenAI), at the author's request.
+The paper was prepared from the author's questions and numerical
+examples in a mathematical conversation. GPT drafted the exposition,
+checked the derivations and branch conventions, and prepared and ran
+the accompanying numerical verification. The review described here
+is AI-assisted mathematical checking, not external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{nist-def}
+National Institute of Standards and Technology,
+\emph{Digital Library of Mathematical Functions},
+\S4.2, ``Definitions: Logarithm, Exponential, Powers.''
+\url{https://dlmf.nist.gov/4.2}.
+Accessed December 2, 2026.
+\bibitem{nist-special}
+National Institute of Standards and Technology,
+\emph{Digital Library of Mathematical Functions},
+\S4.4, ``Special Values and Limits.''
+\url{https://dlmf.nist.gov/4.4}.
+Accessed December 2, 2026.
+\bibitem{nist-id}
+National Institute of Standards and Technology,
+\emph{Digital Library of Mathematical Functions},
+\S4.8, ``Identities.''
+\url{https://dlmf.nist.gov/4.8}.
+Accessed December 2, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "seed": 20261202,
+  "checks": {
+    "direct_complex_evaluation": 5000,
+    "multiplicative_periodicity": 5000,
+    "reciprocal_recovery": 5000,
+    "even_coefficient_formula": 1000,
+    "odd_coefficient_formula": 1000,
+    "selected_q_value": 1,
+    "q_general_formula": 1000,
+    "q_reciprocal_recovery": 1000,
+    "q_periodicity": 1000,
+    "q_even_coefficient_formula": 1000,
+    "q_odd_coefficient_formula": 1000,
+    "exact_threshold_indices": 201,
+    "left_threshold_limit": 21,
+    "right_threshold_limit": 21,
+    "selected_negative_axis_value": 1,
+    "manuscript_examples": 7
+  },
+  "total_checks": 22252,
+  "maximum_relative_error": 5.693498395209611e-14,
+  "endpoint_convention": "Arg(-1)=pi; Arg in (-pi, pi]"
+}

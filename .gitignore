@@ -1,0 +1,10 @@
+# LaTeX build products
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Local Python caches
+__pycache__/
+*.pyc

@@ -1,2 +1,170 @@
-# Logarithmic_Wrapping
- The construction is a direct application of standard complex logarithms and provides an explicit description of the information lost when a logarithmic angle is reduced modulo 2π.
+# Logarithmic Wrapping
+
+**Reciprocal Maps from Complex Powers and Logarithmic Wrapping**
+
+**Author:** shaimaa said soltan
+
+**Written and reviewed by GPT**
+
+This expository paper studies how complex powers encode a positive magnitude as a logarithmic angle, wrap that angle to one turn, and convert the selected angle back into a positive real number. It derives exact formulas for the wrap intervals, multiplicative periodicity, even/odd exponential inputs, and recovery of the original reciprocal.
+
+[Read the paper (PDF)](reciprocal_wrapping_shaimaa_said_soltan.pdf) · [LaTeX source](reciprocal_wrapping_shaimaa_said_soltan.tex)
+
+## The construction
+
+For a positive real input $S$, define
+
+$$
+F(S)=\left[\cos\!\left(\ln\frac1S\right)+i\sin\!\left(\ln\frac1S\right)\right]^{-i}.
+$$
+
+All complex powers use
+
+$$
+z^w=\exp(w\operatorname{Log}z),\qquad
+\operatorname{Log}z=\ln|z|+i\operatorname{Arg}z,
+\qquad \operatorname{Arg}z\in(-\pi,\pi].
+$$
+
+In particular, $\operatorname{Arg}(-1)=\pi$. This convention fixes the values at the wrap thresholds.
+
+## Exact formula
+
+Let
+
+$$
+N(S)=\left\lfloor\frac{\ln S+\pi}{2\pi}\right\rfloor.
+$$
+
+Then
+
+$$
+\boxed{F(S)=\exp\!\left(2\pi N(S)-\ln S\right)
+=\frac{e^{2\pi N(S)}}{S}},\qquad e^{-\pi}<F(S)\le e^\pi.
+$$
+
+For every integer $n$,
+
+$$
+e^{(2n-1)\pi}\le S<e^{(2n+1)\pi}
+\quad\Longrightarrow\quad F(S)=\frac{e^{2\pi n}}{S}.
+$$
+
+Thus $F(S)=1/S$ exactly on $e^{-\pi}\le S<e^\pi$. Further wraps occur at every odd logarithmic threshold. For $S\ge1$:
+
+$$
+F(S)=\begin{cases}
+1/S,&1\le S<e^\pi,\\[2pt]
+e^{2\pi}/S,&e^\pi\le S<e^{3\pi},\\[2pt]
+e^{4\pi}/S,&e^{3\pi}\le S<e^{5\pi},\\
+\vdots&
+\end{cases}
+$$
+
+## Periodicity and even/odd inputs
+
+For every integer $m$,
+
+$$
+F(Se^{2\pi m})=F(S).
+$$
+
+The function is periodic in $\ln S$, with period $2\pi$. For integer $n$,
+
+$$
+F(e^{n\pi})=\begin{cases}1,&n\text{ even},\\e^\pi,&n\text{ odd}.\end{cases}
+$$
+
+For odd exponential inputs with a coefficient $k\ge1$,
+
+$$
+F\!\left(ke^{(2m+1)\pi}\right)=\begin{cases}
+e^\pi/k,&1\le k<e^{2\pi},\\[2pt]
+e^{3\pi}/k,&e^{2\pi}\le k<e^{4\pi},\\[2pt]
+e^{5\pi}/k,&e^{4\pi}\le k<e^{6\pi},\\
+\vdots&
+\end{cases}
+$$
+
+## Equivalent equations using $(-1)^i$
+
+With the same argument convention, define the positive real constant
+
+$$
+q=(-1)^i=e^{-\pi}\approx0.0432139182638.
+$$
+
+The exact formula becomes
+
+$$
+\boxed{F(S)=\frac{q^{-2N(S)}}{S}},\qquad
+N(S)=\left\lfloor\frac{1-\ln S/\ln q}{2}\right\rfloor.
+$$
+
+The corresponding intervals and periodicity are
+
+$$
+q^{1-2n}\le S<q^{-1-2n}
+\quad\Longrightarrow\quad F(S)=\frac{q^{-2n}}{S},
+\qquad F(Sq^{2m})=F(S).
+$$
+
+The even/odd pattern is
+
+$$
+F(q^{-n})=\begin{cases}1,&n\text{ even},\\q^{-1},&n\text{ odd}.\end{cases}
+$$
+
+Here $q$ is evaluated first as the selected positive real value; its real powers use the ordinary real logarithm. The paper provides the full coefficient formulas in this notation.
+
+## Examples
+
+| Input $S$ | Exact output $F(S)$ | Approximate output |
+| --- | --- | ---: |
+| $1/5$ | $5$ | 5 |
+| $1/11$ | $11$ | 11 |
+| $24$ | $e^{2\pi}/24=q^{-2}/24$ | 22.31215231 |
+| $24e^{2\pi}$ | $e^{2\pi}/24=q^{-2}/24$ | 22.31215231 |
+| $e^{4\pi}$ | $1$ | 1 |
+| $e^{11\pi}$ | $e^\pi=q^{-1}$ | 23.14069263 |
+| $24e^{11\pi}$ | $e^\pi/24=q^{-1}/24$ | 0.9641955264 |
+
+## Recovering the full reciprocal
+
+The unit-circle point loses the integer number of turns. Keeping $N(S)$ restores the original reciprocal:
+
+$$
+\boxed{\frac1S=F(S)e^{-2\pi N(S)}=F(S)q^{2N(S)}}.
+$$
+
+For $y=1/x>0$, the principal value $F(y)$ equals $x$ exactly when $e^{-\pi}<x\le e^\pi$. Retaining the unwrapped angle recovers $x$ for every positive $x$.
+
+## Files and reproducibility
+
+| File | Contents |
+| --- | --- |
+| [Paper PDF](reciprocal_wrapping_shaimaa_said_soltan.pdf) | Formatted manuscript with proofs, examples, and references |
+| [LaTeX source](reciprocal_wrapping_shaimaa_said_soltan.tex) | Editable manuscript |
+| [Verification script](verify_formulas.py) | Reproducible checks using the Python standard library |
+| [Verification results](verification_results.json) | Recorded results of 22,252 passing checks |
+
+Run the checks with Python 3:
+
+```sh
+python verify_formulas.py
+```
+
+Build the paper with a LaTeX distribution providing the packages listed in the source:
+
+```sh
+pdflatex -interaction=nonstopmode -halt-on-error reciprocal_wrapping_shaimaa_said_soltan.tex
+pdflatex -interaction=nonstopmode -halt-on-error reciprocal_wrapping_shaimaa_said_soltan.tex
+```
+
+The verification checks compare the formulas with direct complex evaluation, multiplicative periodicity, coefficient identities, reciprocal recovery, and exact threshold indices. Floating-point evaluation close to a threshold can select the wrong side of the jump; the exact endpoints follow from the stated argument convention and the proofs.
+
+## Mathematical background and credits
+
+The results are elementary consequences of standard complex logarithms and powers, presented as a unified account of this construction. References include the NIST Digital Library of Mathematical Functions: [definitions](https://dlmf.nist.gov/4.2), [special values](https://dlmf.nist.gov/4.4), and [identities](https://dlmf.nist.gov/4.8).
+
+**Author:** shaimaa said soltan. **Written and reviewed by GPT (OpenAI)** at the author's request, from the author's questions and numerical examples. GPT drafted the exposition, checked the derivations and branch conventions, and prepared and ran the numerical verification. This review is AI-assisted mathematical checking, not external peer review.
