@@ -12,132 +12,132 @@ This expository paper studies how complex powers encode a positive magnitude as 
 
 ## The construction
 
-For a positive real input $S$, define
+For a positive real input $`S`$, define
 
-$$
-F(S)=\left[\cos\!\left(\ln\frac1S\right)+i\sin\!\left(\ln\frac1S\right)\right]^{-i}.
-$$
+```math
+F(S)=\left[\cos\left(\ln\frac1S\right)+i\sin\left(\ln\frac1S\right)\right]^{-i}.
+```
 
 All complex powers use
 
-$$
-z^w=\exp(w\operatorname{Log}z),\qquad
-\operatorname{Log}z=\ln|z|+i\operatorname{Arg}z,
-\qquad \operatorname{Arg}z\in(-\pi,\pi].
-$$
+```math
+z^w=\exp(w\mathrm{Log}z),\qquad
+\mathrm{Log}z=\ln|z|+i\mathrm{Arg}z,
+\qquad \mathrm{Arg}z\in(-\pi,\pi].
+```
 
-In particular, $\operatorname{Arg}(-1)=\pi$. This convention fixes the values at the wrap thresholds.
+In particular, $`\mathrm{Arg}(-1)=\pi`$. This convention fixes the values at the wrap thresholds.
 
 ## Exact formula
 
 Let
 
-$$
+```math
 N(S)=\left\lfloor\frac{\ln S+\pi}{2\pi}\right\rfloor.
-$$
+```
 
 Then
 
-$$
-\boxed{F(S)=\exp\!\left(2\pi N(S)-\ln S\right)
-=\frac{e^{2\pi N(S)}}{S}},\qquad e^{-\pi}<F(S)\le e^\pi.
-$$
+```math
+\boxed{F(S)=\exp\left(2\pi N(S)-\ln S\right)
+=\frac{e^{2\pi N(S)}}{S}},\qquad e^{-\pi}\lt F(S)\le e^\pi.
+```
 
-For every integer $n$,
+For every integer $`n`$,
 
-$$
-e^{(2n-1)\pi}\le S<e^{(2n+1)\pi}
+```math
+e^{(2n-1)\pi}\le S\lt e^{(2n+1)\pi}
 \quad\Longrightarrow\quad F(S)=\frac{e^{2\pi n}}{S}.
-$$
+```
 
-Thus $F(S)=1/S$ exactly on $e^{-\pi}\le S<e^\pi$. Further wraps occur at every odd logarithmic threshold. For $S\ge1$:
+Thus $`F(S)=1/S`$ exactly on $`e^{-\pi}\le S\lt e^\pi`$. Further wraps occur at every odd logarithmic threshold. For $`S\ge1`$:
 
-$$
+```math
 F(S)=\begin{cases}
-1/S,&1\le S<e^\pi,\\[2pt]
-e^{2\pi}/S,&e^\pi\le S<e^{3\pi},\\[2pt]
-e^{4\pi}/S,&e^{3\pi}\le S<e^{5\pi},\\
+1/S,&1\le S\lt e^\pi,\\[2pt]
+e^{2\pi}/S,&e^\pi\le S\lt e^{3\pi},\\[2pt]
+e^{4\pi}/S,&e^{3\pi}\le S\lt e^{5\pi},\\[2pt]
 \vdots&
 \end{cases}
-$$
+```
 
 ## Periodicity and even/odd inputs
 
-For every integer $m$,
+For every integer $`m`$,
 
-$$
+```math
 F(Se^{2\pi m})=F(S).
-$$
+```
 
-The function is periodic in $\ln S$, with period $2\pi$. For integer $n$,
+The function is periodic in $`\ln S`$, with period $`2\pi`$. For integer $`n`$,
 
-$$
+```math
 F(e^{n\pi})=\begin{cases}1,&n\text{ even},\\e^\pi,&n\text{ odd}.\end{cases}
-$$
+```
 
-For odd exponential inputs with a coefficient $k\ge1$,
+For odd exponential inputs with a coefficient $`k\ge1`$,
 
-$$
-F\!\left(ke^{(2m+1)\pi}\right)=\begin{cases}
-e^\pi/k,&1\le k<e^{2\pi},\\[2pt]
-e^{3\pi}/k,&e^{2\pi}\le k<e^{4\pi},\\[2pt]
-e^{5\pi}/k,&e^{4\pi}\le k<e^{6\pi},\\
+```math
+F\left(ke^{(2m+1)\pi}\right)=\begin{cases}
+e^\pi/k,&1\le k\lt e^{2\pi},\\[2pt]
+e^{3\pi}/k,&e^{2\pi}\le k\lt e^{4\pi},\\[2pt]
+e^{5\pi}/k,&e^{4\pi}\le k\lt e^{6\pi},\\[2pt]
 \vdots&
 \end{cases}
-$$
+```
 
-## Equivalent equations using $(-1)^i$
+## Equivalent equations using $`(-1)^i`$
 
 With the same argument convention, define the positive real constant
 
-$$
+```math
 q=(-1)^i=e^{-\pi}\approx0.0432139182638.
-$$
+```
 
 The exact formula becomes
 
-$$
+```math
 \boxed{F(S)=\frac{q^{-2N(S)}}{S}},\qquad
 N(S)=\left\lfloor\frac{1-\ln S/\ln q}{2}\right\rfloor.
-$$
+```
 
 The corresponding intervals and periodicity are
 
-$$
-q^{1-2n}\le S<q^{-1-2n}
+```math
+q^{1-2n}\le S\lt q^{-1-2n}
 \quad\Longrightarrow\quad F(S)=\frac{q^{-2n}}{S},
 \qquad F(Sq^{2m})=F(S).
-$$
+```
 
 The even/odd pattern is
 
-$$
+```math
 F(q^{-n})=\begin{cases}1,&n\text{ even},\\q^{-1},&n\text{ odd}.\end{cases}
-$$
+```
 
-Here $q$ is evaluated first as the selected positive real value; its real powers use the ordinary real logarithm. The paper provides the full coefficient formulas in this notation.
+Here $`q`$ is evaluated first as the selected positive real value; its real powers use the ordinary real logarithm. The paper provides the full coefficient formulas in this notation.
 
 ## Examples
 
-| Input $S$ | Exact output $F(S)$ | Approximate output |
+| Input $`S`$ | Exact output $`F(S)`$ | Approximate output |
 | --- | --- | ---: |
-| $1/5$ | $5$ | 5 |
-| $1/11$ | $11$ | 11 |
-| $24$ | $e^{2\pi}/24=q^{-2}/24$ | 22.31215231 |
-| $24e^{2\pi}$ | $e^{2\pi}/24=q^{-2}/24$ | 22.31215231 |
-| $e^{4\pi}$ | $1$ | 1 |
-| $e^{11\pi}$ | $e^\pi=q^{-1}$ | 23.14069263 |
-| $24e^{11\pi}$ | $e^\pi/24=q^{-1}/24$ | 0.9641955264 |
+| $`1/5`$ | $`5`$ | 5 |
+| $`1/11`$ | $`11`$ | 11 |
+| $`24`$ | $`e^{2\pi}/24=q^{-2}/24`$ | 22.31215231 |
+| $`24e^{2\pi}`$ | $`e^{2\pi}/24=q^{-2}/24`$ | 22.31215231 |
+| $`e^{4\pi}`$ | $`1`$ | 1 |
+| $`e^{11\pi}`$ | $`e^\pi=q^{-1}`$ | 23.14069263 |
+| $`24e^{11\pi}`$ | $`e^\pi/24=q^{-1}/24`$ | 0.9641955264 |
 
 ## Recovering the full reciprocal
 
-The unit-circle point loses the integer number of turns. Keeping $N(S)$ restores the original reciprocal:
+The unit-circle point loses the integer number of turns. Keeping $`N(S)`$ restores the original reciprocal:
 
-$$
+```math
 \boxed{\frac1S=F(S)e^{-2\pi N(S)}=F(S)q^{2N(S)}}.
-$$
+```
 
-For $y=1/x>0$, the principal value $F(y)$ equals $x$ exactly when $e^{-\pi}<x\le e^\pi$. Retaining the unwrapped angle recovers $x$ for every positive $x$.
+For $`y=1/x\gt 0`$, the principal value $`F(y)`$ equals $`x`$ exactly when $`e^{-\pi}\lt x\le e^\pi`$. Retaining the unwrapped angle recovers $`x`$ for every positive $`x`$.
 
 ## Files and reproducibility
 
