@@ -212,6 +212,20 @@ for n in range(1, 13):
             w = cmath.exp((-4*(2*k+1-2*n*h)/(3*n*r))*log_third_base)
             check_close(w, principal, 'third_base_principal_successive_root')
 
+for degree in (1, 2, 3, 6, 12):
+    for numerator in range(-501, 502):
+        z = cmath.exp(1j*numerator*math.pi/degree)
+        expected = -1 if numerator%2 else 1
+        check_close(z**degree, expected, 'integer_numerator_parity')
+for numerator in range(-501, 502, 2):
+    z = cmath.exp(1j*numerator*math.pi/6)
+    reduced = cmath.exp(1j*(numerator%12)*math.pi/6)
+    check_close(z, reduced, 'sixth_roots_modulo_twelve')
+for prime in range(2, 1000):
+    if all(prime%divisor for divisor in range(2, math.isqrt(prime)+1)):
+        z = cmath.exp(1j*prime*math.pi/6)
+        check_close(z**6, 1 if prime==2 else -1, 'prime_numerator_case')
+
 report = {'status': 'passed', 'seed': 20261202, 'checks': counts,
           'total_checks': sum(counts.values()),
           'maximum_relative_error': max_error,

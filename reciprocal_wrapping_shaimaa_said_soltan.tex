@@ -504,6 +504,43 @@ Across all three cube roots of $-1$, their square roots are exactly
 the six roots of $-1$ with angles
 $\pi/6,\pi/2,5\pi/6,7\pi/6,3\pi/2,11\pi/6$.
 
+\subsection{Odd numerators and the prime case}
+The six roots just described may be indexed as
+\begin{equation}\label{eq:sixth-odd}
+ w_\ell=\exp\!\left(\frac{\ii(2\ell+1)\pi}{6}\right),
+ \qquad\ell=0,\ldots,5.
+\end{equation}
+The numerator $2\ell+1$ is odd. Primality of the numerator is not
+needed: the relevant property is its parity.
+
+\begin{proposition}\label{prop:odd-numerator}
+For every positive integer $M$ and every integer $t$, define
+$u_{t,M}=\exp(\ii t\pi/M)$. Then
+\begin{equation}\label{eq:integer-numerator}
+ u_{t,M}^{\,M}=\exp(\ii t\pi)=(-1)^t
+ =\begin{cases}-1,&t\text{ odd},\\1,&t\text{ even}.
+ \end{cases}
+\end{equation}
+In particular, for every odd prime $p$,
+\begin{equation}\label{eq:odd-prime}
+ \left[\cos\!\left(\frac{p\pi}{6}\right)
+       +\ii\sin\!\left(\frac{p\pi}{6}\right)\right]^6=-1.
+\end{equation}
+For the even prime $p=2$, the same sixth power equals $1$.
+\end{proposition}
+\begin{proof}
+The integer power multiplies the angle by $M$.
+Euler's formula gives $\exp(\ii t\pi)=(-1)^t$.
+Every prime other than $2$ is odd, yielding the stated prime case.
+\end{proof}
+
+Thus odd composites, such as $t=9$ and $t=15$, satisfy the same
+sixth-power identity. Allowing any odd numerator produces no new
+sixth roots beyond \eqref{eq:sixth-odd}: the value depends only on
+$t$ modulo $12$. Equivalently, extending the index to all integers
+gives $w_{\ell+6}=w_\ell$. For an odd prime $p$, its root corresponds
+to $\ell\equiv(p-1)/2\pmod6$.
+
 \section{The intermediate $-1-\ii$ and a third unit-circle base}
 The unnormalized intermediate $d=-1-\ii$ has magnitude $\sqrt2$.
 Its associated unit-circle base is
@@ -672,6 +709,7 @@ multiplicative periodicity, the shifted formulas, the powers of
 all three normalized bases and the raw intermediate $-1-\ii$,
 the modular root cycles, and the
 successive-root and principal-root formulas, and checks
+the odd-numerator parity identity and its prime case, as well as
 thresholds using their exact integer indices. These checks supplement
 the proofs; the interval inequalities establish the endpoint values.
 

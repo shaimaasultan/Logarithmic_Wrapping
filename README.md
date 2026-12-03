@@ -239,6 +239,31 @@ z_k^{1/r}=a^{4(2k+1-2nh_k)/(nr)}
 
 For example, when $`n=3,k=2,r=2`$, the displayed angle $`5\pi/3`$ wraps to $`-\pi/3`$. The principal square root has angle $`-\pi/6`$ and equals $`b^{-2/9}`$; dividing the unwrapped angle by two instead gives the other square root, with angle $`5\pi/6`$.
 
+## Odd numerators and primes
+
+Taking both square roots of each of the three cube roots of $`-1`$ produces the six roots
+
+```math
+w_\ell=\exp\left(\frac{i(2\ell+1)\pi}{6}\right),
+\qquad\ell=0,\ldots,5,\qquad w_\ell^6=-1.
+```
+
+For every integer $`t`$ and positive integer $`M`$,
+
+```math
+\left[\exp\left(\frac{it\pi}{M}\right)\right]^M
+=e^{it\pi}=(-1)^t.
+```
+
+Therefore, for **every odd prime** $`p`$,
+
+```math
+\left[\cos\left(\frac{p\pi}{6}\right)
+ +i\sin\left(\frac{p\pi}{6}\right)\right]^6=-1.
+```
+
+This holds for every odd integer, including composites such as 9 and 15. The prime $`2`$ is the exception: the corresponding sixth power equals $`1`$. The value depends only on the numerator modulo $`12`$, so larger odd numerators repeat the same six roots; primality is not required.
+
 ## The intermediate -1-i and the third base
 
 The raw value $`d=-1-i`$ has magnitude $`\sqrt2`$. Its unit-circle form is
@@ -323,7 +348,7 @@ For $`y=1/x\gt 0`$, the principal value $`F(y)`$ equals $`x`$ exactly when $`e^{
 | [Paper PDF](reciprocal_wrapping_shaimaa_said_soltan.pdf) | Formatted manuscript with proofs, examples, and references |
 | [LaTeX source](reciprocal_wrapping_shaimaa_said_soltan.tex) | Editable manuscript |
 | [Verification script](verify_formulas.py) | Reproducible checks using the Python standard library |
-| [Verification results](verification_results.json) | Recorded results of 55,332 passing checks |
+| [Verification results](verification_results.json) | Recorded results of 61,017 passing checks |
 
 Run the checks with Python 3:
 
@@ -338,7 +363,7 @@ pdflatex -interaction=nonstopmode -halt-on-error reciprocal_wrapping_shaimaa_sai
 pdflatex -interaction=nonstopmode -halt-on-error reciprocal_wrapping_shaimaa_said_soltan.tex
 ```
 
-The verification checks compare the formulas with direct complex evaluation, multiplicative periodicity, coefficient identities, reciprocal recovery, and exact threshold indices. They also check all three normalized bases, the raw intermediate $`-1-i`$, modular-angle root cycles for degrees 1 through 40, and successive roots and principal-root selection for $`1\le n\le12`$ and $`1\le r\le8`$. Floating-point evaluation close to a threshold can select the wrong side of the jump; the exact endpoints follow from the stated argument convention and the proofs.
+The verification checks compare the formulas with direct complex evaluation, multiplicative periodicity, coefficient identities, reciprocal recovery, and exact threshold indices. They also check all three normalized bases, the raw intermediate $`-1-i`$, modular-angle root cycles for degrees 1 through 40, and successive roots and principal-root selection for $`1\le n\le12`$ and $`1\le r\le8`$. Additional checks cover integer-numerator parity, repetition modulo 12, and all primes below 1,000, including the exception 2. Floating-point evaluation close to a threshold can select the wrong side of the jump; the exact endpoints follow from the stated argument convention and the proofs.
 
 ## Mathematical background and credits
 
