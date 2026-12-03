@@ -241,6 +241,30 @@ for index in range(-1000, 1001):
 check_close(cmath.exp(13j*math.pi/6), complex(math.sqrt(3)/2, 0.5),
             'sixth_root_index_six_example')
 
+fourth_base = complex(1, -1)/math.sqrt(2)
+log_fourth_base = cmath.log(fourth_base)
+check_close(cmath.exp((4j/math.pi)*log_fourth_base), math.e,
+            'negative_angle_base_e')
+for index in range(-1000, 1001):
+    residue = index%6
+    if residue not in (1, 5):
+        continue
+    w = cmath.exp(1j*(2*index+1)*math.pi/6)
+    if residue == 1:
+        expected, exponent, recovery_exponent = 1j, -2, -2j/math.pi
+    else:
+        expected = complex(math.sqrt(3)/2, -0.5)
+        exponent, recovery_exponent = 2/3, 6j/math.pi
+    check_close(w, expected, 'index_residue_trigonometric_cases')
+    check_close(cmath.exp(exponent*log_fourth_base), expected,
+                'index_residue_common_base')
+    check_close(cmath.exp(recovery_exponent*cmath.log(w)), math.e,
+                'index_residue_recovery_of_e')
+for prime in range(5, 1000):
+    if all(prime%divisor for divisor in range(2, math.isqrt(prime)+1)):
+        assert prime%6 in (1, 5)
+        counts['prime_index_residue_classes'] = counts.get('prime_index_residue_classes', 0)+1
+
 report = {'status': 'passed', 'seed': 20261202, 'checks': counts,
           'total_checks': sum(counts.values()),
           'maximum_relative_error': max_error,

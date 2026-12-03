@@ -572,6 +572,71 @@ so
  =\frac{\sqrt3}{2}+\frac{\ii}{2}.
 \end{equation}
 
+\subsection{Prime indices and the residues $1$ and $5$ modulo $6$}
+If the index $\ell$ is prime and $\ell>3$, then
+\begin{equation}\label{eq:prime-index-residues}
+ \ell\equiv1\text{ or }5\pmod6.
+\end{equation}
+Indeed, the other four residue classes are divisible by $2$ or $3$.
+This is a necessary condition for primes greater than $3$, not a
+sufficient one: composite indices can also belong to these classes.
+The primes $2$ and $3$ are outside this two-case statement.
+
+Here primality refers to the index $\ell$, whereas
+Proposition~\ref{prop:odd-numerator} concerns the numerator
+$2\ell+1$. These are different conditions; for example, the prime
+index $\ell=7$ has composite numerator $15$.
+
+For any integer index in either of the two classes,
+\eqref{eq:sixth-modular} gives
+\begin{equation}\label{eq:prime-index-trig}
+ \boxed{w_\ell=\begin{cases}
+ \cos(\pi/2)+\ii\sin(\pi/2)=\ii,
+       &\ell\equiv1\pmod6,\\[3pt]
+ \cos(11\pi/6)+\ii\sin(11\pi/6)
+       =\sqrt3/2-\ii/2,&\ell\equiv5\pmod6.
+ \end{cases}}
+\end{equation}
+The second value is $w_5=\exp(-\ii\pi/6)$: its displayed angle
+$11\pi/6$ wraps to the principal angle $-\pi/6$.
+
+To express these values with a common square-root-of-two base, set
+\begin{equation}\label{eq:aminus}
+ a_- =\frac{1-\ii}{\sqrt2}
+     =\cos(-\pi/4)+\ii\sin(-\pi/4)
+     =\overline a=a^{-1},\qquad \Log a_-=-\frac{\ii\pi}{4}.
+\end{equation}
+Direct evaluation then yields
+\begin{equation}\label{eq:aminus-e}
+ \ee=a_-^{4\ii/\pi},\qquad
+ w_1=a_-^{-2}=\ii,\qquad
+ w_5=a_-^{2/3}=\frac{\sqrt3}{2}-\frac{\ii}{2}.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:prime-index-base}
+ w_\ell=\begin{cases}
+ a_-^{-2},&\ell\equiv1\pmod6,\\[2pt]
+ a_-^{2/3},&\ell\equiv5\pmod6.
+ \end{cases}
+\end{equation}
+
+Both cases recover the same positive real constant $\ee$ through
+principal complex powers:
+\begin{equation}\label{eq:prime-index-recovery}
+ \boxed{\begin{aligned}
+ [\cos(\pi/2)+\ii\sin(\pi/2)]^{-2\ii/\pi}
+   &=\ee,&&\ell\equiv1\pmod6,\\[4pt]
+ [\cos(11\pi/6)+\ii\sin(11\pi/6)]^{6\ii/\pi}
+   &=\ee,&&\ell\equiv5\pmod6.
+ \end{aligned}}
+\end{equation}
+To verify this without combining nested powers, use
+$\Log w_1=\ii\pi/2$ and $\Log w_5=-\ii\pi/6$. Their products
+with $-2\ii/\pi$ and $6\ii/\pi$, respectively, are both $1$.
+Thus \eqref{eq:prime-index-recovery} follows directly from
+\eqref{eq:log}. These formulas apply to composite indices in the
+same residue classes as well as to every prime index greater than $3$.
+
 \section{The intermediate $-1-\ii$ and a third unit-circle base}
 The unnormalized intermediate $d=-1-\ii$ has magnitude $\sqrt2$.
 Its associated unit-circle base is
@@ -740,7 +805,8 @@ multiplicative periodicity, the shifted formulas, the powers of
 all three normalized bases and the raw intermediate $-1-\ii$,
 the modular root cycles, and the
 successive-root and principal-root formulas, and checks
-the odd-numerator parity identity and its prime case, as well as
+the odd-numerator parity identity, prime-index residue cases and
+their recovery of $\ee$, as well as
 thresholds using their exact integer indices. These checks supplement
 the proofs; the interval inequalities establish the endpoint values.
 

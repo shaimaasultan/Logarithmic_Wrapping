@@ -289,6 +289,48 @@ w_6=e^{13\pi i/6}=e^{\pi i/6}=w_0
 =\frac{\sqrt3}{2}+\frac{i}{2}.
 ```
 
+### Prime indices: the two cases modulo 6
+
+Every prime index $`\ell\gt3`$ is congruent to **1 or 5 modulo 6**. Composites can also have these residues; the condition alone does not establish primality. The primes 2 and 3 are separate cases. Primality of the index $`\ell`$ differs from primality of the numerator $`2\ell+1`$: for example, $`\ell=7`$ gives numerator 15.
+
+For any index in these two residue classes,
+
+```math
+w_\ell=\begin{cases}
+\cos(\pi/2)+i\sin(\pi/2)=i,&\ell\equiv1\pmod6,\\[4pt]
+\cos(11\pi/6)+i\sin(11\pi/6)=\sqrt3/2-i/2,&\ell\equiv5\pmod6.
+\end{cases}
+```
+
+Define a common base
+
+```math
+a_- =\frac{1-i}{\sqrt2},\qquad \mathrm{Log}a_-=-\frac{i\pi}{4},
+\qquad e=a_-^{4i/\pi}.
+```
+
+Then the two values are
+
+```math
+w_\ell=\begin{cases}
+a_-^{-2}=i,&\ell\equiv1\pmod6,\\[3pt]
+a_-^{2/3}=\sqrt3/2-i/2,&\ell\equiv5\pmod6.
+\end{cases}
+```
+
+Each recovers $`e`$ using its principal logarithm:
+
+```math
+\begin{aligned}
+[\cos(\pi/2)+i\sin(\pi/2)]^{-2i/\pi}
+ &=e,&&\ell\equiv1\pmod6,\\[4pt]
+[\cos(11\pi/6)+i\sin(11\pi/6)]^{6i/\pi}
+ &=e,&&\ell\equiv5\pmod6.
+\end{aligned}
+```
+
+In the second case, the principal logarithm uses $`-\pi/6`$, the wrapped form of $`11\pi/6`$. Both formulas hold for composites in the same residue classes as well as for primes greater than 3.
+
 ## The intermediate -1-i and the third base
 
 The raw value $`d=-1-i`$ has magnitude $`\sqrt2`$. Its unit-circle form is
@@ -373,7 +415,7 @@ For $`y=1/x\gt 0`$, the principal value $`F(y)`$ equals $`x`$ exactly when $`e^{
 | [Paper PDF](reciprocal_wrapping_shaimaa_said_soltan.pdf) | Formatted manuscript with proofs, examples, and references |
 | [LaTeX source](reciprocal_wrapping_shaimaa_said_soltan.tex) | Editable manuscript |
 | [Verification script](verify_formulas.py) | Reproducible checks using the Python standard library |
-| [Verification results](verification_results.json) | Recorded results of 69,022 passing checks |
+| [Verification results](verification_results.json) | Recorded results of 71,187 passing checks |
 
 Run the checks with Python 3:
 

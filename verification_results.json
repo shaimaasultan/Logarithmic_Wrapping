@@ -64,9 +64,14 @@
     "sixth_root_modular_numerator_form": 2001,
     "sixth_root_modular_index_form": 2001,
     "sixth_root_index_period_six": 2001,
-    "sixth_root_index_six_example": 1
+    "sixth_root_index_six_example": 1,
+    "negative_angle_base_e": 1,
+    "index_residue_trigonometric_cases": 666,
+    "index_residue_common_base": 666,
+    "index_residue_recovery_of_e": 666,
+    "prime_index_residue_classes": 166
   },
-  "total_checks": 69022,
+  "total_checks": 71187,
   "maximum_relative_error": 4.3776099492331593e-13,
   "endpoint_convention": "Arg(-1)=pi; Arg in (-pi, pi]"
 }
