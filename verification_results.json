@@ -96,9 +96,20 @@
     "all_six_classes_signed_exponent": 2001,
     "all_six_classes_d_minus": 2001,
     "all_six_classes_c": 2001,
-    "all_six_classes_step_pi_over_three": 2001
+    "all_six_classes_step_pi_over_three": 2001,
+    "combined_scaling_direct_complex": 1000,
+    "combined_scaling_original_F": 1000,
+    "combined_scaling_angle_period": 1000,
+    "combined_scaling_scale_period": 1000,
+    "combined_scaling_24_exact": 6,
+    "combined_scaling_24_rounded_table": 6,
+    "combined_scaling_exact_threshold_indices": 126,
+    "combined_scaling_left_threshold_limit": 126,
+    "combined_scaling_right_threshold_limit": 126,
+    "combined_scaling_unshifted_24": 1,
+    "combined_scaling_class_five_angle_representatives": 1
   },
-  "total_checks": 85381,
+  "total_checks": 89773,
   "maximum_relative_error": 4.983181607687366e-13,
   "endpoint_convention": "Arg(-1)=pi; Arg in (-pi, pi]"
 }

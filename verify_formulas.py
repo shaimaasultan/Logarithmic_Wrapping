@@ -324,6 +324,53 @@ for index in range(-1000, 1001):
     next_value = cmath.exp(1j*(2*(index+1)+1)*math.pi/6)
     check_close(common_u**2*original, next_value, 'all_six_classes_step_pi_over_three')
 
+def scaled_log(theta, log_scale):
+    wrap_count = math.floor((log_scale-theta+math.pi)/TAU)
+    return math.exp(theta-log_scale+TAU*wrap_count), wrap_count
+
+for _ in range(1000):
+    theta = rng.uniform(-20*math.pi, 20*math.pi)
+    log_scale = rng.uniform(-100, 100)
+    value, count = scaled_log(theta, log_scale)
+    z = cmath.exp(1j*(theta-log_scale))
+    check_close(value, cmath.exp(-1j*cmath.log(z)), 'combined_scaling_direct_complex')
+    check_close(value, f_log(log_scale-theta), 'combined_scaling_original_F')
+    turns = rng.randint(-10, 10)
+    check_close(scaled_log(theta+TAU*turns, log_scale)[0], value,
+                'combined_scaling_angle_period')
+    check_close(scaled_log(theta, log_scale+TAU*turns)[0], value,
+                'combined_scaling_scale_period')
+
+scale_24_values = (0.0703371581,0.2004365575,0.5711748195,
+                   1.6276505568,4.6382407704,13.2173809387)
+for residue, rounded in enumerate(scale_24_values):
+    theta = (2*residue+1)*math.pi/6
+    value, count = scaled_log(theta, math.log(24))
+    assert count == 0
+    check_close(value, math.exp(theta)/24, 'combined_scaling_24_exact')
+    assert abs(value-rounded) < 5.1e-11
+    counts['combined_scaling_24_rounded_table'] = counts.get('combined_scaling_24_rounded_table',0)+1
+    for m in range(-10, 11):
+        # Exact multiples of pi, including the angle offset.
+        theta_over_pi = Fraction(2*residue+1,6)
+        boundary_over_pi = theta_over_pi+2*m+1
+        selected_count = math.floor((boundary_over_pi-theta_over_pi+1)/2)
+        assert selected_count == m+1
+        assert theta_over_pi-boundary_over_pi+2*selected_count == 1
+        counts['combined_scaling_exact_threshold_indices'] = counts.get('combined_scaling_exact_threshold_indices',0)+1
+        boundary = float(boundary_over_pi)*math.pi
+        eps = 1e-7
+        check_close(scaled_log(theta,boundary-eps)[0], math.exp(-math.pi+eps),
+                    'combined_scaling_left_threshold_limit')
+        check_close(scaled_log(theta,boundary+eps)[0], math.exp(math.pi-eps),
+                    'combined_scaling_right_threshold_limit')
+check_close(scaled_log(0,math.log(24))[0], math.exp(TAU)/24,
+            'combined_scaling_unshifted_24')
+check_close(scaled_log(-math.pi/6,math.log(24))[0],
+            scaled_log(11*math.pi/6,math.log(24))[0],
+            'combined_scaling_class_five_angle_representatives')
+assert scaled_log(-math.pi/6,math.log(24))[1] == 1
+
 report = {'status': 'passed', 'seed': 20261202, 'checks': counts,
           'total_checks': sum(counts.values()),
           'maximum_relative_error': max_error,

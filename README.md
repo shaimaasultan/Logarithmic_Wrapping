@@ -487,6 +487,72 @@ B^{-1}=u=d_-^{-2/3}=c^{-2/9}.
 
 More generally, $`w_\ell^{-1}=w_{5-\ell}`$, with indices reduced modulo 6. Inversion exchanges the odd and even residue indices.
 
+## Combining the six-class cycle with input scaling
+
+For an initial angle $`\theta`$ and a positive scale $`k`$, scale the positive input **inside the logarithm**:
+
+```math
+S_\theta(k)=ke^{-\theta},\qquad
+Z_\theta(k)=\exp(i(\theta-\ln k)),\qquad |Z_\theta(k)|=1.
+```
+
+The principal $`(-i)`$-power gives a positive output:
+
+```math
+G(k;\theta)=Z_\theta(k)^{-i}
+=F(ke^{-\theta})
+=\frac{e^{\theta+2\pi N(k;\theta)}}{k},\qquad
+N(k;\theta)=\left\lfloor\frac{\ln k-\theta+\pi}{2\pi}\right\rfloor.
+```
+
+For the six classes, substitute
+
+```math
+\theta_\ell=\frac\pi6\bigl(2(\ell\bmod6)+1\bigr),\qquad
+G_\ell(k):=G(k;\theta_\ell),\qquad
+N_\ell(k):=N(k;\theta_\ell).
+```
+
+Then $`Z_{\theta_\ell}(k)=w_\ell k^{-i}`$ and
+
+```math
+G_\ell(k)=\frac{e^{\theta_\ell+2\pi N_\ell(k)}}{k},\qquad
+N_\ell(k)=\left\lfloor\frac{\ln k-\theta_\ell+\pi}{2\pi}\right\rfloor.
+```
+
+At scale 1, the complex point is $`w_\ell`$; after the $`(-i)`$-power, the positive output is $`w_\ell^{-i}`$. Scaling this input differs from multiplying the complex point's magnitude by $`k`$.
+
+The complete wrap rule is
+
+```math
+e^{\theta+(2m-1)\pi}\le k\lt e^{\theta+(2m+1)\pi}
+\quad\Longrightarrow\quad
+G(k;\theta)=\frac{e^{\theta+2\pi m}}{k}.
+```
+
+Thus the thresholds depend on **both scale and initial angle**. Multiplying $`k`$ by $`e^{2\pi j}`$, or adding $`2\pi j`$ to $`\theta`$, leaves the output unchanged for integer $`j`$. Also, $`G_{\ell+6}(k)=G_\ell(k)`$.
+
+### The scale 24
+
+For the unshifted angle $`\theta=0`$, the earlier example is
+
+```math
+G(24;0)=F(24)=\frac{e^{2\pi}}{24}\approx22.31215231.
+```
+
+This zero-angle comparison is distinct from class index $`\ell=0`$, whose angle is $`\pi/6`$. For all six canonical representatives, $`N_\ell(24)=0`$ and $`G_\ell(24)=e^{\theta_\ell}/24`$:
+
+| $`\ell\bmod6`$ | Initial angle | Approximate $`G_\ell(24)`$ |
+| ---: | --- | ---: |
+| 0 | $`\pi/6`$ | 0.0703371581 |
+| 1 | $`\pi/2`$ | 0.2004365575 |
+| 2 | $`5\pi/6`$ | 0.5711748195 |
+| 3 | $`7\pi/6`$ | 1.6276505568 |
+| 4 | $`3\pi/2`$ | 4.6382407704 |
+| 5 | $`11\pi/6`$ | 13.2173809387 |
+
+Using $`-\pi/6`$ instead of $`11\pi/6`$ in class 5 changes the wrap count from 0 to 1 at scale 24, producing the same output. **24 is an example scale; it is not a universal wrap threshold.**
+
 ## Examples
 
 | Input $`S`$ | Exact output $`F(S)`$ | Approximate output |
@@ -516,7 +582,7 @@ For $`y=1/x\gt 0`$, the principal value $`F(y)`$ equals $`x`$ exactly when $`e^{
 | [Paper PDF](reciprocal_wrapping_shaimaa_said_soltan.pdf) | Formatted manuscript with proofs, examples, and references |
 | [LaTeX source](reciprocal_wrapping_shaimaa_said_soltan.tex) | Editable manuscript |
 | [Verification script](verify_formulas.py) | Reproducible checks using the Python standard library |
-| [Verification results](verification_results.json) | Recorded results of 85,381 passing checks |
+| [Verification results](verification_results.json) | Recorded results of 89,773 passing checks |
 
 Run the checks with Python 3:
 

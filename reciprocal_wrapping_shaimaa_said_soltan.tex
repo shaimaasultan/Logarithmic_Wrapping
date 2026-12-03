@@ -872,6 +872,124 @@ These formulas use the full logarithm of $d$. Substituting $d$
 for $c$ while keeping the simple imaginary exponents would introduce
 an additional phase from $\ln|d|$ and would not yield the same map.
 
+\section{Combining the six-class cycle with input scaling}
+Scaling a positive input inside the logarithm changes its phase.
+To combine this operation with an initial angle $\theta\in\mathbb R$,
+let $k>0$ and define
+\begin{equation}\label{eq:scaled-input-phase}
+ S_\theta(k)=k\ee^{-\theta},\qquad
+ Z_\theta(k)=\exp\bigl(\ii(\theta-\ln k)\bigr).
+\end{equation}
+Then $Z_\theta(k)=\exp(-\ii\ln S_\theta(k))$ is a unit-circle
+point. The scale acts on the original positive input, while
+$|Z_\theta(k)|=1$ for all $k$. This differs from multiplying a
+complex point's magnitude by $k$.
+
+\begin{theorem}\label{thm:combined-scaling}
+With the convention \eqref{eq:log}, define
+\begin{equation}\label{eq:scaled-wrap-count}
+ N(k;\theta)=\left\lfloor
+                \frac{\ln k-\theta+\pi}{2\pi}\right\rfloor.
+\end{equation}
+The principal $(-\ii)$-power of $Z_\theta(k)$ is
+\begin{equation}\label{eq:scaled-general}
+ \boxed{G(k;\theta):=Z_\theta(k)^{-\ii}
+ =\exp\bigl(W(\theta-\ln k)\bigr)
+ =\frac{\ee^{\theta+2\pi N(k;\theta)}}{k}.}
+\end{equation}
+It satisfies
+\begin{equation}\label{eq:scaled-F-relation}
+ G(k;\theta)=F(k\ee^{-\theta}),\qquad
+ \ee^{-\pi}<G(k;\theta)\le\ee^\pi.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{thm:main} to $S=k\ee^{-\theta}$.
+Since $\ln S=\ln k-\theta$, its wrap count is $N(k;\theta)$,
+and its wrapped angle is $\theta-\ln k+2\pi N(k;\theta)$.
+This proves all the stated formulas.
+\end{proof}
+
+For the six-class construction, put
+\begin{equation}\label{eq:scaled-six-class}
+ \theta_\ell=\frac\pi6\bigl(2(\ell\bmod6)+1\bigr),\qquad
+ G_\ell(k):=G(k;\theta_\ell),\qquad
+ N_\ell(k):=N(k;\theta_\ell).
+\end{equation}
+Thus $w_\ell=\exp(\ii\theta_\ell)$ and
+\begin{equation}\label{eq:scaled-six-combined}
+ Z_{\theta_\ell}(k)=w_\ell k^{-\ii},\qquad
+ \boxed{G_\ell(k)=\frac{\ee^{\theta_\ell+2\pi N_\ell(k)}}{k},
+ \quad N_\ell(k)=\left\lfloor
+                   \frac{\ln k-\theta_\ell+\pi}{2\pi}
+                 \right\rfloor.}
+\end{equation}
+Here $k^{-\ii}=\exp(-\ii\ln k)$ uses the real logarithm of $k$.
+At $k=1$, the phase point is $Z_{\theta_\ell}(1)=w_\ell$;
+the transformed output is $G_\ell(1)=w_\ell^{-\ii}$.
+They are different stages of the construction.
+
+For any integer $m$, the complete interval rule is
+\begin{equation}\label{eq:scaled-intervals}
+ \ee^{\theta+(2m-1)\pi}\le k<\ee^{\theta+(2m+1)\pi}
+ \quad\Longrightarrow\quad
+ G(k;\theta)=\frac{\ee^{\theta+2\pi m}}{k}.
+\end{equation}
+Consequently, the wrap thresholds depend on the initial angle.
+They occur at $k=\ee^{\theta+(2m+1)\pi}$, rather than at a
+universal scale of $24$. The endpoint convention remains
+left-closed and right-open as in \eqref{eq:pieces}.
+Periodicity is preserved in both parameters:
+\begin{equation}\label{eq:scaled-periodicity}
+ G(k\ee^{2\pi j};\theta)=G(k;\theta),\qquad
+ G(k;\theta+2\pi j)=G(k;\theta),\qquad
+ G_{\ell+6}(k)=G_\ell(k),\qquad j\in\Z.
+\end{equation}
+In the second identity, increasing $\theta$ by $2\pi j$
+decreases $N(k;\theta)$ by $j$, so the output is unchanged.
+
+\subsection{The scale $k=24$}
+For the unshifted angle $\theta=0$, which is a comparison case
+outside the six odd-angle points, the original example is recovered:
+\begin{equation}\label{eq:scaled-24-unshifted}
+ G(24;0)=F(24)=\frac{\ee^{2\pi}}{24}
+ \approx22.31215231,\qquad N(24;0)=1.
+\end{equation}
+The angle $\theta=0$ is distinct from the class index $\ell=0$,
+whose initial angle is $\pi/6$.
+For the six representatives $\theta_\ell\in\{
+\pi/6,3\pi/6,5\pi/6,7\pi/6,9\pi/6,11\pi/6\}$, instead,
+\begin{equation}\label{eq:scaled-24-six}
+ N_\ell(24)=0,\qquad G_\ell(24)=\frac{\ee^{\theta_\ell}}{24}.
+\end{equation}
+Indeed, each $\theta_\ell-\ln24$ already lies in $(-\pi,\pi]$.
+Table~\ref{tab:scaled-24} records the six resulting positive outputs.
+
+\begin{table}[htbp]
+\centering
+\caption{The six-class construction at input scale $24$.
+All values shown have $N_\ell(24)=0$ and are rounded.}
+\label{tab:scaled-24}
+\begin{tabular}{@{}cccr@{}}
+\toprule
+$\ell\bmod6$ & $\theta_\ell$ & Exact $G_\ell(24)$ & Approximation\\
+\midrule
+$0$ & $\pi/6$ & $\ee^{\pi/6}/24$ & $0.0703371581$\\
+$1$ & $\pi/2$ & $\ee^{\pi/2}/24$ & $0.2004365575$\\
+$2$ & $5\pi/6$ & $\ee^{5\pi/6}/24$ & $0.5711748195$\\
+$3$ & $7\pi/6$ & $\ee^{7\pi/6}/24$ & $1.6276505568$\\
+$4$ & $3\pi/2$ & $\ee^{3\pi/2}/24$ & $4.6382407704$\\
+$5$ & $11\pi/6$ & $\ee^{11\pi/6}/24$ & $13.2173809387$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, class $5$ can also be represented by $\theta=-\pi/6$.
+With that representative $N(24;-\pi/6)=1$, and the same output is
+$\ee^{-\pi/6+2\pi}/24=\ee^{11\pi/6}/24$.
+The representative angle and wrap count change together; the
+transformed value does not.
+
 \section{Examples}
 For $x=5,7,11$, take $y=1/x$ and $v=1/\sqrt y=\sqrt x$.
 Then $v^{2\ii}=\ee^{\ii\ln x}$, and since
@@ -963,6 +1081,8 @@ the odd-numerator parity identity, prime-index residue cases and
 their recovery of $\ee$, the common $\pi/6$ representation, cubic
 index parity and reciprocal relations, all six residue-class
 representations and their $\pi/3$ steps, as well as
+the combined phase-and-scale formula, its periodicities and
+angle-dependent thresholds, and
 thresholds using their exact integer indices. These checks supplement
 the proofs; the interval inequalities establish the endpoint values.
 
