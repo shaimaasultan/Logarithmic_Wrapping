@@ -97,6 +97,34 @@ examples = [
 for t, expected in examples:
     check_close(f_log(t), expected, 'manuscript_examples')
 
+base = complex(1, 1)/math.sqrt(2)
+logbase = cmath.log(base)
+check_close(cmath.exp((-4j/math.pi)*logbase), math.e, 'sqrt2_base_e')
+check_close(cmath.exp(4j*logbase), q, 'sqrt2_base_q')
+check_close(cmath.exp((4j/(3*math.pi))*logbase), math.exp(-1/3),
+            'sqrt2_exponent_sign_example')
+for _ in range(1000):
+    r = rng.uniform(-100, 100)
+    check_close(cmath.exp((-4j*r/math.pi)*logbase), math.exp(r),
+                'sqrt2_real_exponential')
+    t = rng.uniform(-100, 100)
+    n = math.floor((t+math.pi)/TAU)
+    value = cmath.exp(-8j*n*logbase)/math.exp(t)
+    check_close(value, direct(t), 'sqrt2_wrapping')
+    check_close(value*cmath.exp(8j*n*logbase), math.exp(-t),
+                'sqrt2_reciprocal_recovery')
+for n in range(1, 41):
+    eta = cmath.exp((4/n)*logbase)
+    omega = cmath.exp((8/n)*logbase)
+    check_close(eta**n, -1, 'modular_initial_root')
+    check_close(omega**n, 1, 'modular_unity_cycle')
+    for k in range(n):
+        root = cmath.exp((4*(2*k+1)/n)*logbase)
+        check_close(root**n, -1, 'modular_roots_of_minus_one')
+        check_close(root, eta*omega**k, 'modular_root_spacing')
+        next_root = cmath.exp((4*(2*((k+1)%n)+1)/n)*logbase)
+        check_close(root*omega, next_root, 'modular_cycle_step')
+
 report = {'status': 'passed', 'seed': 20261202, 'checks': counts,
           'total_checks': sum(counts.values()),
           'maximum_relative_error': max_error,

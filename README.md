@@ -117,6 +117,53 @@ F(q^{-n})=\begin{cases}1,&n\text{ even},\\q^{-1},&n\text{ odd}.\end{cases}
 
 Here $`q`$ is evaluated first as the selected positive real value; its real powers use the ordinary real logarithm. The paper provides the full coefficient formulas in this notation.
 
+## Modular-angle roots and the square-root-of-two form
+
+For a positive integer $`n`$, all $`n`$ roots of $`-1`$ are
+
+```math
+z_k=\cos\left(\frac{\pi+2\pi k}{n}\right)
+ +i\sin\left(\frac{\pi+2\pi k}{n}\right),
+\qquad k=0,\ldots,n-1,\qquad z_k^n=-1.
+```
+
+Writing $`\eta_n=\exp(i\pi/n)`$ and $`\omega_n=\exp(2\pi i/n)`$, we have $`z_k=\eta_n\omega_n^k`$. Multiplying by $`\omega_n`$ moves to the next root; after $`n`$ steps the cycle returns to its starting point modulo $`2\pi`$. For cube roots of $`-1`$, the angles cycle through $`60^\circ,180^\circ,300^\circ,60^\circ`$.
+
+Define the fixed unit-circle point
+
+```math
+a=\frac{1+i}{\sqrt2}=\cos\frac\pi4+i\sin\frac\pi4,
+\qquad \mathrm{Log}a=\frac{i\pi}{4}.
+```
+
+It gives both the exponential constants and the modular roots:
+
+```math
+\boxed{e=a^{-4i/\pi},\qquad q=(-1)^i=a^{4i}},
+\qquad e^r=a^{-4ri/\pi}\quad(r\in\mathbb{R}).
+```
+
+```math
+\eta_n=a^{4/n},\qquad\omega_n=a^{8/n},
+\qquad z_k=a^{4(2k+1)/n}.
+```
+
+The wrapping and reciprocal-recovery equations become
+
+```math
+\boxed{F(S)=\frac{a^{-8iN(S)}}{S},\qquad
+\frac1S=F(S)a^{8iN(S)}}.
+```
+
+For example,
+
+```math
+F(24)=\frac{a^{-8i}}{24},\qquad
+F(24a^{-44i})=\frac{a^{-4i}}{24}.
+```
+
+Each power of $`a`$ is evaluated directly using its declared principal logarithm. The identity for $`e`$ has exponent $`-4i/\pi`$; the exponent $`4i/(3\pi)`$ instead gives $`e^{-1/3}`$. Combining nested principal powers without tracking the logarithm branch is not a valid general simplification.
+
 ## Examples
 
 | Input $`S`$ | Exact output $`F(S)`$ | Approximate output |
@@ -146,7 +193,7 @@ For $`y=1/x\gt 0`$, the principal value $`F(y)`$ equals $`x`$ exactly when $`e^{
 | [Paper PDF](reciprocal_wrapping_shaimaa_said_soltan.pdf) | Formatted manuscript with proofs, examples, and references |
 | [LaTeX source](reciprocal_wrapping_shaimaa_said_soltan.tex) | Editable manuscript |
 | [Verification script](verify_formulas.py) | Reproducible checks using the Python standard library |
-| [Verification results](verification_results.json) | Recorded results of 22,252 passing checks |
+| [Verification results](verification_results.json) | Recorded results of 27,795 passing checks |
 
 Run the checks with Python 3:
 
@@ -161,7 +208,7 @@ pdflatex -interaction=nonstopmode -halt-on-error reciprocal_wrapping_shaimaa_sai
 pdflatex -interaction=nonstopmode -halt-on-error reciprocal_wrapping_shaimaa_said_soltan.tex
 ```
 
-The verification checks compare the formulas with direct complex evaluation, multiplicative periodicity, coefficient identities, reciprocal recovery, and exact threshold indices. Floating-point evaluation close to a threshold can select the wrong side of the jump; the exact endpoints follow from the stated argument convention and the proofs.
+The verification checks compare the formulas with direct complex evaluation, multiplicative periodicity, coefficient identities, reciprocal recovery, and exact threshold indices. They also check the square-root-of-two representation of the exponential function and modular-angle root cycles for degrees 1 through 40. Floating-point evaluation close to a threshold can select the wrong side of the jump; the exact endpoints follow from the stated argument convention and the proofs.
 
 ## Mathematical background and credits
 

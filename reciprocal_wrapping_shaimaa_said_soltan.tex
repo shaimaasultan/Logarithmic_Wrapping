@@ -19,7 +19,7 @@
 \setlength{\emergencystretch}{2em}
 \title{Reciprocal Maps from Complex Powers\\and Logarithmic Wrapping}
 \author{shaimaa said soltan\\[5pt]\small Written and reviewed by GPT}
-\date{December 2, 2026}
+\date{December 3, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -33,6 +33,9 @@ We determine their endpoints, prove the even--odd formulas for inputs
 $k\ee^{n\pi}$, and explain how an integer recording the removed turns
 restores the full reciprocal. An equivalent formulation uses the
 positive real constant $q=(-1)^{\ii}=\ee^{-\pi}$ throughout.
+We also connect modular-angle roots of $-1$ to the fixed unit-circle
+point $a=(1+\ii)/\sqrt2$, obtaining $\ee=a^{-4\ii/\pi}$ and
+$q=a^{4\ii}$ under the declared logarithm convention.
 The construction is a direct application
 of standard complex logarithms and provides an explicit description of
 the information lost when a logarithmic angle is reduced modulo $2\pi$.
@@ -310,6 +313,95 @@ results with the same argument convention. Selecting the alternative
 value $\Log(-1)=-\ii\pi$ would instead give $(-1)^{\ii}=\ee^\pi$;
 that is not the value denoted by $q$ here.
 
+\section{Modular-angle roots and a square-root-of-two formulation}
+For a positive integer $n$, the $n$ roots of $-1$ are
+\begin{equation}\label{eq:minusoneroots}
+ z_k=\cos\!\left(\frac{\pi+2\pi k}{n}\right)
+       +\ii\sin\!\left(\frac{\pi+2\pi k}{n}\right),
+ \qquad k=0,\ldots,n-1.
+\end{equation}
+Indeed, raising $z_k$ to the integer power $n$ gives
+$\exp(\ii(\pi+2\pi k))=-1$. The displayed angles are distinct
+modulo $2\pi$; these $n$ distinct roots exhaust the roots of
+the degree-$n$ polynomial $z^n+1$.
+
+Let $\eta_n=\exp(\ii\pi/n)$ and
+$\omega_n=\exp(2\pi\ii/n)$. Then
+\begin{equation}\label{eq:rootcycle}
+ z_k=\eta_n\omega_n^k,\qquad
+ \eta_n^n=-1,\qquad\omega_n^n=1.
+\end{equation}
+Multiplication by $\omega_n$ adds $2\pi/n$ to the angle, and after
+$n$ steps the initial root returns. For $n=3$, the roots of $-1$
+have angles $\pi/3$, $\pi$, and $5\pi/3$; their cycle returns to
+$\pi/3$ because $7\pi/3\equiv\pi/3\pmod{2\pi}$.
+The $120$-degree multiplier $\omega_3$ is a cube root of $1$;
+the initial $60$-degree point $\eta_3$ is a cube root of $-1$.
+All these points have modulus one. Here modular reduction concerns
+angles, whereas modulus refers to magnitude.
+
+The same roots can be expressed using one fixed point:
+\begin{equation}\label{eq:abase}
+ a=\frac{1+\ii}{\sqrt2}
+  =\cos\frac\pi4+\ii\sin\frac\pi4,
+ \qquad\Log a=\frac{\ii\pi}{4}.
+\end{equation}
+\begin{proposition}\label{prop:abase}
+With complex powers evaluated using \eqref{eq:log},
+\begin{align}
+ \ee&=a^{-4\ii/\pi},\qquad q=(-1)^{\ii}=a^{4\ii},
+ \label{eq:a-e-q}\\
+ \eta_n&=a^{4/n},\qquad\omega_n=a^{8/n},\qquad
+ z_k=a^{4(2k+1)/n}.
+ \label{eq:a-roots}
+\end{align}
+More generally, for every real $r$,
+\begin{equation}\label{eq:a-realexp}
+ \boxed{\ee^r=a^{-4r\ii/\pi}.}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For each exponent $w$, evaluate $a^w$ directly as
+$\exp(w\ii\pi/4)$. For $w=-4r\ii/\pi$ this is $\exp(r)$;
+for $w=4\ii$ it is $\exp(-\pi)=q$. The real exponents in
+\eqref{eq:a-roots} produce respectively the angles $\pi/n$,
+$2\pi/n$, and $(2k+1)\pi/n$, as required.
+\end{proof}
+
+In particular, the sign and factor in the exponent matter:
+\[
+ a^{4\ii/(3\pi)}=\ee^{-1/3},\qquad
+ a^{-4\ii/\pi}=\ee.
+\]
+Using \eqref{eq:a-realexp}, the wrapping and reciprocal-recovery
+identities can now be written entirely in terms of $a$ as the
+exponential base:
+\begin{equation}\label{eq:a-wrapping}
+ \boxed{F(S)=\frac{a^{-8\ii N(S)}}{S},\qquad
+        \frac1S=F(S)a^{8\ii N(S)}.}
+\end{equation}
+The wrap intervals become
+\begin{equation}\label{eq:a-intervals}
+ a^{-4\ii(2n-1)}\le S<a^{-4\ii(2n+1)}
+ \quad\Longrightarrow\quad
+ F(S)=\frac{a^{-8\ii n}}{S},\qquad n\in\Z.
+\end{equation}
+The quantities compared with $S$ here are positive real values by
+\eqref{eq:a-realexp}. For example,
+\[
+ F(24)=\frac{a^{-8\ii}}{24},\qquad
+ F(24a^{-44\ii})=\frac{a^{-4\ii}}{24}.
+\]
+
+These identities follow from the specified logarithm of $a$.
+They do not require a general rule $(a^u)^v=a^{uv}$ for principal
+complex powers. Such a rule can fail after an intermediate angle
+wraps. Each power of $a$ above is evaluated directly from
+\eqref{eq:abase}. The finite root cycles and the wrapping map $F$
+share the reduction of angles modulo $2\pi$: the root cycles use
+equally spaced angles, while $F$ uses the input-dependent angle
+$-\ln S$.
+
 \section{Examples}
 For $x=5,7,11$, take $y=1/x$ and $b=1/\sqrt y=\sqrt x$.
 Then $b^{2\ii}=\ee^{\ii\ln x}$, and since
@@ -393,7 +485,8 @@ when reducing $t$ modulo $2\pi$.
 
 The accompanying verification script compares \eqref{eq:algorithm}
 against direct complex evaluation away from the cut, checks
-multiplicative periodicity and the shifted formulas, and checks
+multiplicative periodicity, the shifted formulas, the powers of
+$(1+\ii)/\sqrt2$, and the modular root cycles, and checks
 thresholds using their exact integer indices. These checks supplement
 the proofs; the interval inequalities establish the endpoint values.
 

@@ -17,9 +17,20 @@
     "left_threshold_limit": 21,
     "right_threshold_limit": 21,
     "selected_negative_axis_value": 1,
-    "manuscript_examples": 7
+    "manuscript_examples": 7,
+    "sqrt2_base_e": 1,
+    "sqrt2_base_q": 1,
+    "sqrt2_exponent_sign_example": 1,
+    "sqrt2_real_exponential": 1000,
+    "sqrt2_wrapping": 1000,
+    "sqrt2_reciprocal_recovery": 1000,
+    "modular_initial_root": 40,
+    "modular_unity_cycle": 40,
+    "modular_roots_of_minus_one": 820,
+    "modular_root_spacing": 820,
+    "modular_cycle_step": 820
   },
-  "total_checks": 22252,
+  "total_checks": 27795,
   "maximum_relative_error": 5.693498395209611e-14,
   "endpoint_convention": "Arg(-1)=pi; Arg in (-pi, pi]"
 }
