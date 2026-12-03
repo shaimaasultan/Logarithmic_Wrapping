@@ -264,6 +264,31 @@ Therefore, for **every odd prime** $`p`$,
 
 This holds for every odd integer, including composites such as 9 and 15. The prime $`2`$ is the exception: the corresponding sixth power equals $`1`$. The value depends only on the numerator modulo $`12`$, so larger odd numerators repeat the same six roots; primality is not required.
 
+### Explicit modular forms of the six-root cycle
+
+Extending $`w_\ell`$ to every integer $`\ell`$ gives
+
+```math
+\begin{aligned}
+w_{\ell+6}=w_\ell
+&=\exp\left(\frac{i\pi}{6}\bigl((2\ell+1)\bmod12\bigr)\right)\\[2pt]
+&=\exp\left(\frac{i\pi}{6}\bigl(2(\ell\bmod6)+1\bigr)\right).
+\end{aligned}
+```
+
+Here modulo means the nonnegative remainder, including for negative indices. The two forms agree because
+
+```math
+(2\ell+1)\bmod12=2(\ell\bmod6)+1.
+```
+
+The **numerator wraps modulo 12**, while the **index wraps modulo 6**. For $`\ell=6`$,
+
+```math
+w_6=e^{13\pi i/6}=e^{\pi i/6}=w_0
+=\frac{\sqrt3}{2}+\frac{i}{2}.
+```
+
 ## The intermediate -1-i and the third base
 
 The raw value $`d=-1-i`$ has magnitude $`\sqrt2`$. Its unit-circle form is
@@ -348,7 +373,7 @@ For $`y=1/x\gt 0`$, the principal value $`F(y)`$ equals $`x`$ exactly when $`e^{
 | [Paper PDF](reciprocal_wrapping_shaimaa_said_soltan.pdf) | Formatted manuscript with proofs, examples, and references |
 | [LaTeX source](reciprocal_wrapping_shaimaa_said_soltan.tex) | Editable manuscript |
 | [Verification script](verify_formulas.py) | Reproducible checks using the Python standard library |
-| [Verification results](verification_results.json) | Recorded results of 61,017 passing checks |
+| [Verification results](verification_results.json) | Recorded results of 69,022 passing checks |
 
 Run the checks with Python 3:
 

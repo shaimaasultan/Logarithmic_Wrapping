@@ -541,6 +541,37 @@ $t$ modulo $12$. Equivalently, extending the index to all integers
 gives $w_{\ell+6}=w_\ell$. For an odd prime $p$, its root corresponds
 to $\ell\equiv(p-1)/2\pmod6$.
 
+\subsection{Explicit modular forms of the six-root cycle}
+Extend $w_\ell$ to every integer $\ell$ by the exponential formula
+in \eqref{eq:sixth-odd}. For a positive integer $m$, the notation
+$t\bmod m$ below denotes the unique remainder in $\{0,\ldots,m-1\}$,
+including when $t$ is negative. Then
+\begin{equation}\label{eq:sixth-modular}
+ \boxed{\begin{aligned}
+ w_{\ell+6}=w_\ell
+ &=\exp\!\left(\frac{\ii\pi}{6}
+                    \bigl((2\ell+1)\bmod12\bigr)\right)\\
+ &=\exp\!\left(\frac{\ii\pi}{6}
+                    \bigl(2(\ell\bmod6)+1\bigr)\right).
+ \end{aligned}}
+\end{equation}
+To see this, write $\ell=6j+s$ with $j\in\Z$ and $0\le s<6$. Then
+$2\ell+1=12j+2s+1$, and $1\le2s+1\le11$, so
+\begin{equation}\label{eq:modular-index-identity}
+ (2\ell+1)\bmod12=2(\ell\bmod6)+1.
+\end{equation}
+The removed term $12j$ contributes the full-turn factor
+$\exp(2\pi\ii j)=1$. Similarly, increasing $\ell$ by six adds
+$2\pi$ to the angle. Thus the numerator is reduced modulo $12$,
+whereas the root index is reduced modulo $6$.
+
+For example, $\ell=6$ gives $13\bmod12=1$ and $6\bmod6=0$,
+so
+\begin{equation}\label{eq:sixth-index-six}
+ w_6=\ee^{13\pi\ii/6}=\ee^{\pi\ii/6}=w_0
+ =\frac{\sqrt3}{2}+\frac{\ii}{2}.
+\end{equation}
+
 \section{The intermediate $-1-\ii$ and a third unit-circle base}
 The unnormalized intermediate $d=-1-\ii$ has magnitude $\sqrt2$.
 Its associated unit-circle base is

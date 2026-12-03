@@ -226,6 +226,21 @@ for prime in range(2, 1000):
         z = cmath.exp(1j*prime*math.pi/6)
         check_close(z**6, 1 if prime==2 else -1, 'prime_numerator_case')
 
+for index in range(-1000, 1001):
+    remainder = (2*index+1)%12
+    indexed_remainder = 2*(index%6)+1
+    assert remainder == indexed_remainder
+    counts['exact_modular_index_identity'] = counts.get('exact_modular_index_identity', 0)+1
+    original = cmath.exp(1j*(2*index+1)*math.pi/6)
+    numerator_form = cmath.exp(1j*remainder*math.pi/6)
+    index_form = cmath.exp(1j*indexed_remainder*math.pi/6)
+    shifted = cmath.exp(1j*(2*(index+6)+1)*math.pi/6)
+    check_close(original, numerator_form, 'sixth_root_modular_numerator_form')
+    check_close(original, index_form, 'sixth_root_modular_index_form')
+    check_close(shifted, original, 'sixth_root_index_period_six')
+check_close(cmath.exp(13j*math.pi/6), complex(math.sqrt(3)/2, 0.5),
+            'sixth_root_index_six_example')
+
 report = {'status': 'passed', 'seed': 20261202, 'checks': counts,
           'total_checks': sum(counts.values()),
           'maximum_relative_error': max_error,
