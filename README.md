@@ -239,6 +239,61 @@ z_k^{1/r}=a^{4(2k+1-2nh_k)/(nr)}
 
 For example, when $`n=3,k=2,r=2`$, the displayed angle $`5\pi/3`$ wraps to $`-\pi/3`$. The principal square root has angle $`-\pi/6`$ and equals $`b^{-2/9}`$; dividing the unwrapped angle by two instead gives the other square root, with angle $`5\pi/6`$.
 
+## The intermediate -1-i and the third base
+
+The raw value $`d=-1-i`$ has magnitude $`\sqrt2`$. Its unit-circle form is
+
+```math
+c=\frac{-1-i}{\sqrt2}
+ =\cos\left(-\frac{3\pi}{4}\right)+i\sin\left(-\frac{3\pi}{4}\right),
+\qquad \mathrm{Log}c=-\frac{3\pi i}{4}.
+```
+
+The angle $`5\pi/4`$ describes the same point, but its principal angle is $`-3\pi/4`$. The three bases satisfy
+
+```math
+b=a^3,\qquad c=\overline b=b^{-1}=-a=a^5=a^{-3},
+\qquad \mathrm{Log}b=3\mathrm{Log}a,\qquad
+\mathrm{Log}c=-3\mathrm{Log}a.
+```
+
+This extends the relation between the paper's equations (34) and (39):
+
+```math
+e^{2\pi N(S)}=a^{-8iN(S)}=b^{-8iN(S)/3}=c^{8iN(S)/3}.
+```
+
+```math
+F(S)=\frac{a^{-8iN(S)}}{S}
+    =\frac{b^{-8iN(S)/3}}{S}
+    =\frac{c^{8iN(S)/3}}{S},
+\qquad \frac1S=F(S)c^{-8iN(S)/3}.
+```
+
+The opposite sign of the principal angle reverses the corresponding exponents:
+
+```math
+e=c^{4i/(3\pi)},\qquad q=(-1)^i=c^{-4i/3},
+\qquad z_k=c^{-4(2k+1)/(3n)}.
+```
+
+```math
+w_{k,j}=c^{-4(2k+1+2nj)/(3nr)},\qquad
+z_k^{1/r}=c^{-4(2k+1-2nh_k)/(3nr)}.
+```
+
+All index ranges and the principal-root correction $`h_k`$ are as above. Although $`c=a^5`$, its principal logarithm is $`-3\mathrm{Log}a`$, so arbitrary principal powers obey $`c^v=a^{-3v}`$, rather than $`a^{5v}`$.
+
+To use the unnormalized value directly, retain its full logarithm:
+
+```math
+L=\mathrm{Log}(-1-i)=\frac{\ln2}{2}-\frac{3\pi i}{4},\qquad
+e^u=(-1-i)^{u/L}\quad(u\in\mathbb{R}),
+\qquad F(S)=\frac{(-1-i)^{2\pi N(S)/L}}{S}.
+```
+
+The real part $`\ln2/2`$ matters: the simple imaginary exponents for $`c`$ apply to the normalized base.
+
 ## Examples
 
 | Input $`S`$ | Exact output $`F(S)`$ | Approximate output |
@@ -268,7 +323,7 @@ For $`y=1/x\gt 0`$, the principal value $`F(y)`$ equals $`x`$ exactly when $`e^{
 | [Paper PDF](reciprocal_wrapping_shaimaa_said_soltan.pdf) | Formatted manuscript with proofs, examples, and references |
 | [LaTeX source](reciprocal_wrapping_shaimaa_said_soltan.tex) | Editable manuscript |
 | [Verification script](verify_formulas.py) | Reproducible checks using the Python standard library |
-| [Verification results](verification_results.json) | Recorded results of 43,932 passing checks |
+| [Verification results](verification_results.json) | Recorded results of 55,332 passing checks |
 
 Run the checks with Python 3:
 
@@ -283,7 +338,7 @@ pdflatex -interaction=nonstopmode -halt-on-error reciprocal_wrapping_shaimaa_sai
 pdflatex -interaction=nonstopmode -halt-on-error reciprocal_wrapping_shaimaa_said_soltan.tex
 ```
 
-The verification checks compare the formulas with direct complex evaluation, multiplicative periodicity, coefficient identities, reciprocal recovery, and exact threshold indices. They also check both square-root-of-two bases, modular-angle root cycles for degrees 1 through 40, and successive roots and principal-root selection for $`1\le n\le12`$ and $`1\le r\le8`$. Floating-point evaluation close to a threshold can select the wrong side of the jump; the exact endpoints follow from the stated argument convention and the proofs.
+The verification checks compare the formulas with direct complex evaluation, multiplicative periodicity, coefficient identities, reciprocal recovery, and exact threshold indices. They also check all three normalized bases, the raw intermediate $`-1-i`$, modular-angle root cycles for degrees 1 through 40, and successive roots and principal-root selection for $`1\le n\le12`$ and $`1\le r\le8`$. Floating-point evaluation close to a threshold can select the wrong side of the jump; the exact endpoints follow from the stated argument convention and the proofs.
 
 ## Mathematical background and credits
 

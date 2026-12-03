@@ -172,6 +172,46 @@ for n in range(1, 13):
                 check_close(wb, cmath.exp(cmath.log(z)/r),
                             'principal_successive_direct_complex')
 
+third_base = complex(-1, -1)/math.sqrt(2)
+log_third_base = cmath.log(third_base)
+raw_base = complex(-1, -1)
+log_raw_base = cmath.log(raw_base)
+check_close(third_base, base**5, 'third_base_algebraic_a5')
+check_close(log_third_base, -3*logbase, 'third_base_principal_log')
+check_close(log_raw_base, math.log(2)/2-3j*math.pi/4, 'raw_intermediate_log')
+check_close(cmath.exp((-4j/3)*log_third_base), q, 'third_base_q')
+for _ in range(1000):
+    u = rng.uniform(-100, 100)
+    check_close(cmath.exp((4j*u/(3*math.pi))*log_third_base), math.exp(u),
+                'third_base_real_exponential')
+    check_close(cmath.exp((u/log_raw_base)*log_raw_base), math.exp(u),
+                'raw_intermediate_real_exponential')
+    t = rng.uniform(-100, 100)
+    n = math.floor((t+math.pi)/TAU)
+    value = cmath.exp((8j*n/3)*log_third_base)/math.exp(t)
+    check_close(value, direct(t), 'third_base_wrapping')
+    check_close(value*cmath.exp((-8j*n/3)*log_third_base), math.exp(-t),
+                'third_base_reciprocal_recovery')
+    raw_value = cmath.exp((TAU*n/log_raw_base)*log_raw_base)/math.exp(t)
+    check_close(raw_value, value, 'raw_intermediate_wrapping')
+for n in range(1, 13):
+    for k in range(n):
+        theta = (2*k+1)*math.pi/n
+        z = cmath.exp(1j*theta)
+        check_close(cmath.exp((-4*(2*k+1)/(3*n))*log_third_base), z,
+                    'third_base_roots')
+        check_close(cmath.exp((1j*theta/log_raw_base)*log_raw_base), z,
+                    'raw_intermediate_roots')
+        h = 0 if 2*k+1 <= n else 1
+        for r in range(1, 9):
+            for j in range(r):
+                w = cmath.exp((-4*(2*k+1+2*n*j)/(3*n*r))*log_third_base)
+                check_close(w**r, z, 'third_base_successive_root_power')
+                check_close(w**(n*r), -1, 'third_base_successive_root_nr')
+            principal = cmath.exp(1j*(theta-TAU*h)/r)
+            w = cmath.exp((-4*(2*k+1-2*n*h)/(3*n*r))*log_third_base)
+            check_close(w, principal, 'third_base_principal_successive_root')
+
 report = {'status': 'passed', 'seed': 20261202, 'checks': counts,
           'total_checks': sum(counts.values()),
           'maximum_relative_error': max_error,
