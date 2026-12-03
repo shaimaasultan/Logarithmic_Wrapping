@@ -435,6 +435,36 @@ e=d_-^{4i/\pi}=c^{4i/(3\pi)}=u^{-6i/\pi},\qquad
 
 All displayed complex powers use the selected principal logarithms.
 
+### Cubing the cycle detects parity
+
+For every integer index $`\ell`$,
+
+```math
+w_\ell^3=\exp\left(\frac{i(2\ell+1)\pi}{2}\right)
+=i(-1)^\ell
+=\begin{cases}-i,&\ell\text{ odd},\\[2pt]
+i,&\ell\text{ even}.
+\end{cases}
+```
+
+Thus every odd prime index selects a cube root of $`-i`$. The same is true for every odd composite index, including 9 and 25: this property distinguishes parity, not primality. The even prime index 2 gives $`w_2^3=i`$. The three cube roots of $`-i`$ are $`w_1,w_3,w_5`$; primes greater than 3 select only the first and last residue classes, while the prime index 3 selects $`w_3`$.
+
+The two previously selected values are
+
+```math
+A=c^{-2/3}=w_1=i,\qquad B=d_-^{2/3}=w_5=e^{-i\pi/6},
+\qquad A^3=B^3=-i.
+```
+
+They are two cube roots of the same number, but **are not reciprocals**:
+
+```math
+AB=e^{i\pi/3}\ne1,\qquad A=B^{-3},\qquad
+B^{-1}=u=d_-^{-2/3}=c^{-2/9}.
+```
+
+More generally, $`w_\ell^{-1}=w_{5-\ell}`$, with indices reduced modulo 6. Inversion exchanges the odd and even residue indices.
+
 ## Examples
 
 | Input $`S`$ | Exact output $`F(S)`$ | Approximate output |
@@ -464,7 +494,7 @@ For $`y=1/x\gt 0`$, the principal value $`F(y)`$ equals $`x`$ exactly when $`e^{
 | [Paper PDF](reciprocal_wrapping_shaimaa_said_soltan.pdf) | Formatted manuscript with proofs, examples, and references |
 | [LaTeX source](reciprocal_wrapping_shaimaa_said_soltan.tex) | Editable manuscript |
 | [Verification script](verify_formulas.py) | Reproducible checks using the Python standard library |
-| [Verification results](verification_results.json) | Recorded results of 71,200 passing checks |
+| [Verification results](verification_results.json) | Recorded results of 75,376 passing checks |
 
 Run the checks with Python 3:
 

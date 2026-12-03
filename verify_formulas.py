@@ -292,6 +292,24 @@ n,r,k,h = 3,2,1,0
 check_close(cmath.exp((-4*(2*k+1-2*n*h)/(3*n*r))*log_third_base), 1j,
             'common_pi_six_principal_root_substitution')
 
+for index in range(-1000, 1001):
+    w = cmath.exp(1j*(2*index+1)*math.pi/6)
+    check_close(w**3, -1j if index%2 else 1j, 'cubic_index_parity')
+    inverse_index = cmath.exp(1j*(2*((5-index)%6)+1)*math.pi/6)
+    check_close(1/w, inverse_index, 'sixth_root_inversion_index')
+for prime in range(2, 1000):
+    if all(prime%divisor for divisor in range(2, math.isqrt(prime)+1)):
+        w = cmath.exp(1j*(2*prime+1)*math.pi/6)
+        check_close(w**3, 1j if prime==2 else -1j, 'prime_index_cubic_parity')
+case_a = cmath.exp((-2/3)*log_third_base)
+case_b = cmath.exp((2/3)*log_fourth_base)
+check_close(case_a**3, -1j, 'selected_first_cube_root_of_minus_i')
+check_close(case_b**3, -1j, 'selected_second_cube_root_of_minus_i')
+check_close(case_a*case_b, cmath.exp(1j*math.pi/3), 'selected_cases_product')
+check_close(case_a, case_b**(-3), 'selected_cases_inverse_cube_relation')
+check_close(1/case_b, common_u, 'selected_case_reciprocal_common_point')
+check_close(case_a, cmath.exp(2j*math.pi/3)*case_b, 'selected_cases_cube_root_unity_ratio')
+
 report = {'status': 'passed', 'seed': 20261202, 'checks': counts,
           'total_checks': sum(counts.values()),
           'maximum_relative_error': max_error,

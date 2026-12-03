@@ -82,9 +82,18 @@
     "common_pi_six_recovery_of_e": 1,
     "common_pi_six_cubed_recovery_of_e": 1,
     "common_pi_six_inverse_recovery_of_e": 1,
-    "common_pi_six_principal_root_substitution": 1
+    "common_pi_six_principal_root_substitution": 1,
+    "cubic_index_parity": 2001,
+    "sixth_root_inversion_index": 2001,
+    "prime_index_cubic_parity": 168,
+    "selected_first_cube_root_of_minus_i": 1,
+    "selected_second_cube_root_of_minus_i": 1,
+    "selected_cases_product": 1,
+    "selected_cases_inverse_cube_relation": 1,
+    "selected_case_reciprocal_common_point": 1,
+    "selected_cases_cube_root_unity_ratio": 1
   },
-  "total_checks": 71200,
-  "maximum_relative_error": 4.3776099492331593e-13,
+  "total_checks": 75376,
+  "maximum_relative_error": 4.983181607687366e-13,
   "endpoint_convention": "Arg(-1)=pi; Arg in (-pi, pi]"
 }

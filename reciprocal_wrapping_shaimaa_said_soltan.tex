@@ -760,6 +760,61 @@ $(u^3)^{-2\ii/\pi}=\ee$ and $(u^{-1})^{6\ii/\pi}=\ee$.
 These identities use the selected logarithms of the actual
 intermediate values.
 
+\subsection{Cubing the cycle: parity and the relation between the cases}
+\begin{proposition}\label{prop:cubic-index-parity}
+For every integer $\ell$, the extended sequence of sixth roots obeys
+\begin{equation}\label{eq:cubic-index-parity}
+ \boxed{\begin{aligned}
+ w_\ell^3&=\exp\!\left(\frac{\ii(2\ell+1)\pi}{2}\right)
+          =\ii(-1)^\ell\\[3pt]
+         &=\begin{cases}-\ii,&\ell\text{ odd},\\
+                        \ii,&\ell\text{ even}.
+           \end{cases}
+ \end{aligned}}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Cubing \eqref{eq:sixth-odd} multiplies the angle by $3$.
+The resulting exponential factors as
+\[
+ \exp(\ii\pi/2)\exp(\ii\ell\pi)=\ii(-1)^\ell.\qedhere
+\]
+\end{proof}
+
+Consequently, every odd prime index selects a cube root of $-\ii$.
+This property also holds for every odd composite index, including
+$9$ and $25$; it distinguishes parity, not primality.
+The even prime index $2$ instead gives $w_2^3=\ii$.
+The three cube roots of $-\ii$ occur at the odd residue indices
+$1,3,5$ modulo $6$, namely
+\begin{equation}\label{eq:minus-i-three-roots}
+ w_1=\ii,\qquad
+ w_3=-\frac{\sqrt3}{2}-\frac{\ii}{2},\qquad
+ w_5=\frac{\sqrt3}{2}-\frac{\ii}{2}.
+\end{equation}
+For prime indices greater than $3$, only the residues $1$ and $5$
+are possible; the prime index $3$ itself selects $w_3$.
+
+In terms of the normalized bases used above, put
+\begin{equation}\label{eq:cubic-two-cases}
+ A=c^{-2/3}=w_1=\ii,\qquad
+ B=d_-^{2/3}=w_5=\exp(-\ii\pi/6).
+\end{equation}
+Both values satisfy $A^3=B^3=-\ii$, but they are not reciprocals:
+\begin{equation}\label{eq:cubic-cases-relations}
+ AB=\exp(\ii\pi/3)\ne1,\qquad
+ A=B^{-3},\qquad B^{-1}=u=d_-^{-2/3}=c^{-2/9}.
+\end{equation}
+Equivalently, the two cube roots differ by the cube root of unity
+$\exp(2\pi\ii/3)$, since $A=\exp(2\pi\ii/3)B$.
+More generally, inversion of a member of the six-root cycle gives
+\begin{equation}\label{eq:sixth-inversion}
+ w_\ell^{-1}=w_{5-\ell},
+\end{equation}
+with indices understood modulo $6$. In particular, inversion
+exchanges odd and even residue indices, consistently sending a cube
+root of $-\ii$ to a cube root of $\ii$.
+
 \subsection{Using $-1-\ii$ without normalization}
 For the raw intermediate, the principal logarithm includes a real part:
 \begin{equation}\label{eq:rawlog}
@@ -864,7 +919,8 @@ all three normalized bases and the raw intermediate $-1-\ii$,
 the modular root cycles, and the
 successive-root and principal-root formulas, and checks
 the odd-numerator parity identity, prime-index residue cases and
-their recovery of $\ee$, the common $\pi/6$ representation, as well as
+their recovery of $\ee$, the common $\pi/6$ representation, cubic
+index parity and reciprocal relations, as well as
 thresholds using their exact integer indices. These checks supplement
 the proofs; the interval inequalities establish the endpoint values.
 
