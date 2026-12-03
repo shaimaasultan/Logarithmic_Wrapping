@@ -164,6 +164,81 @@ F(24a^{-44i})=\frac{a^{-4i}}{24}.
 
 Each power of $`a`$ is evaluated directly using its declared principal logarithm. The identity for $`e`$ has exponent $`-4i/\pi`$; the exponent $`4i/(3\pi)`$ instead gives $`e^{-1/3}`$. Combining nested principal powers without tracking the logarithm branch is not a valid general simplification.
 
+## The second square-root-of-two base
+
+The same equations can use
+
+```math
+b=\frac{-1+i}{\sqrt2}
+ =\cos\frac{3\pi}{4}+i\sin\frac{3\pi}{4},
+\qquad \mathrm{Log}b=\frac{3\pi i}{4}.
+```
+
+Direct evaluation gives
+
+```math
+e=b^{-4i/(3\pi)},\qquad q=(-1)^i=b^{4i/3},
+\qquad b^{4i/(3\pi)}=e^{-1}.
+```
+
+In particular, all these forms represent the same roots:
+
+```math
+z_k=\cos\left(\frac{\pi+2\pi k}{n}\right)
+ +i\sin\left(\frac{\pi+2\pi k}{n}\right)
+ =a^{4(2k+1)/n}=b^{4(2k+1)/(3n)},
+\qquad k=0,\ldots,n-1.
+```
+
+The exponent of $`b`$ scales its angle $`3\pi/4`$ to $`(\pi+2\pi k)/n`$. Its wrapping formulas are
+
+```math
+F(S)=\frac{b^{-8iN(S)/3}}{S},\qquad
+\frac1S=F(S)b^{8iN(S)/3}.
+```
+
+## Taking additional roots with exponent 1/r
+
+For a positive integer $`r`$, **all** $`r`$th roots of $`z_k`$ are
+
+```math
+w_{k,j}=\cos\left(\frac{\pi+2\pi k+2\pi nj}{nr}\right)
+ +i\sin\left(\frac{\pi+2\pi k+2\pi nj}{nr}\right),
+\qquad j=0,\ldots,r-1.
+```
+
+```math
+w_{k,j}=a^{4(2k+1+2nj)/(nr)}
+       =b^{4(2k+1+2nj)/(3nr)},
+\qquad w_{k,j}^{r}=z_k,\qquad w_{k,j}^{nr}=-1.
+```
+
+As $`k=0,\ldots,n-1`$ and $`j=0,\ldots,r-1`$ vary, these are exactly the $`nr`$ distinct roots of $`-1`$.
+
+For the **principal** value $`z_k^{1/r}`$, wrap the angle into $`(-\pi,\pi]`$ first, then divide by $`r`$. If $`\theta_k=(\pi+2\pi k)/n`$ and $`W`$ denotes this angle wrapping, then
+
+```math
+z_k^{1/r}=\exp\left(\frac{iW(\theta_k)}{r}\right).
+```
+
+Equivalently, define
+
+```math
+h_k=\begin{cases}
+0,&2k+1\le n,\\[2pt]
+1,&2k+1\gt n.
+\end{cases}
+```
+
+Then
+
+```math
+z_k^{1/r}=a^{4(2k+1-2nh_k)/(nr)}
+         =b^{4(2k+1-2nh_k)/(3nr)}.
+```
+
+For example, when $`n=3,k=2,r=2`$, the displayed angle $`5\pi/3`$ wraps to $`-\pi/3`$. The principal square root has angle $`-\pi/6`$ and equals $`b^{-2/9}`$; dividing the unwrapped angle by two instead gives the other square root, with angle $`5\pi/6`$.
+
 ## Examples
 
 | Input $`S`$ | Exact output $`F(S)`$ | Approximate output |
@@ -193,7 +268,7 @@ For $`y=1/x\gt 0`$, the principal value $`F(y)`$ equals $`x`$ exactly when $`e^{
 | [Paper PDF](reciprocal_wrapping_shaimaa_said_soltan.pdf) | Formatted manuscript with proofs, examples, and references |
 | [LaTeX source](reciprocal_wrapping_shaimaa_said_soltan.tex) | Editable manuscript |
 | [Verification script](verify_formulas.py) | Reproducible checks using the Python standard library |
-| [Verification results](verification_results.json) | Recorded results of 27,795 passing checks |
+| [Verification results](verification_results.json) | Recorded results of 43,932 passing checks |
 
 Run the checks with Python 3:
 
@@ -208,7 +283,7 @@ pdflatex -interaction=nonstopmode -halt-on-error reciprocal_wrapping_shaimaa_sai
 pdflatex -interaction=nonstopmode -halt-on-error reciprocal_wrapping_shaimaa_said_soltan.tex
 ```
 
-The verification checks compare the formulas with direct complex evaluation, multiplicative periodicity, coefficient identities, reciprocal recovery, and exact threshold indices. They also check the square-root-of-two representation of the exponential function and modular-angle root cycles for degrees 1 through 40. Floating-point evaluation close to a threshold can select the wrong side of the jump; the exact endpoints follow from the stated argument convention and the proofs.
+The verification checks compare the formulas with direct complex evaluation, multiplicative periodicity, coefficient identities, reciprocal recovery, and exact threshold indices. They also check both square-root-of-two bases, modular-angle root cycles for degrees 1 through 40, and successive roots and principal-root selection for $`1\le n\le12`$ and $`1\le r\le8`$. Floating-point evaluation close to a threshold can select the wrong side of the jump; the exact endpoints follow from the stated argument convention and the proofs.
 
 ## Mathematical background and credits
 

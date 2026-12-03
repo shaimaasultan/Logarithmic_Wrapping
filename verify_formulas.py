@@ -125,6 +125,53 @@ for n in range(1, 41):
         next_root = cmath.exp((4*(2*((k+1)%n)+1)/n)*logbase)
         check_close(root*omega, next_root, 'modular_cycle_step')
 
+second_base = complex(-1, 1)/math.sqrt(2)
+log_second_base = cmath.log(second_base)
+check_close(cmath.exp((-4j/(3*math.pi))*log_second_base), math.e,
+            'second_base_e')
+check_close(cmath.exp((4j/(3*math.pi))*log_second_base), math.exp(-1),
+            'second_base_positive_exponent')
+check_close(cmath.exp((4j/3)*log_second_base), q, 'second_base_q')
+for _ in range(1000):
+    u = rng.uniform(-100, 100)
+    check_close(cmath.exp((-4j*u/(3*math.pi))*log_second_base), math.exp(u),
+                'second_base_real_exponential')
+    t = rng.uniform(-100, 100)
+    n = math.floor((t+math.pi)/TAU)
+    value = cmath.exp((-8j*n/3)*log_second_base)/math.exp(t)
+    check_close(value, direct(t), 'second_base_wrapping')
+    check_close(value*cmath.exp((8j*n/3)*log_second_base), math.exp(-t),
+                'second_base_reciprocal_recovery')
+for n in range(1, 13):
+    for k in range(n):
+        theta = (2*k+1)*math.pi/n
+        z = cmath.exp(1j*theta)
+        z_from_b = cmath.exp((4*(2*k+1)/(3*n))*log_second_base)
+        check_close(z_from_b, z, 'second_base_roots')
+        for r in range(1, 9):
+            for j in range(r):
+                phase = (2*k+1+2*n*j)*math.pi/(n*r)
+                w = cmath.exp(1j*phase)
+                wa = cmath.exp((4*(2*k+1+2*n*j)/(n*r))*logbase)
+                wb = cmath.exp((4*(2*k+1+2*n*j)/(3*n*r))*log_second_base)
+                check_close(wa, w, 'successive_roots_first_base')
+                check_close(wb, w, 'successive_roots_second_base')
+                check_close(wb**r, z, 'successive_root_power_r')
+                check_close(wb**(n*r), -1, 'successive_root_power_nr')
+            # Select the branch symbolically at theta=pi rather than
+            # deriving its sign from floating-point sin(pi).
+            h = 0 if 2*k+1 <= n else 1
+            wrapped = theta-TAU*h
+            principal = cmath.exp(1j*wrapped/r)
+            wb = cmath.exp((4*(2*k+1-2*n*h)/(3*n*r))*log_second_base)
+            check_close(wb, principal, 'principal_successive_second_base')
+            j = (-h)%r
+            indexed = cmath.exp(1j*(2*k+1+2*n*j)*math.pi/(n*r))
+            check_close(indexed, principal, 'principal_successive_index')
+            if 2*k+1 != n:
+                check_close(wb, cmath.exp(cmath.log(z)/r),
+                            'principal_successive_direct_complex')
+
 report = {'status': 'passed', 'seed': 20261202, 'checks': counts,
           'total_checks': sum(counts.values()),
           'maximum_relative_error': max_error,

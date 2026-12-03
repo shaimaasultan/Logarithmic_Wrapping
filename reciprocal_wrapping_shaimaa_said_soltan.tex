@@ -36,6 +36,8 @@ positive real constant $q=(-1)^{\ii}=\ee^{-\pi}$ throughout.
 We also connect modular-angle roots of $-1$ to the fixed unit-circle
 point $a=(1+\ii)/\sqrt2$, obtaining $\ee=a^{-4\ii/\pi}$ and
 $q=a^{4\ii}$ under the declared logarithm convention.
+The second base $b=(-1+\ii)/\sqrt2$ gives parallel identities,
+and successive roots are described with their branch indices.
 The construction is a direct application
 of standard complex logarithms and provides an explicit description of
 the information lost when a logarithmic angle is reduced modulo $2\pi$.
@@ -402,9 +404,108 @@ share the reduction of angles modulo $2\pi$: the root cycles use
 equally spaced angles, while $F$ uses the input-dependent angle
 $-\ln S$.
 
+\section{A second square-root-of-two base and successive roots}
+Define
+\begin{equation}\label{eq:bbase}
+ b=\frac{-1+\ii}{\sqrt2}
+ =\cos\frac{3\pi}{4}+\ii\sin\frac{3\pi}{4},
+ \qquad\Log b=\frac{3\pi\ii}{4}.
+\end{equation}
+Direct evaluation of $b^w=\exp(3\pi\ii w/4)$ gives
+\begin{align}
+ \ee^u&=b^{-4u\ii/(3\pi)}\quad(u\in\mathbb R),\qquad
+ q=b^{4\ii/3},\label{eq:bexponential}\\
+ b^{4\ii/(3\pi)}&=\ee^{-1},\qquad
+ b^{-4\ii/(3\pi)}=\ee.\label{eq:bsign}
+\end{align}
+In particular, the negative sign in the exponent is needed to
+obtain $\ee$ from this base. The wrapping identities likewise become
+\begin{equation}\label{eq:bwrapping}
+ F(S)=\frac{b^{-8\ii N(S)/3}}{S},\qquad
+ \frac1S=F(S)b^{8\ii N(S)/3}.
+\end{equation}
+
+\subsection{The same roots in three forms}
+For $n\ge1$ and $k=0,\ldots,n-1$, the root in
+\eqref{eq:minusoneroots} has the equivalent representations
+\begin{equation}\label{eq:abroots}
+ \boxed{z_k=\cos\frac{\pi+2\pi k}{n}
+ +\ii\sin\frac{\pi+2\pi k}{n}
+ =a^{4(2k+1)/n}=b^{4(2k+1)/(3n)}.}
+\end{equation}
+The exponent of $b$ scales its selected angle by
+\[
+ \frac{3\pi}{4}\frac{4(2k+1)}{3n}
+ =\frac{\pi+2\pi k}{n}.
+\]
+Thus each expression has modulus one and the same angle modulo
+$2\pi$. Since $n$ is an integer, raising $z_k$ to $n$ returns $-1$.
+
+\subsection{All additional $r$th roots}
+Let $r$ be a positive integer. All solutions of $w^r=z_k$ are
+\begin{align}
+ w_{k,j}
+ &=\cos\!\left(\frac{\pi+2\pi k+2\pi nj}{nr}\right)
+ +\ii\sin\!\left(\frac{\pi+2\pi k+2\pi nj}{nr}\right)
+ \label{eq:successive-trig}\\
+ &=a^{4(2k+1+2nj)/(nr)}
+ =b^{4(2k+1+2nj)/(3nr)},\qquad j=0,\ldots,r-1.
+ \label{eq:successive-bases}
+\end{align}
+They satisfy
+\begin{equation}\label{eq:successive-powers}
+ w_{k,j}^{\,r}=z_k,\qquad w_{k,j}^{\,nr}=-1.
+\end{equation}
+\begin{proof}
+Writing $\theta_k=(\pi+2\pi k)/n$, all arguments of $z_k$ are
+$\theta_k+2\pi j$. Dividing these angles by $r$ and reducing $j$
+modulo $r$ yields the $r$ distinct solutions. Evaluation of the
+powers of $a$ and $b$ from their specified logarithms gives exactly
+the same angles. Raising to $r$ or $nr$ proves
+\eqref{eq:successive-powers}. Finally, as $k$ and $j$ run through
+their ranges, $k+nj$ runs once through $0,\ldots,nr-1$.
+The combined family therefore contains all $nr$ roots of $-1$,
+without duplication.
+\end{proof}
+
+\subsection{Selecting the principal $r$th root}
+The notation $z_k^{1/r}$ under \eqref{eq:log} selects one of the
+roots above. It first wraps the angle and then divides it:
+\begin{equation}\label{eq:principal-successive}
+ \boxed{z_k^{1/r}=\exp\!\left(\frac{\ii W(\theta_k)}{r}\right).}
+\end{equation}
+Since $0<\theta_k<2\pi$, put
+\[
+ h_k=\begin{cases}
+ 0,&2k+1\le n,\\
+ 1,&2k+1>n.
+ \end{cases}
+\]
+Then $W(\theta_k)=\theta_k-2\pi h_k$, including the boundary
+$\theta_k=\pi$, and hence
+\begin{equation}\label{eq:principal-bases}
+ z_k^{1/r}
+ =a^{4(2k+1-2nh_k)/(nr)}
+ =b^{4(2k+1-2nh_k)/(3nr)}.
+\end{equation}
+Within \eqref{eq:successive-trig}, this is the root whose index
+satisfies $j\equiv-h_k\pmod r$. Thus dividing the displayed,
+unwrapped angle by $r$ gives a valid root, but need not give the
+principal root.
+
+For example, take $n=3$, $k=2$, and $r=2$. Here
+$\theta_2=5\pi/3$ and $W(\theta_2)=-\pi/3$. The two square roots
+of $z_2$ have angles $5\pi/6$ and $11\pi/6$, and the principal one is
+\[
+ z_2^{1/2}=\exp(-\ii\pi/6)=b^{-2/9}.
+\]
+Across all three cube roots of $-1$, their square roots are exactly
+the six roots of $-1$ with angles
+$\pi/6,\pi/2,5\pi/6,7\pi/6,3\pi/2,11\pi/6$.
+
 \section{Examples}
-For $x=5,7,11$, take $y=1/x$ and $b=1/\sqrt y=\sqrt x$.
-Then $b^{2\ii}=\ee^{\ii\ln x}$, and since
+For $x=5,7,11$, take $y=1/x$ and $c=1/\sqrt y=\sqrt x$.
+Then $c^{2\ii}=\ee^{\ii\ln x}$, and since
 $\ln x\in(-\pi,\pi]$, its $(-\ii)$-power equals $x$.
 In the notation above, these are the values $F(1/x)=x$.
 
@@ -486,7 +587,8 @@ when reducing $t$ modulo $2\pi$.
 The accompanying verification script compares \eqref{eq:algorithm}
 against direct complex evaluation away from the cut, checks
 multiplicative periodicity, the shifted formulas, the powers of
-$(1+\ii)/\sqrt2$, and the modular root cycles, and checks
+both square-root-of-two bases, the modular root cycles, and the
+successive-root and principal-root formulas, and checks
 thresholds using their exact integer indices. These checks supplement
 the proofs; the interval inequalities establish the endpoint values.
 
