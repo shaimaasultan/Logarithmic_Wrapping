@@ -734,8 +734,49 @@ Equivalently,
 \end{equation}
 Indeed, cubing $u=\exp(\ii\pi/6)$ gives the angle $\pi/2$,
 while inversion gives the angle $-\pi/6$, equivalent to $11\pi/6$.
+Thus, among the two classes containing primes greater than $3$,
+the class $1\pmod6$ uses \textbf{three times the reference angle},
+and the class $5\pmod6$ uses \textbf{its negative}.
 Each power of $c$ or $d_-$ in \eqref{eq:common-sixth-cases}
 follows directly from its specified logarithm.
+
+\paragraph{All six residue classes.}
+The same reference point describes every integer index, not just
+the two classes above. If $s=\ell\bmod6$, then
+\begin{equation}\label{eq:all-six-common-point}
+ w_\ell=u^{2s+1},\qquad s=0,\ldots,5.
+\end{equation}
+Since $u^{12}=1$, exponents $7,9,11$ can equivalently be written
+as $-5,-3,-1$, respectively. Table~\ref{tab:all-six-classes}
+lists all classes and their selected angles.
+
+\begin{table}[htbp]
+\centering
+\caption{All six residue classes from the reference angle $\theta=\pi/6$.}
+\label{tab:all-six-classes}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$s=\ell\bmod6$ & Angle in $[0,2\pi)$ & Principal angle & $w_\ell$\\
+\midrule
+$0$ & $\pi/6$ & $\theta$ & $u$\\
+$1$ & $3\pi/6=\pi/2$ & $3\theta$ & $u^3$\\
+$2$ & $5\pi/6$ & $5\theta$ & $u^5$\\
+$3$ & $7\pi/6$ & $-5\theta$ & $u^{-5}$\\
+$4$ & $9\pi/6=3\pi/2$ & $-3\theta$ & $u^{-3}$\\
+$5$ & $11\pi/6$ & $-\theta$ & $u^{-1}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Writing $m_s=1,3,5,-5,-3,-1$ for $s=0,1,2,3,4,5$, respectively,
+also expresses every class in both normalized bases:
+\begin{equation}\label{eq:all-six-common-bases}
+ w_\ell=\cos(m_s\theta)+\ii\sin(m_s\theta)
+       =u^{m_s}=d_-^{-2m_s/3}=c^{-2m_s/9}.
+\end{equation}
+The reference angle is $\pi/6$, whereas moving to the next residue
+class adds $2\theta=\pi/3$. In particular,
+$w_{\ell+1}=u^2w_\ell$ and the cycle closes after six such steps.
 
 The first residue class also follows explicitly from the
 principal-root formula \eqref{eq:cprincipal}. Set $n=3$, $r=2$,
@@ -920,7 +961,8 @@ the modular root cycles, and the
 successive-root and principal-root formulas, and checks
 the odd-numerator parity identity, prime-index residue cases and
 their recovery of $\ee$, the common $\pi/6$ representation, cubic
-index parity and reciprocal relations, as well as
+index parity and reciprocal relations, all six residue-class
+representations and their $\pi/3$ steps, as well as
 thresholds using their exact integer indices. These checks supplement
 the proofs; the interval inequalities establish the endpoint values.
 
@@ -943,6 +985,7 @@ checked the derivations and branch conventions, and prepared and ran
 the accompanying numerical verification. The review described here
 is AI-assisted mathematical checking, not external peer review.
 
+\clearpage
 \begin{thebibliography}{9}
 \bibitem{nist-def}
 National Institute of Standards and Technology,

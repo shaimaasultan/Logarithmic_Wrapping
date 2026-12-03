@@ -433,6 +433,28 @@ e=d_-^{4i/\pi}=c^{4i/(3\pi)}=u^{-6i/\pi},\qquad
 (u^3)^{-2i/\pi}=e,\qquad (u^{-1})^{6i/\pi}=e.
 ```
 
+Among the two classes containing primes greater than 3, **class 1 modulo 6 uses three times the reference angle**, and **class 5 modulo 6 uses its negative**.
+
+All six classes use the same reference point $`u=\cos(\pi/6)+i\sin(\pi/6)`$:
+
+| $`\ell\bmod6`$ | Angle modulo $`2\pi`$ | Principal angle | Using $`u`$ |
+| ---: | --- | --- | --- |
+| 0 | $`\pi/6`$ | $`\pi/6`$ | $`u`$ |
+| 1 | $`3\pi/6=\pi/2`$ | $`\pi/2`$ | $`u^3`$ |
+| 2 | $`5\pi/6`$ | $`5\pi/6`$ | $`u^5`$ |
+| 3 | $`7\pi/6`$ | $`-5\pi/6`$ | $`u^{-5}`$ |
+| 4 | $`9\pi/6=3\pi/2`$ | $`-\pi/2`$ | $`u^{-3}`$ |
+| 5 | $`11\pi/6`$ | $`-\pi/6`$ | $`u^{-1}`$ |
+
+If $`s=\ell\bmod6`$, then $`w_\ell=u^{2s+1}`$. The signed exponents $`m_s=1,3,5,-5,-3,-1`$ for residues $`s=0,1,2,3,4,5`$ give the equivalent base formulas
+
+```math
+w_\ell=\cos(m_s\pi/6)+i\sin(m_s\pi/6)
+=u^{m_s}=d_-^{-2m_s/3}=c^{-2m_s/9}.
+```
+
+The reference angle is $`\pi/6`$, while **each step between consecutive classes adds $`\pi/3`$**: $`w_{\ell+1}=u^2w_\ell`$. The cycle closes after six steps.
+
 All displayed complex powers use the selected principal logarithms.
 
 ### Cubing the cycle detects parity
@@ -494,7 +516,7 @@ For $`y=1/x\gt 0`$, the principal value $`F(y)`$ equals $`x`$ exactly when $`e^{
 | [Paper PDF](reciprocal_wrapping_shaimaa_said_soltan.pdf) | Formatted manuscript with proofs, examples, and references |
 | [LaTeX source](reciprocal_wrapping_shaimaa_said_soltan.tex) | Editable manuscript |
 | [Verification script](verify_formulas.py) | Reproducible checks using the Python standard library |
-| [Verification results](verification_results.json) | Recorded results of 75,376 passing checks |
+| [Verification results](verification_results.json) | Recorded results of 85,381 passing checks |
 
 Run the checks with Python 3:
 

@@ -91,9 +91,14 @@
     "selected_cases_product": 1,
     "selected_cases_inverse_cube_relation": 1,
     "selected_case_reciprocal_common_point": 1,
-    "selected_cases_cube_root_unity_ratio": 1
+    "selected_cases_cube_root_unity_ratio": 1,
+    "all_six_classes_forward_exponent": 2001,
+    "all_six_classes_signed_exponent": 2001,
+    "all_six_classes_d_minus": 2001,
+    "all_six_classes_c": 2001,
+    "all_six_classes_step_pi_over_three": 2001
   },
-  "total_checks": 75376,
+  "total_checks": 85381,
   "maximum_relative_error": 4.983181607687366e-13,
   "endpoint_convention": "Arg(-1)=pi; Arg in (-pi, pi]"
 }

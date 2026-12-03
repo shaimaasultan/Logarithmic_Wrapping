@@ -310,6 +310,20 @@ check_close(case_a, case_b**(-3), 'selected_cases_inverse_cube_relation')
 check_close(1/case_b, common_u, 'selected_case_reciprocal_common_point')
 check_close(case_a, cmath.exp(2j*math.pi/3)*case_b, 'selected_cases_cube_root_unity_ratio')
 
+signed_exponents = (1, 3, 5, -5, -3, -1)
+for index in range(-1000, 1001):
+    residue = index%6
+    signed = signed_exponents[residue]
+    original = cmath.exp(1j*(2*index+1)*math.pi/6)
+    check_close(common_u**(2*residue+1), original, 'all_six_classes_forward_exponent')
+    check_close(common_u**signed, original, 'all_six_classes_signed_exponent')
+    check_close(cmath.exp((-2*signed/3)*log_fourth_base), original,
+                'all_six_classes_d_minus')
+    check_close(cmath.exp((-2*signed/9)*log_third_base), original,
+                'all_six_classes_c')
+    next_value = cmath.exp(1j*(2*(index+1)+1)*math.pi/6)
+    check_close(common_u**2*original, next_value, 'all_six_classes_step_pi_over_three')
+
 report = {'status': 'passed', 'seed': 20261202, 'checks': counts,
           'total_checks': sum(counts.values()),
           'maximum_relative_error': max_error,
