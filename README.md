@@ -380,11 +380,60 @@ To use the unnormalized value directly, retain its full logarithm:
 
 ```math
 L=\mathrm{Log}(-1-i)=\frac{\ln2}{2}-\frac{3\pi i}{4},\qquad
-e^u=(-1-i)^{u/L}\quad(u\in\mathbb{R}),
+e^t=(-1-i)^{t/L}\quad(t\in\mathbb{R}),
 \qquad F(S)=\frac{(-1-i)^{2\pi N(S)/L}}{S}.
 ```
 
 The real part $`\ln2/2`$ matters: the simple imaginary exponents for $`c`$ apply to the normalized base.
+
+### Both residue cases from the same pi/6 point
+
+For this comparison, denote the normalized base $`(1-i)/\sqrt2`$ by $`d_-=a_-`$, keeping $`d=-1-i`$ for the raw intermediate. Then
+
+```math
+d_- =\frac{1-i}{\sqrt2},\qquad
+c=\frac{-1-i}{\sqrt2}=d_-^3,\qquad\theta=\frac{\pi}{6}.
+```
+
+Both cases come from the common point
+
+```math
+u=\cos\theta+i\sin\theta=d_-^{-2/3}=c^{-2/9}.
+```
+
+```math
+w_\ell=\begin{cases}
+\cos(3\theta)+i\sin(3\theta)=d_-^{-2}=c^{-2/3}=i,
+ &\ell\equiv1\pmod6,\\[4pt]
+\cos\theta-i\sin\theta=d_-^{2/3}=c^{2/9}=\sqrt3/2-i/2,
+ &\ell\equiv5\pmod6.
+\end{cases}
+```
+
+Equivalently,
+
+```math
+w_\ell=\begin{cases}
+u^3,&\ell\equiv1\pmod6,\\[2pt]
+u^{-1},&\ell\equiv5\pmod6.
+\end{cases}
+```
+
+The first case also follows from the principal-root formula with $`n=3,r=2,k=1,h_k=0`$:
+
+```math
+c^{-4(2k+1-2nh_k)/(3nr)}=c^{-2/3}
+=\cos(3\pi/6)+i\sin(3\pi/6)=i.
+```
+
+The common point and both bases recover the same constant:
+
+```math
+e=d_-^{4i/\pi}=c^{4i/(3\pi)}=u^{-6i/\pi},\qquad
+(u^3)^{-2i/\pi}=e,\qquad (u^{-1})^{6i/\pi}=e.
+```
+
+All displayed complex powers use the selected principal logarithms.
 
 ## Examples
 
@@ -415,7 +464,7 @@ For $`y=1/x\gt 0`$, the principal value $`F(y)`$ equals $`x`$ exactly when $`e^{
 | [Paper PDF](reciprocal_wrapping_shaimaa_said_soltan.pdf) | Formatted manuscript with proofs, examples, and references |
 | [LaTeX source](reciprocal_wrapping_shaimaa_said_soltan.tex) | Editable manuscript |
 | [Verification script](verify_formulas.py) | Reproducible checks using the Python standard library |
-| [Verification results](verification_results.json) | Recorded results of 71,187 passing checks |
+| [Verification results](verification_results.json) | Recorded results of 71,200 passing checks |
 
 Run the checks with Python 3:
 

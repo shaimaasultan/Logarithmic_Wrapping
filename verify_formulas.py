@@ -265,6 +265,33 @@ for prime in range(5, 1000):
         assert prime%6 in (1, 5)
         counts['prime_index_residue_classes'] = counts.get('prime_index_residue_classes', 0)+1
 
+common_u = cmath.exp(1j*math.pi/6)
+check_close(cmath.exp((-2/3)*log_fourth_base), common_u,
+            'common_pi_six_from_d_minus')
+check_close(cmath.exp((-2/9)*log_third_base), common_u,
+            'common_pi_six_from_c')
+check_close(fourth_base**3, third_base, 'normalized_negative_bases_relation')
+check_close(common_u**3, 1j, 'common_pi_six_first_residue')
+check_close(1/common_u, complex(math.sqrt(3)/2, -0.5),
+            'common_pi_six_fifth_residue')
+check_close(cmath.exp((-2)*log_fourth_base), common_u**3,
+            'common_pi_six_d_minus_first_case')
+check_close(cmath.exp((-2/3)*log_third_base), common_u**3,
+            'common_pi_six_c_first_case')
+check_close(cmath.exp((2/3)*log_fourth_base), 1/common_u,
+            'common_pi_six_d_minus_fifth_case')
+check_close(cmath.exp((2/9)*log_third_base), 1/common_u,
+            'common_pi_six_c_fifth_case')
+check_close(cmath.exp((-6j/math.pi)*cmath.log(common_u)), math.e,
+            'common_pi_six_recovery_of_e')
+check_close(cmath.exp((-2j/math.pi)*cmath.log(common_u**3)), math.e,
+            'common_pi_six_cubed_recovery_of_e')
+check_close(cmath.exp((6j/math.pi)*cmath.log(1/common_u)), math.e,
+            'common_pi_six_inverse_recovery_of_e')
+n,r,k,h = 3,2,1,0
+check_close(cmath.exp((-4*(2*k+1-2*n*h)/(3*n*r))*log_third_base), 1j,
+            'common_pi_six_principal_root_substitution')
+
 report = {'status': 'passed', 'seed': 20261202, 'checks': counts,
           'total_checks': sum(counts.values()),
           'maximum_relative_error': max_error,

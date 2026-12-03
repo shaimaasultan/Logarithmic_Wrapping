@@ -69,9 +69,22 @@
     "index_residue_trigonometric_cases": 666,
     "index_residue_common_base": 666,
     "index_residue_recovery_of_e": 666,
-    "prime_index_residue_classes": 166
+    "prime_index_residue_classes": 166,
+    "common_pi_six_from_d_minus": 1,
+    "common_pi_six_from_c": 1,
+    "normalized_negative_bases_relation": 1,
+    "common_pi_six_first_residue": 1,
+    "common_pi_six_fifth_residue": 1,
+    "common_pi_six_d_minus_first_case": 1,
+    "common_pi_six_c_first_case": 1,
+    "common_pi_six_d_minus_fifth_case": 1,
+    "common_pi_six_c_fifth_case": 1,
+    "common_pi_six_recovery_of_e": 1,
+    "common_pi_six_cubed_recovery_of_e": 1,
+    "common_pi_six_inverse_recovery_of_e": 1,
+    "common_pi_six_principal_root_substitution": 1
   },
-  "total_checks": 71187,
+  "total_checks": 71200,
   "maximum_relative_error": 4.3776099492331593e-13,
   "endpoint_convention": "Arg(-1)=pi; Arg in (-pi, pi]"
 }

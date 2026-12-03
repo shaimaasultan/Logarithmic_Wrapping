@@ -702,6 +702,64 @@ by $\Log c=-3\pi\ii/4$ reproduces the corresponding angle,
 so these formulas give the same complex numbers as the trigonometric,
 $a$-base, and $b$-base forms.
 
+\subsection{A common $\pi/6$ point for the two residue classes}
+To compare the two negative-angle normalized bases, write
+\begin{equation}\label{eq:dminus}
+ d_-:=a_- =\frac{1-\ii}{\sqrt2},\qquad
+ c=\frac{-1-\ii}{\sqrt2}=d_-^3.
+\end{equation}
+The subscript distinguishes $d_-$ from the unnormalized value
+$d=-1-\ii$. Their principal logarithms satisfy
+$\Log d_-=-\ii\pi/4$ and $\Log c=-3\ii\pi/4$.
+With $\theta=\pi/6$, define the common positive-angle point
+\begin{equation}\label{eq:common-sixth-point}
+ \boxed{u=\cos\theta+\ii\sin\theta
+ =d_-^{-2/3}=c^{-2/9}.}
+\end{equation}
+Both residue classes can now be expressed using this same angle:
+\begin{equation}\label{eq:common-sixth-cases}
+ \boxed{w_\ell=\begin{cases}
+ \cos(3\theta)+\ii\sin(3\theta)
+ =d_-^{-2}=c^{-2/3}=\ii,&\ell\equiv1\pmod6,\\[4pt]
+ \cos\theta-\ii\sin\theta
+ =d_-^{2/3}=c^{2/9}=\sqrt3/2-\ii/2,&\ell\equiv5\pmod6.
+ \end{cases}}
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:common-sixth-cycle}
+ w_\ell=\begin{cases}
+ u^3,&\ell\equiv1\pmod6,\\[2pt]
+ u^{-1},&\ell\equiv5\pmod6.
+ \end{cases}
+\end{equation}
+Indeed, cubing $u=\exp(\ii\pi/6)$ gives the angle $\pi/2$,
+while inversion gives the angle $-\pi/6$, equivalent to $11\pi/6$.
+Each power of $c$ or $d_-$ in \eqref{eq:common-sixth-cases}
+follows directly from its specified logarithm.
+
+The first residue class also follows explicitly from the
+principal-root formula \eqref{eq:cprincipal}. Set $n=3$, $r=2$,
+$k=1$. Since $2k+1=n$, $h_k=0$, and
+\begin{equation}\label{eq:common-sixth-root-substitution}
+ c^{-4(2k+1-2nh_k)/(3nr)}
+ =c^{-2/3}
+ =\cos(3\pi/6)+\ii\sin(3\pi/6)=\ii.
+\end{equation}
+This is the principal square root of the middle cube root
+$z_1=-1$.
+
+The same common point recovers the exponential constant:
+\begin{equation}\label{eq:common-sixth-e}
+ \boxed{\ee=d_-^{4\ii/\pi}
+ =c^{4\ii/(3\pi)}=u^{-6\ii/\pi}.}
+\end{equation}
+Using $\Log(u^3)=\ii\pi/2$ and
+$\Log(u^{-1})=-\ii\pi/6$, the two cases of
+\eqref{eq:prime-index-recovery} can also be written
+$(u^3)^{-2\ii/\pi}=\ee$ and $(u^{-1})^{6\ii/\pi}=\ee$.
+These identities use the selected logarithms of the actual
+intermediate values.
+
 \subsection{Using $-1-\ii$ without normalization}
 For the raw intermediate, the principal logarithm includes a real part:
 \begin{equation}\label{eq:rawlog}
@@ -709,11 +767,11 @@ For the raw intermediate, the principal logarithm includes a real part:
 \end{equation}
 Since $L\ne0$, direct principal-power evaluation gives
 \begin{align}
- \ee^u&=d^{u/L}\quad(u\in\mathbb R),\label{eq:rawexp}\\
+ \ee^t&=d^{t/L}\quad(t\in\mathbb R),\label{eq:rawexp}\\
  F(S)&=\frac{d^{2\pi N(S)/L}}{S},\qquad
  z_k=d^{\ii\pi(2k+1)/(nL)}.\label{eq:rawformulas}
 \end{align}
-For example, $d^{u/L}=\exp((u/L)\Log d)=\exp(u)$.
+For example, $d^{t/L}=\exp((t/L)\Log d)=\exp(t)$.
 These formulas use the full logarithm of $d$. Substituting $d$
 for $c$ while keeping the simple imaginary exponents would introduce
 an additional phase from $\ln|d|$ and would not yield the same map.
@@ -806,7 +864,7 @@ all three normalized bases and the raw intermediate $-1-\ii$,
 the modular root cycles, and the
 successive-root and principal-root formulas, and checks
 the odd-numerator parity identity, prime-index residue cases and
-their recovery of $\ee$, as well as
+their recovery of $\ee$, the common $\pi/6$ representation, as well as
 thresholds using their exact integer indices. These checks supplement
 the proofs; the interval inequalities establish the endpoint values.
 
