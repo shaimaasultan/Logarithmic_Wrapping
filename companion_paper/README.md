@@ -10,7 +10,9 @@ This companion paper gives a self-contained derivation of finite reciprocal prod
 - [Independent verification](verify_harmonic_bridge.py)
 - [Recorded verification results](verification_results.json)
 
-The paper includes the original GeoGebra screenshots from pages 7 and 8 of the author's *On Harmonic Series* manuscript as supporting examples. Figure 1 shows the normalized product 4096; Figure 2 shows the alternate normalization 4096/13. The screenshots were extracted unchanged from the source PDF; their captions explain the endpoint convention and their correspondence with the proved identities. The two image files are in [figures](figures/) and are required when compiling the LaTeX source.
+The paper includes the original GeoGebra screenshots from pages 7 and 8 of the author's *On Harmonic Series* manuscript as supporting examples. They show the normalized product 4096 and the alternate normalization 4096/13. The screenshots were extracted unchanged from the source PDF; their captions explain the endpoint convention and their correspondence with the proved identities. An additional author-supplied image illustrates the prime/composite parameters for harmonic denominators 1 through 8. All three image files are in [figures](figures/) and are required when compiling the LaTeX source.
+
+Sections 2.1–2.2 define inclusive termwise counts, tabulate the first nine denominators, and derive the extraction of 1/sqrt(2) = sin(45 degrees). The corrected reindexing starts at -1 with denominator j+2 and shifted count subscripts, preserving every finite harmonic partial sum. The image is retained unchanged; its caption clarifies that harmonic denominators start at 1. The extraction preserves divergence in the infinite limit.
 
 Sections 4.1–4.3 give the general multiplication formulas for the odd-prime factors, distinct odd-composite factors, Odd1, and Odd2. They derive the source's equations (2.1.6.1)–(2.1.6.2), the count P + C + 1 = N/2, and the powers-of-two identities (2.1.7)–(2.1.8), with explicit cutoff and list indices.
 
@@ -25,7 +27,7 @@ python verify_harmonic_bridge.py
 
 At cutoff 26 the implementation reports 8 odd primes, 4 distinct odd composites, and normalized product 4096. At center 12, the endpoints (11, 13) have binary ratio 4.
 
-The supplied verification run passed **9,705 checks**, including partition comparisons through cutoff 2,000, twin centers through 2,000, exact product identities at 100 even cutoffs, and the source's general products and equations (2.1.6)–(2.1.8).
+The supplied verification run passed **11,005 checks**, including partition comparisons through cutoff 2,000, twin centers through 2,000, exact product identities at 100 even cutoffs, the source's general products and equations (2.1.6)–(2.1.8), termwise counts through denominator 200, and 100 reindexed finite harmonic partial sums.
 
 Build with a LaTeX distribution providing the packages named in the source:
 

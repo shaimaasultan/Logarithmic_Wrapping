@@ -55,7 +55,8 @@ one factor of two is assigned to each odd denominator. Here we
 separate the cutoff, the number of terms, and the values of the
 denominators so that no symbol denotes both a count and a prime.
 
-All counting cutoffs in Sections~2--7 are $N=2M$, with an integer
+Unless a termwise cutoff is explicitly specified, counting cutoffs
+in Sections~2--7 are $N=2M$, with an integer
 $M\ge1$. Odd denominators are exactly $3,5,\ldots,2M-1$;
 there are $M-1$ of them. Products over empty sets equal $1$ and
 their counts equal $0$. A composite is an integer greater than one
@@ -105,6 +106,105 @@ giving the exact relation
 \end{equation}
 This split partitions \emph{all integers}, rather than prime
 powers or only prime divisors of $2M$.
+
+\subsection{Prime and composite parameters for each harmonic term}
+For each integer denominator $t\ge1$, let $\widehat P_t$ and
+$\widehat C_t$ count the odd primes and odd composites at most $t$.
+These termwise counts are distinct from the even-cutoff subscript
+$M$ used elsewhere: explicitly,
+\begin{equation}\label{eq:term-counts}
+ \widehat P_t=P_{\lfloor(t+1)/2\rfloor},\qquad
+ \widehat C_t=C_{\lfloor(t+1)/2\rfloor},\qquad
+ r_t:=\left\lfloor\frac{t-1}{2}\right\rfloor
+     =\widehat P_t+\widehat C_t.
+\end{equation}
+For odd $t$, the new denominator itself is included. For even $t$,
+the counts are unchanged from $t-1$. In particular, both counts
+are zero at $t=1,2$. Thus each harmonic term has the exact
+powers-of-two representation
+\begin{equation}\label{eq:term-binary-weight}
+ \boxed{\frac1t=
+ \frac{2^{\widehat P_t+\widehat C_t}}{2^{r_t}\,t},\qquad t\ge1.}
+\end{equation}
+The numerator and denominator powers cancel because their
+exponents count the same classified odd values.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$t$ & $\widehat P_t$ & $\widehat C_t$ & $r_t$ & Harmonic term\\
+\midrule
+1 & 0 & 0 & 0 & $1$\\
+2 & 0 & 0 & 0 & $1/2$\\
+3 & 1 & 0 & 1 & $1/3$\\
+4 & 1 & 0 & 1 & $1/4$\\
+5 & 2 & 0 & 2 & $1/5$\\
+6 & 2 & 0 & 2 & $1/6$\\
+7 & 3 & 0 & 3 & $1/7$\\
+8 & 3 & 0 & 3 & $1/8$\\
+9 & 3 & 1 & 4 & $1/9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first eight rows agree with the author's supplied image;
+the ninth shows the first odd-composite increment.
+
+\subsection{Extracting one over square root of two and reindexing}
+For any real $a$, and with the same parameters in both numerators,
+\begin{equation}\label{eq:extract-half-power}
+ \frac{2^{P+C}}{2^a}
+ =\frac1{\sqrt2}\frac{2^{P+C}}{2^{a-1/2}}.
+\end{equation}
+Lowering the denominator exponent by $1/2$ multiplies the inner
+term by $\sqrt2$, exactly compensating for the extracted factor.
+Since $1/\sqrt2=\sin(\pi/4)=\sin45^\circ$, the finite partial sum
+can be written
+\begin{equation}\label{eq:harmonic-sine-extraction}
+ \mathcal H_L=\sin(\pi/4)
+ \sum_{t=1}^{L}
+ \frac{2^{\widehat P_t+\widehat C_t}}{2^{r_t-1/2}\,t}.
+\end{equation}
+Reindexing is a separate step. Put $j=t-2$, so $t=j+2$.
+Then the first index becomes $-1$, the last becomes $L-2$,
+and both count subscripts must shift with the denominator:
+\begin{equation}\label{eq:harmonic-negative-index}
+ \boxed{\mathcal H_L=\sin(\pi/4)
+ \sum_{j=-1}^{L-2}
+ \frac{2^{\widehat P_{j+2}+\widehat C_{j+2}}}
+ {2^{\lfloor(j+1)/2\rfloor-1/2}\,(j+2)}.}
+\end{equation}
+At $j=-1$, the inner term is $\sqrt2$, which becomes $1$
+after multiplication by $\sin(\pi/4)$. At $j=0$, the inner term
+is $\sqrt2/2$, which becomes $1/2$. No denominator vanishes.
+The floor is essential for alternating odd and even denominators;
+the even-cutoff identity $P_M+C_M=M-1$ cannot be inserted with
+a half-integer count index.
+
+The expression in \eqref{eq:harmonic-negative-index} is a sum
+indexed from $-1$, not the undefined sum of $1/j$ through $j=0$.
+Every finite equality is exact. In the limit $L\to\infty$,
+the partial sums on both sides diverge to $+\infty$. One may
+describe the equality through those partial sums, but extracting
+$\sin45^\circ$ does not produce a finite sum, alter convergence,
+or establish a zeta functional equation.
+
+\clearpage
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.73\linewidth,height=.76\textheight,keepaspectratio]
+ {figures/harmonic_term_pc_parameters.png}
+\caption{Author-supplied image of source Section~4.1, showing
+the reciprocal multiplication chains and prime/composite counts
+for denominators $1$ through $8$. Its parameters correspond to
+$\widehat P_t,\widehat C_t$ in \eqref{eq:term-counts}.
+The image is reproduced unchanged. Its displayed summation
+starting at $N=0$ is interpreted here with harmonic denominators
+$t\ge1$; the corrected negative-index form is
+\eqref{eq:harmonic-negative-index}, with denominator $j+2$.
+The image supports the termwise count examples; the extraction
+identity itself is proved algebraically above.}
+\label{fig:termwise-source}
+\end{figure}
+\clearpage
 
 \section{The linear sum and forward composite generation}
 The fixed-coefficient sum of \cite{wrapping}, at the phase $z=-1$, is
@@ -312,7 +412,6 @@ At cutoff $26$, $M=13$, $P_M=8$, and $C_M=4$, so
  \frac{2^8\,2^4}{Q_{\rm p}(13)Q_{\rm c}(13)}&=D_{13}=13U_{13}.
 \end{align}
 
-\clearpage
 \section{Exact example at cutoff 26}
 Take $M=13$, so the twelve odd denominators run from $3$ to $25$.
 They partition as follows:
@@ -534,11 +633,14 @@ the count and twin-center criteria with that sieve. It also checks
 the angle formulas and the complex-power factor representation
 numerically away from the branch cut. The machine-readable
 \texttt{verification\_results.json} records the actual tested ranges
-and the check total. The supplied run passed $9\,705$ checks:
+and the check total. The supplied run passed $11\,005$ checks:
 partitions and binary exponents for $1\le M\le1000$, twin centers
 for $2\le M\le1000$, and exact product identities for
 $1\le M\le100$, together with the additional checks listed in
-that report. Tests support reproducibility; the proofs above
+that report. The additional termwise checks cover denominators
+$1$ through $200$ and reindexed finite harmonic sums through
+$L=100$, including exact squared identities for the positive
+$\sqrt2$ factors. Tests support reproducibility; the proofs above
 establish the general finite identities.
 \begin{verbatim}
 python harmonic_bridge.py --cutoff 26 --center 12

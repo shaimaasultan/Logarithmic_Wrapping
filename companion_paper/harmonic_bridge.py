@@ -43,6 +43,15 @@ def binary_exponent(M):
     return M - 1 - len(composites)
 
 
+def term_parameters(t):
+    """Inclusive odd-prime/composite counts for denominator t >= 1."""
+    require_positive_integer(t)
+    primes, composites = partition((t + 1) // 2)
+    return {"t": t, "odd_prime_count": len(primes),
+            "odd_composite_count": len(composites),
+            "binary_exponent": (t - 1) // 2}
+
+
 def fraction_product(values):
     return prod(values, start=Fraction(1))
 

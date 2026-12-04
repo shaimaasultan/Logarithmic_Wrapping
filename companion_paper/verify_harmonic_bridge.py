@@ -6,7 +6,7 @@ import math
 from fractions import Fraction
 from pathlib import Path
 from harmonic_bridge import (binary_exponent, exact_products, f,
-                             partition, twin_center)
+                             partition, term_parameters, twin_center)
 
 counts = {}
 
@@ -74,6 +74,35 @@ for M in range(1, 101):
     check(v['U'] == Fraction(math.comb(2*M, M), 2**M),
           'odd1_binomial_closed_form')
 
+for t in range(1, 201):
+    row = term_parameters(t)
+    P, C = row['odd_prime_count'], row['odd_composite_count']
+    exponent = row['binary_exponent']
+    expected_P = sum(bool(prime[k]) for k in range(3, t+1, 2))
+    check(P == expected_P, 'termwise_prime_parameters')
+    check(P + C == exponent, 'termwise_count_partition')
+    term = Fraction(2**(P+C), 2**exponent * t)
+    check(term == Fraction(1, t), 'termwise_binary_harmonic_weight')
+    j = t - 2
+    check(exponent == (j+1)//2 and j+2 == t,
+          'negative_index_endpoints_and_exponent')
+    # Positive inner term squared: exactly 2 times the harmonic term squared.
+    inner_squared = Fraction(2**(2*(P+C)+1), 2**(2*exponent)*t*t)
+    check(inner_squared * Fraction(1, 2) == term*term,
+          'sine_extraction_squared_exact')
+    inner_float = 2**(P+C) / (2**(exponent-0.5) * t)
+    close(math.sin(math.pi/4) * inner_float, Fraction(1, t),
+          'sine_extraction_numerical')
+
+for L in range(1, 101):
+    actual = sum((Fraction(2**(term_parameters(j+2)['odd_prime_count']
+                              + term_parameters(j+2)['odd_composite_count']),
+                           2**((j+1)//2) * (j+2))
+                  for j in range(-1, L-1)), start=Fraction(0))
+    expected = sum((Fraction(1, t) for t in range(1, L+1)),
+                   start=Fraction(0))
+    check(actual == expected, 'reindexed_finite_harmonic_sums')
+
 v = exact_products(13)
 for key, expected in {'Qp': Fraction(221184, 676039),
                       'Qc': Fraction(512, 675),
@@ -115,6 +144,8 @@ report = {
     'partition_cutoff_indices_M': [1, 1000],
     'exact_product_indices_M': [1, 100],
     'twin_center_indices_M': [2, 1000],
+    'termwise_denominators': [1, 200],
+    'reindexed_partial_sum_limits': [1, 100],
     'arithmetic': 'integer and Fraction; complex checks use a tolerance',
 }
 Path(__file__).with_name('verification_results.json').write_text(
