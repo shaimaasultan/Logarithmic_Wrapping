@@ -12,6 +12,8 @@ This companion paper gives a self-contained derivation of finite reciprocal prod
 
 The paper includes the original GeoGebra screenshots from pages 7 and 8 of the author's *On Harmonic Series* manuscript as supporting examples. Figure 1 shows the normalized product 4096; Figure 2 shows the alternate normalization 4096/13. The screenshots were extracted unchanged from the source PDF; their captions explain the endpoint convention and their correspondence with the proved identities. The two image files are in [figures](figures/) and are required when compiling the LaTeX source.
 
+Sections 4.1–4.3 give the general multiplication formulas for the odd-prime factors, distinct odd-composite factors, Odd1, and Odd2. They derive the source's equations (2.1.6.1)–(2.1.6.2), the count P + C + 1 = N/2, and the powers-of-two identities (2.1.7)–(2.1.8), with explicit cutoff and list indices.
+
 The finite identities encode classification after composite exclusion. They do not remove the need to classify composites or prove that infinitely many twin primes exist. The source manuscript *On Harmonic Series* is credited in the paper; its original personal contact details are not reproduced.
 
 Python 3.10 or later, standard library only:
@@ -23,7 +25,7 @@ python verify_harmonic_bridge.py
 
 At cutoff 26 the implementation reports 8 odd primes, 4 distinct odd composites, and normalized product 4096. At center 12, the endpoints (11, 13) have binary ratio 4.
 
-The supplied verification run passed **9,005 checks**, including partition comparisons through cutoff 2,000, twin centers through 2,000, and exact product identities at 100 even cutoffs.
+The supplied verification run passed **9,705 checks**, including partition comparisons through cutoff 2,000, twin centers through 2,000, exact product identities at 100 even cutoffs, and the source's general products and equations (2.1.6)–(2.1.8).
 
 Build with a LaTeX distribution providing the packages named in the source:
 

@@ -62,6 +62,17 @@ for M in range(1, 101):
     check(Dp * v['Qp'] == 2**len(primes), 'prime_normalized_product')
     check(Dc * v['Qc'] == 2**len(composites), 'composite_normalized_product')
     check(Dp * Dc == v['D'], 'split_normalization')
+    check(Fraction(1, v['Qp']) == Fraction(1, 2**len(primes)) * Dp,
+          'source_general_prime_reciprocal')
+    check(Fraction(1, v['Qc']) == Fraction(1, 2**len(composites)) * Dc,
+          'source_general_composite_reciprocal')
+    numerator = 2**len(primes) * 2**len(composites)
+    check(numerator / O == v['D'], 'source_2161_odd2')
+    check(numerator / O == M * v['U'], 'source_2162_odd1')
+    check(Fraction(numerator, 2**M) == Fraction(1, 2), 'source_217_half')
+    check(Fraction(numerator, 2**(M-1)) == 1, 'source_218_one')
+    check(v['U'] == Fraction(math.comb(2*M, M), 2**M),
+          'odd1_binomial_closed_form')
 
 v = exact_products(13)
 for key, expected in {'Qp': Fraction(221184, 676039),

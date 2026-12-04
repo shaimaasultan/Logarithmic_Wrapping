@@ -208,6 +208,111 @@ Then
 Each extracted two records one classified denominator; it is
 not the prime factorization of that denominator.
 
+\subsection{General multiplication formulas for each class}
+List the odd primes below $2M$ in increasing order as
+$p_1,\ldots,p_{P_M}$ and the distinct odd composites below $2M$
+as $c_1,\ldots,c_{C_M}$. The subscript is a position in a list,
+not the numerical value of the prime or composite. Then the
+source's prime and composite products have the general forms
+\begin{align}
+ Q_{\rm p}(M)&=\prod_{t=1}^{P_M}\left(1-\frac1{p_t}\right)
+ =2^{P_M}\prod_{t=1}^{P_M}\frac{(p_t-1)/2}{p_t},
+ \label{eq:general-prime-product}\\
+ Q_{\rm c}(M)&=\prod_{t=1}^{C_M}\left(1-\frac1{c_t}\right)
+ =2^{C_M}\prod_{t=1}^{C_M}\frac{(c_t-1)/2}{c_t}.
+ \label{eq:general-composite-product}
+\end{align}
+Equivalently, the reciprocal formulas that extract one factor
+$1/2$ per denominator are
+\begin{align}
+ \frac1{Q_{\rm p}(M)}
+ &=2^{-P_M}\prod_{t=1}^{P_M}\frac{p_t}{(p_t-1)/2},
+ \label{eq:general-prime-reciprocal}\\
+ \frac1{Q_{\rm c}(M)}
+ &=2^{-C_M}\prod_{t=1}^{C_M}\frac{c_t}{(c_t-1)/2}.
+ \label{eq:general-composite-reciprocal}
+\end{align}
+For an individual composite $c=f(d,b+2)=db$, the relevant factors are
+\begin{equation}\label{eq:individual-composite-factor}
+ 1-\frac1c=\frac{db-1}{db},\qquad
+ \frac{c}{(c-1)/2}=\frac{2db}{db-1},\qquad
+ \frac{2db}{db-1}\frac{db-1}{db}=2.
+\end{equation}
+For an individual prime $p$, the corresponding factors are
+$(p-1)/p$ and $2p/(p-1)$, again with product $2$.
+The composite product includes each value $c$ once, even when
+it has more than one factorization $db$.
+
+The general multiplication formulas for all odd denominators are
+\begin{align}
+ \operatorname{Odd1}(2M)=U_M
+ &=\prod_{a=1}^{M-1}\frac{2a+1}{a+1}
+ =\prod_{m\in\PP_M\cup\CP_M}\frac{2m}{m+1},
+ \label{eq:general-odd1-product}\\
+ \operatorname{Odd2}(2M)=D_M
+ &=\prod_{a=1}^{M-1}\frac{2a+1}{a}
+ =\prod_{m\in\PP_M\cup\CP_M}\frac{2m}{m-1}.
+ \label{eq:general-odd2-product}
+\end{align}
+In these formulas $a$ runs through consecutive integers, whereas
+$p_t$ and $c_t$ run through the classified lists. Replacing those
+lists by an unfiltered consecutive range would include the wrong
+denominators. As an additional closed form, separating the even
+factors from $(2M)!$ gives
+\begin{equation}\label{eq:odd-factorial-products}
+ \boxed{U_M=\frac{\binom{2M}{M}}{2^M},\qquad D_M=M U_M.}
+\end{equation}
+Indeed, $1\cdot3\cdots(2M-1)=(2M)!/(2^M M!)$;
+the denominators in $U_M$ multiply to $M!$ and those in $D_M$
+to $(M-1)!$. These forms include the empty case $M=1$.
+
+\subsection{Source Section 2.1.6: combining the four products}
+Multiplying the two reciprocal products in
+\eqref{eq:general-prime-reciprocal} and
+\eqref{eq:general-composite-reciprocal} gives
+\begin{equation}\label{eq:source-216-derivation}
+ \frac1{Q_{\rm p}(M)Q_{\rm c}(M)}
+ =2^{-(P_M+C_M)}
+   \prod_{m\in\PP_M\cup\CP_M}\frac{2m}{m-1}
+ =2^{-(P_M+C_M)}D_M.
+\end{equation}
+Rearranging yields the multiplication equations corresponding
+to source labels (2.1.6.1) and (2.1.6.2):
+\begin{align}
+ \boxed{\frac{2^{P_M}2^{C_M}}{Q_{\rm p}(M)Q_{\rm c}(M)}
+       =D_M=\operatorname{Odd2}(2M),}
+ \label{eq:source-2161}\\
+ \boxed{\frac{2^{P_M}2^{C_M}}{Q_{\rm p}(M)Q_{\rm c}(M)}
+       =M U_M=\frac N2\operatorname{Odd1}(N),\quad N=2M.}
+ \label{eq:source-2162}
+\end{align}
+The second line uses $D_M/U_M=M$, whose telescoping proof was
+given in Theorem~\ref{thm:normalized}. Thus all four products
+combine without a remaining unclassified odd denominator.
+
+\subsection{Source Section 2.1.7: the count and the factor one-half}
+The count identity and its two powers-of-two forms are
+\begin{align}
+ \boxed{P_M+C_M+1=M=\frac N2,}\label{eq:source-217-count}\\
+ \boxed{\frac{2^{P_M}2^{C_M}}{2^M}=\frac12,}
+ \label{eq:source-217-half}\\
+ \boxed{\frac{2^{P_M}2^{C_M}}{2^{M-1}}=1.}
+ \label{eq:source-218-one}
+\end{align}
+These reproduce source labels (2.1.7) and (2.1.8) with an explicit
+cutoff. There are $M$ odd positive integers below $2M$ when $1$
+is included. Of these, $M-1$ are the classified denominators;
+$1$ is neither prime nor composite. This accounts for the extra
+one in the count and for the missing factor of two relative to
+$2^M$. It does not assert that every harmonic term equals $1/2$.
+At cutoff $26$, $M=13$, $P_M=8$, and $C_M=4$, so
+\begin{align}
+ \frac{2^8\,2^4}{2^{13}}&=\frac12,\qquad
+ \frac{2^8\,2^4}{2^{12}}=1,\label{eq:source-217-example}\\
+ \frac{2^8\,2^4}{Q_{\rm p}(13)Q_{\rm c}(13)}&=D_{13}=13U_{13}.
+\end{align}
+
+\clearpage
 \section{Exact example at cutoff 26}
 Take $M=13$, so the twelve odd denominators run from $3$ to $25$.
 They partition as follows:
@@ -429,7 +534,7 @@ the count and twin-center criteria with that sieve. It also checks
 the angle formulas and the complex-power factor representation
 numerically away from the branch cut. The machine-readable
 \texttt{verification\_results.json} records the actual tested ranges
-and the check total. The supplied run passed $9\,005$ checks:
+and the check total. The supplied run passed $9\,705$ checks:
 partitions and binary exponents for $1\le M\le1000$, twin centers
 for $2\le M\le1000$, and exact product identities for
 $1\le M\le100$, together with the additional checks listed in

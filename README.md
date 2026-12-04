@@ -813,7 +813,7 @@ The verification checks compare the formulas with direct complex evaluation, mul
 
 [Finite Harmonic Products, Composite Exclusion, and Powers-of-Two Prime-Count Encodings](companion_paper/harmonic_products_composite_exclusion.pdf) develops the harmonic-product connection in a separate, self-contained paper. It includes proofs, explicit endpoints, distinct-composite counting through the sum, binary prime-count and twin-center ratios, complex-power connections, the cutoff-26 example, and a code appendix. **Author: shaimaa said soltan; written and reviewed by GPT (OpenAI), with an explicit contribution statement.**
 
-[Source, implementation, and verification](companion_paper/README.md) accompany the paper. All 9,005 recorded checks passed. These identities encode prime classification after composite exclusion and do not independently resolve that classification or the infinitude of twin primes.
+[Source, implementation, and verification](companion_paper/README.md) accompany the paper. All 9,705 recorded checks passed. The detailed products and counting equations from source Sections 2.1.6–2.1.7 are derived with explicit endpoints. These identities encode prime classification after composite exclusion and do not independently resolve that classification or the infinitude of twin primes.
 
 ## Mathematical background and credits
 

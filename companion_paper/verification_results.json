@@ -16,6 +16,13 @@
     "prime_normalized_product": 100,
     "composite_normalized_product": 100,
     "split_normalization": 100,
+    "source_general_prime_reciprocal": 100,
+    "source_general_composite_reciprocal": 100,
+    "source_2161_odd2": 100,
+    "source_2162_odd1": 100,
+    "source_217_half": 100,
+    "source_218_one": 100,
+    "odd1_binomial_closed_form": 100,
     "cutoff_26_source_values": 4,
     "duplicate_product_45_present": 1,
     "sum_factor_witness": 784,
@@ -24,7 +31,7 @@
     "binary_complex_power_representation": 16,
     "invalid_cutoff_index_rejected": 4
   },
-  "total_checks": 9005,
+  "total_checks": 9705,
   "independent_sieve_limit": 2001,
   "partition_cutoff_indices_M": [
     1,
