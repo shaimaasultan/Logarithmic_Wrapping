@@ -22,6 +22,8 @@ The paper includes the original GeoGebra screenshots from pages 7 and 8 of the a
 
 Sections 2.1–2.2 define inclusive termwise counts, tabulate the first nine denominators, and derive the extraction of 1/sqrt(2) = sin(45 degrees). The corrected reindexing starts at -1 with denominator j+2 and shifted count subscripts, preserving every finite harmonic partial sum. The image is retained unchanged; its caption clarifies that harmonic denominators start at 1. The extraction preserves divergence in the infinite limit.
 
+Beside the termwise image, a boxed identity also displays H_L = (1/2) times the sum of 2^(P_N+C_N) / (2^(r_N-1) N), with r_N = floor((N-1)/2) = P_N+C_N. The separate count R_N = r_N+1 includes the integer 1, giving P_N+C_N+1 = R_N. The inner summands are exactly 2/N.
+
 Sections 4.1–4.3 give the general multiplication formulas for the odd-prime factors, distinct odd-composite factors, Odd1, and Odd2. They derive the source's equations (2.1.6.1)–(2.1.6.2), the count P + C + 1 = N/2, and the powers-of-two identities (2.1.7)–(2.1.8), with explicit cutoff and list indices.
 
 The finite identities encode classification after composite exclusion. They do not remove the need to classify composites or prove that infinitely many twin primes exist. The source manuscript *On Harmonic Series* is credited in the paper; its original personal contact details are not reproduced.

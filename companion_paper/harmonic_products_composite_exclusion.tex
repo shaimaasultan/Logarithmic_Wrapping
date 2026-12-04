@@ -223,6 +223,27 @@ or establish a zeta functional equation.
 
 \begin{figure}[htbp]
 \centering
+\begin{minipage}{\linewidth}
+\small
+\textbf{Extracting a common factor $1/2$.} For the termwise
+parameters illustrated below, the finite harmonic sum is
+\begin{equation}\label{eq:harmonic-half-extraction}
+ \boxed{\mathcal H_L=\sum_{N=1}^{L}\frac1N
+ =\frac12\sum_{N=1}^{L}
+ \frac{2^{\widehat P_N+\widehat C_N}}{2^{r_N-1}\,N},
+ \qquad r_N=\left\lfloor\frac{N-1}{2}\right\rfloor.}
+\end{equation}
+Here $\widehat P_N+\widehat C_N=r_N$, so every inner summand
+equals $2/N$. Thus the inner series begins
+$2+1+2/3+2/4+\cdots$. If the count includes the integer $1$,
+write $R_N=r_N+1=\lceil N/2\rceil$ instead; then
+$\widehat P_N+\widehat C_N+1=R_N$. In particular,
+$P_M+C_M+1=M$ at the even cutoff $N=2M$.
+The factor $N$ multiplies the denominator $2^{r_N-1}$.
+The identities hold at every finite cutoff, with divergence
+preserved as $L\to\infty$.
+\end{minipage}
+\medskip
 \includegraphics[width=.73\linewidth,height=.76\textheight,keepaspectratio]
  {figures/harmonic_term_pc_parameters.png}
 \caption{Author-supplied image of source Section~4.1, showing
@@ -233,8 +254,10 @@ The image is reproduced unchanged. Its displayed summation
 starting at $N=0$ is interpreted here with harmonic denominators
 $t\ge1$; the corrected negative-index form is
 \eqref{eq:harmonic-negative-index}, with denominator $j+2$.
-The image supports the termwise count examples; the extraction
-identity itself is proved algebraically above.}
+The image supports the termwise count examples; the $1/2$
+extraction above it follows by cancelling the equal count
+exponents, while the $\sin45^\circ$ extraction is derived in
+\eqref{eq:harmonic-sine-extraction}.}
 \label{fig:termwise-source}
 \end{figure}
 \clearpage
