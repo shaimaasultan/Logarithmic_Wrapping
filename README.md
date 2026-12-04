@@ -636,6 +636,50 @@ The gap is independent of the starting index n. For nonzero T, dividing the forw
 
 For T = 1, the outputs are $`f(1,n)=n-2`$ and $`f(1,n+2)=n`$. They form a twin-prime pair exactly when both endpoints are prime: n = 13 gives (11, 13), while n = 15 gives (13, 15). The gap supplies the spacing; both endpoints still require composite exclusion. For positive integer $`T\ge2`$ and $`n\ge4`$, both outputs are composite and the output gap is 2T.
 
+### Power period 2 and integer gap 2
+
+These are different meanings of 2. A power period returns a point to the same value; an additive gap separates two integer values. For the roots of Equation (41), let $`A=2k+1+2nj`$. The exact power period is
+
+```math
+P=\frac{2nr}{\gcd(A,2nr)}.
+```
+
+For odd n and r, selecting $`k=(n-1)/2`$ and $`j=(r-1)/2`$ gives $`A=nr`$, $`w=-1`$, and P = 2. If both n and r exceed 1, nr is composite because it has that nontrivial factorization. Period 2 alone does not establish this: n = 1 and an odd prime r give the same point. Likewise, dividing an angle by a composite number alone does not imply period 2: $`e^{i\pi/221}`$ has period 442.
+
+```math
+(-1)^{a+2}=(-1)^a,\qquad
+f(1,a+4)-f(1,a+2)=2,\qquad a\ge0.
+```
+
+A step of two repeats the root power but increases the unit-coefficient sum by two. The power index and sum index remain distinct parameters. For general nonzero T, the normalized sum gap is 2 and the actual output gap is 2T. Twin primes require an additive gap of 2 and primality of both endpoints.
+
+### Relative locations of twin-prime candidates
+
+Except for (3, 5), every twin-prime pair must lie around a multiple of 6:
+
+```math
+p_-=6q-1=f(1,6q+1),\qquad
+p_+=6q+1=f(1,6q+3),\qquad q\ge1.
+```
+
+For $`V(t)=e^{i\pi t/6}`$, their angle locations are
+
+```math
+V(p_-)=(-1)^q e^{-i\pi/6},\qquad
+V(p_+)=(-1)^q e^{i\pi/6}.
+```
+
+They lie at angles $`q\pi\pm\pi/6`$: symmetric around the midpoint angle $`q\pi`$, separated by $`\pi/3`$. Incrementing q rotates both points by pi; incrementing it by 2 returns them to their previous locations. This explains the alternating factor without establishing primality.
+
+| q | Candidate pair | Result |
+|---:|:---:|---|
+| 1 | (5, 7) | Twin primes |
+| 2 | (11, 13) | Twin primes |
+| 3 | (17, 19) | Twin primes |
+| 4 | (23, 25) | Excluded: 25 is composite |
+
+The formulas establish relative candidate locations; both endpoints still require composite exclusion.
+
 ## Modular-angle candidates and composite exclusion
 
 For odd positive $`T`$, put $`\ell=(T-1)/2`$. Then

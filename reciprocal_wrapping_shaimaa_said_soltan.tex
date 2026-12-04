@@ -1183,6 +1183,80 @@ it does not establish primality of either endpoint. For a positive
 integer coefficient $T\ge2$ and $n\ge4$, both outputs are composite
 products and their gap is $2T$, rather than $2$.
 
+\subsection{Two meanings of the number two}
+An additive gap between integers and a multiplicative power period
+describe different operations. For the roots of
+\eqref{eq:successive-trig}, put $A=2k+1+2nj$. Their exact power
+period, meaning the least positive integer $P$ for which
+$w_{k,j}^{P}=1$, is
+\begin{equation}\label{eq:root-exact-power-period}
+ \boxed{P=\frac{2nr}{\gcd(A,2nr)}.}
+\end{equation}
+Indeed, $w_{k,j}^{P}=1$ is equivalent to $2nr$ dividing $AP$.
+If $n,r$ are odd, the indices
+$k=(n-1)/2$ and $j=(r-1)/2$ give $A=nr$, so
+$w_{k,j}=-1$ and $P=2$. If also $n,r>1$, their product $nr$
+is composite; its nontrivial factorization establishes this fact.
+Period $2$ alone does not establish compositeness, since the same
+point occurs when $n=1$ and $r$ is an odd prime. Nor does division
+of an angle by a composite number force period $2$:
+$\exp(\ii\pi/221)$ has period $442$, whereas
+$\exp(\ii\pi\,221/221)=-1$ has period $2$.
+
+For any integer power index $a\ge0$, the period-two point obeys
+\begin{equation}\label{eq:period-versus-gap}
+ \boxed{(-1)^{a+2}=(-1)^a,\qquad
+        f(1,a+4)-f(1,a+2)=2.}
+\end{equation}
+Thus a step of two returns the root power to the same value but
+increases the unit-coefficient sum by two. The power index and sum
+index are distinct parameters; their comparison is a shared index
+step, not an identity between the two operations.
+For general $T\ne0$, the normalized sum gap is $2$ by
+\eqref{eq:normalized-two-gap}; its actual output gap is $2T$.
+A twin-prime gap is the additive difference $p_+-p_-=2$ between
+two distinct primes, and requires primality of both endpoints.
+
+\subsection{Relative locations of twin-prime candidates}
+Apart from the pair $(3,5)$, every twin-prime pair must have the form
+\begin{equation}\label{eq:twin-relative-integers}
+ \boxed{p_-=6q-1,\qquad p_+=6q+1,\qquad q\ge1.}
+\end{equation}
+To see this, primes greater than $3$ lie in the classes $1$ and $5$
+modulo $6$. Of two such numbers differing by $2$, the smaller must
+have residue $5$ and the larger residue $1$.
+Their midpoint is $6q$, and the corresponding sum positions are
+\begin{equation}\label{eq:twin-relative-sums}
+ \boxed{p_-=f(1,6q+1),\qquad p_+=f(1,6q+3).}
+\end{equation}
+Applying the angle map $V(t)=\exp(\ii\pi t/6)$ gives
+\begin{equation}\label{eq:twin-relative-angles}
+ \boxed{V(p_-)=(-1)^q\ee^{-\ii\pi/6},\qquad
+        V(p_+)=(-1)^q\ee^{\ii\pi/6}.}
+\end{equation}
+The two candidates lie at angles $q\pi-\pi/6$ and
+$q\pi+\pi/6$, symmetrically around $q\pi$, with angular
+separation $\pi/3$. Increasing $q$ by one rotates both points by
+$\pi$; increasing $q$ by two returns them to their previous
+locations. This explains the alternating factor $(-1)^q$ in the
+angle representation, independently of whether the endpoints
+are prime.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$q$ & Candidate pair & Composite-exclusion outcome \\
+\midrule
+1 & $(5,7)$ & Twin primes \\
+2 & $(11,13)$ & Twin primes \\
+3 & $(17,19)$ & Twin primes \\
+4 & $(23,25)$ & Excluded: $25=5^2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+These are relative candidate locations, not a criterion that makes
+every candidate pair prime. Both endpoints must pass the divisor
+criterion in the next section.
+
 \section{Modular-angle candidates and composite exclusion}
 \subsection{Relating an odd integer to the root index}
 For an odd positive integer $T$, set $\ell=(T-1)/2$. The modular
