@@ -4,6 +4,8 @@
 
 This companion paper gives a self-contained derivation of finite reciprocal products, forward composite generation through `f(T,n) = T(n-2)`, normalized powers of two, and prime and twin-prime count encodings. It includes the cutoff-26 example, the connection to principal complex powers, proofs, and the implementation as an appendix.
 
+**Parity convention:** P counts odd primes; C counts only odd composites, with c > 1, c < 2M, c = 1 modulo 2, and c composite. The termwise counts use the inclusive upper bound c <= t. Even(M) = E_M handles the other parity: the prime 2 and all even composites through 2M. Every even integer greater than 2 is composite. Odd1 and Odd2 normalize the same odd denominators; they are not disjoint integer classes. The integer 1 is neither prime nor composite. Thus the termwise composite count remains zero through denominator 8 and first increases at 9.
+
 - [Paper PDF](harmonic_products_composite_exclusion.pdf)
 - [Editable LaTeX source](harmonic_products_composite_exclusion.tex)
 - [Exact-arithmetic implementation](harmonic_bridge.py)

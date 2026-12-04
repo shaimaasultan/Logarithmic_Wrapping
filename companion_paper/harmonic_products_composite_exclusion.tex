@@ -64,6 +64,29 @@ with a nontrivial factorization. The prime $2$ is excluded from
 the odd-prime count and is handled separately when necessary.
 The phrase ``composite primes'' in the source is interpreted here
 as \emph{odd composite integers}, not a separate kind of prime.
+More explicitly, throughout the paper the class counted by $C_M$ is
+\begin{equation}\label{eq:odd-composite-convention}
+ \boxed{\CP_M=\{c\in\N:1<c<2M,\ c\equiv1\pmod2,
+                         \ c\text{ is composite}\}.}
+\end{equation}
+The parity condition $c\not\equiv0\pmod2$, equivalently
+$c\equiv1\pmod2$, is required \emph{together with} compositeness.
+Odd primes and $1$ are therefore excluded. The termwise count
+$\widehat C_t$ has the same condition, with upper bound $c\le t$.
+
+The other parity group consists of the even denominators
+$2,4,\ldots,2M$. We write $\operatorname{Even}(M):=E_M$ when
+$M$ denotes the number of even factors, with $E_M$ defined in
+\eqref{eq:even}. In the source's cutoff notation this is the
+product $\operatorname{Even}(N)$ with $N=2M$.
+This group contains \emph{the prime $2$ and all even composites}
+through $2M$; every even integer greater than $2$ is composite.
+Thus it handles composites of the other parity, but is not a
+composite-only class. The products Odd1 and Odd2 are two
+normalizations of the \emph{same} odd denominators, both containing
+odd primes and odd composites, rather than two disjoint classes.
+For example, $\widehat C_8=0$ despite the even composites $4,6,8$,
+and $\widehat C_9=1$ because $9$ is the first odd composite.
 
 The main assertions below are elementary finite identities, with
 proofs independent of numerical checks. We do not claim a new
