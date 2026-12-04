@@ -74,6 +74,26 @@ for M in range(1, 101):
     check(v['U'] == Fraction(math.comb(2*M, M), 2**M),
           'odd1_binomial_closed_form')
 
+for N in range(2, 102):
+    for s in (1, 2, 3):
+        A = math.prod((1-Fraction(1, m**s) for m in range(2, N+1)),
+                      start=Fraction(1))
+        K = math.prod((1-Fraction(1, c**s)
+                       for c in range(2, N+1) if not prime[c]),
+                      start=Fraction(1))
+        euler = math.prod((Fraction(p**s, p**s-1)
+                           for p in range(2, N+1) if prime[p]),
+                          start=Fraction(1))
+        check(K / A == euler, 'finite_euler_composite_cancellation')
+        if s == 1:
+            check(A == Fraction(1, N), 'all_integer_chain_at_one')
+            check(euler == N*K, 'finite_euler_at_one')
+            if N % 2 == 0:
+                v = exact_products(N//2)
+                check(euler == 2 / v['Qp'], 'euler_odd_prime_connection')
+                check(euler == 2*N*v['E']*v['Qc'],
+                      'euler_even_odd_composite_connection')
+
 for t in range(1, 201):
     row = term_parameters(t)
     P, C = row['odd_prime_count'], row['odd_composite_count']
@@ -146,6 +166,8 @@ report = {
     'twin_center_indices_M': [2, 1000],
     'termwise_denominators': [1, 200],
     'reindexed_partial_sum_limits': [1, 100],
+    'finite_euler_cutoffs': [2, 101],
+    'exact_euler_exponents': [1, 2, 3],
     'arithmetic': 'integer and Fraction; complex checks use a tolerance',
 }
 Path(__file__).with_name('verification_results.json').write_text(

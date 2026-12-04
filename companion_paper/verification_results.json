@@ -23,6 +23,11 @@
     "source_217_half": 100,
     "source_218_one": 100,
     "odd1_binomial_closed_form": 100,
+    "finite_euler_composite_cancellation": 300,
+    "all_integer_chain_at_one": 100,
+    "finite_euler_at_one": 100,
+    "euler_odd_prime_connection": 50,
+    "euler_even_odd_composite_connection": 50,
     "termwise_prime_parameters": 200,
     "termwise_count_partition": 200,
     "termwise_binary_harmonic_weight": 200,
@@ -38,7 +43,7 @@
     "binary_complex_power_representation": 16,
     "invalid_cutoff_index_rejected": 4
   },
-  "total_checks": 11005,
+  "total_checks": 11605,
   "independent_sieve_limit": 2001,
   "partition_cutoff_indices_M": [
     1,
@@ -59,6 +64,15 @@
   "reindexed_partial_sum_limits": [
     1,
     100
+  ],
+  "finite_euler_cutoffs": [
+    2,
+    101
+  ],
+  "exact_euler_exponents": [
+    1,
+    2,
+    3
   ],
   "arithmetic": "integer and Fraction; complex checks use a tolerance"
 }

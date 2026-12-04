@@ -650,6 +650,185 @@ by $\pi/3$. Their locations repeat when $q$ increases by two,
 whether or not the integers are prime. This is an angle-class
 description, not an independent primality test.
 
+\section{The Euler product and the multiplication-chain comparison}
+\subsection{Multiplication of factors versus division by prime factors}
+The Euler product for the Riemann zeta function is
+\begin{equation}\label{eq:euler-infinite}
+ \boxed{\zeta(s)=\sum_{m=1}^{\infty}m^{-s}
+       =\prod_{p\text{ prime}}(1-p^{-s})^{-1},\qquad \Re s>1.}
+\end{equation}
+See \cite{dlmf}, equations (25.2.1) and (25.2.11).
+For positive integers $m$, powers mean $m^{-s}=\exp(-s\ln m)$.
+Each reciprocal factor can be viewed as division by $1-p^{-s}$.
+For $\Re s>0$, a single factor expands as
+\begin{equation}\label{eq:euler-geometric}
+ \frac1{1-p^{-s}}=1+p^{-s}+p^{-2s}+\cdots.
+\end{equation}
+Multiplying over distinct primes gives the integer terms once
+each, by unique prime factorization. In the half-plane
+$\Re s>1$, absolute convergence justifies the full expansion.
+
+The author's chain instead multiplies the factors themselves
+over \emph{all integer denominators}, at exponent $s=1$:
+\begin{equation}\label{eq:author-versus-euler}
+ \prod_{m=2}^{N}(1-1/m)=1/N,\qquad
+ \prod_{m=2}^{N}(1-1/m)^{-1}=N.
+\end{equation}
+Thus ``Euler uses division and the chain uses multiplication''
+describes the orientation of the factors. There is a second
+difference: prime denominators versus all integer denominators.
+Both constructions are products in the usual mathematical sense.
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Construction & Factors included & Result or interpretation\\
+\midrule
+Reciprocal chain & $1-1/m$, all $2\le m\le N$ & $1/N$\\
+Inverted chain & $(1-1/m)^{-1}$, all $2\le m\le N$ & $N$\\
+Finite Euler product & $(1-p^{-s})^{-1}$, primes $p\le N$ & $\mathcal E_N(s)$\\
+Infinite Euler product & $(1-p^{-s})^{-1}$, all primes & $\zeta(s)$ for $\Re s>1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Composite-indexed geometric factors must not be inserted as
+additional Euler factors. For example, using both $2$ and $4$
+as indices would produce the denominator $4$ once from the
+$2$-factor and again from the $4$-factor.
+
+\subsection{Finite composite cancellation recovers the Euler product}
+For $N\ge2$ and $\Re s>0$, define
+\begin{align}
+ A_N(s)&=\prod_{m=2}^{N}(1-m^{-s}),\label{eq:all-integer-s-product}\\
+ K_N(s)&=\prod_{\substack{2\le c\le N\\c\text{ composite}}}(1-c^{-s}),
+ \label{eq:all-composite-s-product}\\
+ \mathcal E_N(s)&=\prod_{\substack{p\le N\\p\text{ prime}}}(1-p^{-s})^{-1}.
+ \label{eq:finite-euler}
+\end{align}
+Here $K_N$ includes \emph{both even and odd composites}; it is
+not the odd-only composite product $Q_{\rm c}$ of the paper.
+The factor $2$ is prime and is not included in $K_N$.
+No factors vanish in the stated half-plane.
+
+\begin{proposition}\label{prop:finite-euler-cancellation}
+For the finite products above,
+\begin{equation}\label{eq:finite-euler-cancellation}
+ \boxed{\mathcal E_N(s)=\frac{K_N(s)}{A_N(s)}.}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Partition the integer indices into primes and composites:
+\[
+ A_N(s)=\left(\prod_{p\le N}(1-p^{-s})\right)K_N(s).
+\]
+Divide by the nonzero products and rearrange.
+\end{proof}
+The forward multiplication rows $f(d,b+2)=db$, with $d,b\ge2$,
+identify precisely which composite factors enter $K_N$.
+All repeated representations must again be counted once.
+At $s=1$, telescoping gives the especially simple relation
+\begin{equation}\label{eq:finite-euler-at-one}
+ \boxed{\mathcal E_N(1)=N K_N(1)
+       =N\prod_{\substack{c\le N\\c\text{ composite}}}
+              \left(1-\frac1c\right).}
+\end{equation}
+The telescoping evaluation of $A_N$ is special to $s=1$;
+it cannot be assumed for arbitrary $s$.
+
+For a finite prime cutoff, the geometric expansion of
+$\mathcal E_N(s)$ includes all positive integers whose prime
+factors are at most $N$. It includes arbitrarily large such
+integers, so it is not the finite Dirichlet sum
+$\sum_{m=1}^{N}m^{-s}$. For instance,
+$\mathcal E_2(1)=1+1/2+1/4+\cdots=2$, whereas
+$\mathcal H_2=3/2$.
+
+\subsection{Relation to the paper's even and odd products}
+At the even cutoff $N=2M$, extend the paper's notation by
+\begin{align}
+ E_M(s)&=\prod_{a=1}^{M}(1-(2a)^{-s}),\label{eq:even-s-product}\\
+ Q_{\rm p}(M;s)&=\prod_{p\in\PP_M}(1-p^{-s}),\qquad
+ Q_{\rm c}(M;s)=\prod_{c\in\CP_M}(1-c^{-s}).
+ \label{eq:odd-s-products}
+\end{align}
+They reduce at $s=1$ to $E_M$, $Q_{\rm p}(M)$, and
+$Q_{\rm c}(M)$, respectively. The parity partition and the
+Euler product are related by
+\begin{align}
+ A_{2M}(s)&=E_M(s)Q_{\rm p}(M;s)Q_{\rm c}(M;s),
+ \label{eq:parity-s-partition}\\
+ \mathcal E_{2M}(s)
+ &=\frac1{(1-2^{-s})Q_{\rm p}(M;s)}
+ =\frac{E_M(s)Q_{\rm c}(M;s)}{(1-2^{-s})A_{2M}(s)}.
+ \label{eq:parity-euler-connection}
+\end{align}
+Dividing $E_M(s)$ by $1-2^{-s}$ removes its prime-$2$ factor
+and leaves only even-composite factors. Hence
+$K_{2M}(s)=E_M(s)Q_{\rm c}(M;s)/(1-2^{-s})$.
+At $s=1$, \eqref{eq:parity-euler-connection} becomes
+\begin{equation}\label{eq:parity-euler-one}
+ \boxed{\mathcal E_{2M}(1)=\frac2{Q_{\rm p}(M)}
+                         =4M E_M Q_{\rm c}(M).}
+\end{equation}
+At cutoff $26$, the exact worked values give
+\begin{equation}\label{eq:euler-26-example}
+ \mathcal E_{26}(1)=\frac{676039}{110592}
+ =52 E_{13}Q_{\rm c}(13).
+\end{equation}
+The Euler factor $2=(1-1/2)^{-1}$ is attached to the prime $2$.
+This is distinct from assigning one normalized factor of two
+to every odd denominator in \eqref{eq:local-two}.
+
+\subsection{Removing multiples from an existing series}
+Building a product by division should be distinguished from
+removing terms from a series already formed. For $\Re s>1$,
+\begin{equation}\label{eq:remove-prime-multiples}
+ (1-p^{-s})\zeta(s)
+ =\sum_{\substack{m\ge1\\p\nmid m}}m^{-s}.
+\end{equation}
+Indeed, subtracting $p^{-s}\zeta(s)=\sum_{a\ge1}(pa)^{-s}$
+removes exactly the terms whose indices are multiples of $p$.
+For $p=2$ this yields
+\begin{equation}\label{eq:remove-even-multiples}
+ \boxed{(1-2^{-s})\zeta(s)
+       =\sum_{a=0}^{\infty}(2a+1)^{-s},\qquad \Re s>1,}
+\end{equation}
+in agreement with \cite{dlmf}, equation (25.2.2). The remaining
+odd series includes $1$, odd primes, and odd composites.
+For a finite set of distinct primes, multiplying their factors
+removes indices divisible by any of them, by inclusion-exclusion.
+Dividing an existing zeta series by $1-p^{-s}$ does not
+perform this exclusion; it introduces repeated
+representations instead.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Operation & Effect\\
+\midrule
+Start at $1$; divide by $1-p^{-s}$ & Introduce powers of the prime $p$\\
+Multiply $\zeta(s)$ by $1-p^{-s}$ & Remove multiples of $p$\\
+Cancel composite factors in $K_N/A_N$ & Retain reciprocal prime factors\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Infinite limits and the boundary at one}
+For $\Re s>1$, absolute convergence and unique factorization
+give $\mathcal E_N(s)\to\zeta(s)$ as $N\to\infty$.
+One justification is that every positive integer eventually
+appears in the finite-prime expansions, and their terms are
+dominated in absolute value by the convergent series
+$\sum_{m\ge1}m^{-\Re s}$.
+The finite identity $K_N(s)/A_N(s)=\mathcal E_N(s)$ therefore
+has that same limit in this half-plane.
+
+At $s=1$, every finite prime product is well-defined, but its
+limit is not finite. In fact $\mathcal E_N(1)\ge\mathcal H_N$,
+because its positive geometric expansion includes all integers
+at most $N$. Since $\mathcal H_N\to+\infty$, the finite Euler
+products also diverge. Thus neither the multiplication chain
+nor composite cancellation assigns a finite value to $\zeta(1)$.
+
 \section{Connection to complex powers and logarithmic wrapping}
 Use the pointwise principal convention $\Arg z\in(-\pi,\pi]$,
 $\Log z=\ln|z|+\ii\Arg z$, and $z^v=\exp(v\Log z)$.
@@ -712,14 +891,16 @@ the count and twin-center criteria with that sieve. It also checks
 the angle formulas and the complex-power factor representation
 numerically away from the branch cut. The machine-readable
 \texttt{verification\_results.json} records the actual tested ranges
-and the check total. The supplied run passed $11\,005$ checks:
+and the check total. The supplied run passed $11\,605$ checks:
 partitions and binary exponents for $1\le M\le1000$, twin centers
 for $2\le M\le1000$, and exact product identities for
 $1\le M\le100$, together with the additional checks listed in
 that report. The additional termwise checks cover denominators
 $1$ through $200$ and reindexed finite harmonic sums through
 $L=100$, including exact squared identities for the positive
-$\sqrt2$ factors. Tests support reproducibility; the proofs above
+$\sqrt2$ factors. Finite Euler-product checks cover cutoffs
+$2\le N\le101$ at integer exponents $s=1,2,3$, including
+the parity formulas at $s=1$. Tests support reproducibility; the proofs above
 establish the general finite identities.
 \begin{verbatim}
 python harmonic_bridge.py --cutoff 26 --center 12
@@ -773,6 +954,10 @@ The manuscript makes no claim that AI checking establishes novelty.
 \emph{Reciprocal Maps from Complex Powers and Logarithmic Wrapping},
 companion manuscript, 2026.
 \url{https://github.com/shaimaasultan/Logarithmic_Wrapping}.
+\bibitem{dlmf} National Institute of Standards and Technology,
+\emph{Digital Library of Mathematical Functions}, Section~25.2,
+equations (25.2.1), (25.2.2), and (25.2.11).
+\url{https://dlmf.nist.gov/25.2}. Accessed December~4, 2026.
 \end{thebibliography}
 
 \appendix
