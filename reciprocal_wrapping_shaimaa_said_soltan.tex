@@ -1147,6 +1147,95 @@ $Z(S_m)=-1$ and repeated transformed value $F(S_m)=\ee^\pi$ alone
 cannot distinguish the thresholds. If $n$ is held fixed instead, the
 sum is the same $T(n-2)$ at every threshold.
 
+\section{Modular-angle candidates and composite exclusion}
+\subsection{Relating an odd integer to the root index}
+For an odd positive integer $T$, set $\ell=(T-1)/2$. The modular
+root formula then reads
+\begin{equation}\label{eq:odd-input-angle}
+ \boxed{w_{(T-1)/2}
+ =\exp\!\left(\frac{\ii\pi}{6}
+       \bigl(2(((T-1)/2)\bmod6)+1\bigr)\right)
+ =\exp(\ii\pi T/6).}
+\end{equation}
+Thus this angle depends only on $T\bmod12$. For primes $T>3$,
+the possible residues of $T$ modulo $12$ are $1,5,7,11$, giving
+root-index residues $\ell\bmod6$ equal to $0,2,3,5$, respectively.
+These are classes of the \emph{integer $T$}; they must not be confused
+with the earlier case in which the index $\ell$ itself is prime.
+The literal substitution proposed for the sum gives
+\begin{equation}\label{eq:odd-input-sum}
+ \boxed{f\!\left(T,\frac{T-1}{2}-2\right)
+       =T(\ell-4)=\frac{T(T-9)}2,\qquad T\ge9\text{ odd}.}
+\end{equation}
+The lower bound ensures the sum index $n=\ell-2\ge2$.
+For $T=11$, $\ell=5$ and $f(11,3)=11$; in contrast,
+$f(11,5)=33$. In the threshold enumeration of
+\eqref{eq:threshold-indexed-multiples}, $m=1$ means $n=3$.
+Selecting this index gives $f(T,3)=T$ for every coefficient $T$,
+including composites.
+
+Neither \eqref{eq:odd-input-angle} nor \eqref{eq:odd-input-sum}
+excludes composites. The familiar necessary condition $T=6q\pm1$
+for primes $T>3$ also includes $25,35,49$. In particular, $11$ and
+$35$ have the same residue modulo $12$, so
+$w_5=w_{17}=\exp(-\ii\pi/6)$, although only $11$ is prime.
+The sum identity likewise applies to both inputs.
+
+\subsection{An exact divisor criterion using the threshold sum}
+To test a candidate $T$, use a possible divisor $d$ as the
+\emph{coefficient} of the sum, instead of keeping $T$ as that
+coefficient. At $r=1$, the relevant identity is
+\begin{equation}\label{eq:divisor-sum}
+ H(d,n;-1)=d(n-2).
+\end{equation}
+\begin{proposition}
+For an integer $T\ge2$, $T$ is composite if and only if there
+are integers $d,n$ satisfying
+\begin{equation}\label{eq:composite-witness}
+ \boxed{2\le d\le\lfloor\sqrt T\rfloor,\qquad n\ge4,
+        \qquad T=H(d,n;-1).}
+\end{equation}
+\end{proposition}
+\begin{proof}
+If $T$ is composite, write $T=da$ with integers $2\le d\le a$.
+Then $d\le\sqrt T$ and the choice $n=a+2\ge4$ gives
+$H(d,n;-1)=da=T$. Conversely, such an equality expresses $T$
+as the product of the two integers $d\ge2$ and $n-2\ge2$,
+so $T$ is composite.
+\end{proof}
+Equivalently, a candidate divisor succeeds exactly when
+$T\bmod d=0$, in which case its sum index is $n=T/d+2$.
+For example, $35=H(5,9;-1)=5(9-2)$ and
+$49=H(7,9;-1)=7(9-2)$. For $11$, the only possible divisors
+up to $\lfloor\sqrt{11}\rfloor$ are $2$ and $3$; neither divides
+$11$, so it is prime. After checking $2$ and $3$, trial divisors
+may be restricted to $6q-1$ and $6q+1$, since every prime divisor
+greater than $3$ lies in those classes.
+
+This is an exact reformulation of trial division in the notation
+of the threshold sum. The wrap supplies the common value $z=-1$;
+it does not itself detect divisibility or distinguish primes from
+composites. Testing divisors through $\sqrt T$ is still required.
+The integers below $2$ are neither prime nor composite.
+
+\subsection{Reproducible integer implementation}
+The accompanying Python file \texttt{composite\_exclusion.py}
+implements this criterion using integer remainders and
+\texttt{math.isqrt}; no floating-point angle or logarithm decides
+primality. For a composite input it reports $d$, the cofactor,
+the sum index $n=T/d+2$, and the exact value $H(d,n;-1)=T$.
+For an odd positive input it also reports $\ell=(T-1)/2$,
+$\ell\bmod6$, and $T\bmod12$ to relate the divisor test to
+\eqref{eq:odd-input-angle}. Run, for example,
+\begin{verbatim}
+python composite_exclusion.py 11 25 35 49
+python -m unittest -v test_composite_exclusion.py
+\end{verbatim}
+The independent tests compare every input from $0$ through
+$10\,000$ with a sieve of Eratosthenes and verify each composite
+factor witness. They also check repeated angles, prime squares,
+small inputs, and integer arithmetic beyond floating-point precision.
+
 \section{Examples}
 For $x=5,7,11$, take $y=1/x$ and $v=1/\sqrt y=\sqrt x$.
 Then $v^{2\ii}=\ee^{\ii\ln x}$, and since

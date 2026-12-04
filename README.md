@@ -617,6 +617,50 @@ H\!\left(T,m+2;Z\!\left(e^{(2m+1)\pi}\right)\right)=mT.
 
 Each successive indexed sum increases by $`T`$. Since $`N(S_m)=m+1`$, it also equals $`T(N(S_m)-1)`$. This counts thresholds through the explicit choice $`n=m+2`$: the repeated wrapped value alone cannot recover the threshold index. Holding $`n`$ fixed gives the same $`T(n-2)`$ at every threshold.
 
+## Modular-angle candidates and composite exclusion
+
+For odd positive $`T`$, put $`\ell=(T-1)/2`$. Then
+
+```math
+w_{(T-1)/2}=\exp\!\left[\frac{i\pi}{6}\bigl(2(\ell\bmod6)+1\bigr)\right]
+=e^{i\pi T/6}.
+```
+
+For primes $`T>3`$, the possible residues $`T\bmod12=1,5,7,11`$ correspond to $`\ell\bmod6=0,2,3,5`$. This differs from assuming that the index $`\ell`$ itself is prime. Your exact sum substitution is
+
+```math
+f\!\left(T,\frac{T-1}{2}-2\right)=\frac{T(T-9)}2,
+\qquad T\ge9\text{ odd}.
+```
+
+For $`T=11`$ it gives $`f(11,3)=11`$; $`f(11,5)=33`$. Selecting threshold index $`m=1`$ gives $`n=3`$ and $`f(T,3)=T`$ for every coefficient, including composites. Neither the sum nor the angle class alone excludes composites: 11 and 35 share the angle $`e^{-i\pi/6}`$. The classes $`6q\pm1`$ also include composites such as 25, 35, and 49.
+
+### Exclude composites with a divisor witness
+
+Use a possible divisor $`d`$ as the sum coefficient. For integer $`T\ge2`$,
+
+```math
+T\text{ is composite}
+\iff \exists\,d,n\in\mathbb Z:
+\quad 2\le d\le\lfloor\sqrt T\rfloor,\quad n\ge4,
+\quad T=H(d,n;-1)=d(n-2).
+```
+
+Equivalently, check $`T\bmod d=0`$ and set $`n=T/d+2`$. For example, $`35=H(5,9;-1)`$ and $`49=H(7,9;-1)`$. The number 11 has no divisor from 2 through its integer square root, so it is prime. After checking 2 and 3, restrict trial divisors to $`6q\pm1`$.
+
+This is **trial division expressed through the threshold sum**. The wrapping operation supplies the phase $`z=-1`$; divisibility supplies the composite exclusion. Integers below 2 are neither prime nor composite.
+
+### Python implementation
+
+[composite_exclusion.py](composite_exclusion.py) uses exact integer arithmetic, returns a divisor and the corresponding sum index for composites, and reports the angle residues for odd positive inputs.
+
+```sh
+python composite_exclusion.py 11 25 35 49
+python -m unittest -v test_composite_exclusion.py
+```
+
+The result for 35 includes divisor 5, cofactor 7, sum index 9, and H = 35. [The independent tests](test_composite_exclusion.py) compare inputs 0 through 10,000 with a sieve and verify all composite factor witnesses, repeated-angle examples, and integer boundary cases. Trial division takes up to a number of trial steps proportional to the square root of T; this implementation is intended for mathematical demonstration.
+
 ## Examples
 
 | Input $`S`$ | Exact output $`F(S)`$ | Approximate output |
@@ -646,6 +690,8 @@ For $`y=1/x\gt 0`$, the principal value $`F(y)`$ equals $`x`$ exactly when $`e^{
 | [Paper PDF](reciprocal_wrapping_shaimaa_said_soltan.pdf) | Formatted manuscript with proofs, examples, and references |
 | [LaTeX source](reciprocal_wrapping_shaimaa_said_soltan.tex) | Editable manuscript |
 | [Verification script](verify_formulas.py) | Reproducible checks using the Python standard library |
+| [Composite exclusion](composite_exclusion.py) | Integer divisor test with exact threshold-sum witnesses (Python 3.10+) |
+| [Composite-exclusion tests](test_composite_exclusion.py) | Independent sieve comparison and factor-witness checks |
 | [Verification results](verification_results.json) | Recorded results of 91,913 passing checks |
 
 Run the checks with Python 3:
