@@ -107,9 +107,14 @@
     "combined_scaling_left_threshold_limit": 126,
     "combined_scaling_right_threshold_limit": 126,
     "combined_scaling_unshifted_24": 1,
-    "combined_scaling_class_five_angle_representatives": 1
+    "combined_scaling_class_five_angle_representatives": 1,
+    "fixed_coefficient_geometric_sum": 1000,
+    "varying_index_geometric_sum": 1000,
+    "exact_fixed_coefficient_threshold_sum": 49,
+    "exact_varying_index_threshold_sum": 49,
+    "exact_phase_sum_wrap_threshold_coincidence": 42
   },
-  "total_checks": 89773,
+  "total_checks": 91913,
   "maximum_relative_error": 4.983181607687366e-13,
   "endpoint_convention": "Arg(-1)=pi; Arg in (-pi, pi]"
 }

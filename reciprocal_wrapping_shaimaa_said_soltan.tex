@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[margin=25mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
 \usepackage[expansion=false]{microtype}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Reciprocal Maps from Complex Powers and Logarithmic Wrapping},pdfauthor={shaimaa said soltan}}
@@ -990,6 +990,125 @@ $\ee^{-\pi/6+2\pi}/24=\ee^{11\pi/6}/24$.
 The representative angle and wrap count change together; the
 transformed value does not.
 
+\section{Finite sums at the wrap thresholds}
+An author-provided screenshot suggests another connection: alternating
+powers collapse to elementary sums when their complex base is $-1$.
+The displayed base in that screenshot is
+\begin{equation}\label{eq:source-sum-base}
+ \beta=-\frac12-\frac{\sqrt1}{2}=-1.
+\end{equation}
+The calculator examples keep a coefficient $T=7$ fixed and use the
+constant term $-1$. To express those examples unambiguously, the
+summation index will be $j$, separate from the fixed coefficient $T$.
+The displayed general notation in the source reuses its variable as
+both a parameter and a summation index; these interpretations must
+be distinguished. A choice of $+1$ for the source's $\pm1$ term
+would increase each formula below by $2$.
+
+\begin{figure}[htbp]
+\centering
+\fbox{\begin{minipage}{0.94\linewidth}
+\centering
+\textbf{Mathematical excerpt from the supplied screenshot}
+\[
+ \beta=-\frac12-\frac{\sqrt1}{2},\qquad T=7.
+\]
+\begin{align*}
+ \beta^4-T\beta^3+T\beta^2-1&=14,\\
+ -\beta^5+T\beta^4-T\beta^3+T\beta^2-1&=21,\\
+ \beta^6-T\beta^5+T\beta^4-T\beta^3+T\beta^2-1&=28.
+\end{align*}
+\end{minipage}}
+\caption{Calculator examples transcribed from the author's source
+image. The original photograph is retained in the local source-image
+edition; this mathematical transcription is used in the public edition.}
+\label{fig:sum-source-transcription}
+\end{figure}
+
+\subsection{A fixed coefficient}
+For an integer $n\ge2$, define
+\begin{equation}\label{eq:fixed-source-sum}
+ f(T,n)=(-1)^n\beta^n-1+
+              T\sum_{j=2}^{n-1}(-1)^j\beta^j.
+\end{equation}
+Because $\beta=-1$, the first two terms cancel and each factor
+$(-1)^j\beta^j=1$. Hence
+\begin{equation}\label{eq:fixed-source-result}
+ \boxed{f(T,n)=T(n-2).}
+\end{equation}
+For $T=7$, this gives the five displayed examples
+$f(7,2)=0$, $f(7,3)=7$, $f(7,4)=14$, $f(7,5)=21$, and $f(7,6)=28$.
+
+For a general complex base $z$, let $r=-z$ and define
+\begin{equation}\label{eq:fixed-geometric-sum}
+ H(T,n;z)=(-z)^n-1+T\sum_{j=2}^{n-1}(-z)^j.
+\end{equation}
+The finite geometric-series identity gives
+\begin{equation}\label{eq:fixed-geometric-closed}
+ \boxed{H(T,n;z)=\begin{cases}
+ r^n-1+T\dfrac{r^2-r^n}{1-r},&r\ne1,\\[7pt]
+ T(n-2),&r=1.
+ \end{cases}}
+\end{equation}
+The sum is empty when $n=2$. The second line is also the continuous
+limit of the first as $r\to1$, since the original expression is a
+polynomial in $r$.
+
+\subsection{A varying coefficient equal to the index}
+If the coefficient varies with the index, the corresponding sum is
+\begin{equation}\label{eq:varying-geometric-sum}
+ H_{\mathrm{var}}(n;z)=(-z)^n-1+
+                          \sum_{j=2}^{n-1}j(-z)^j.
+\end{equation}
+For $r\ne1$, differentiating the finite geometric-series identity
+gives
+\[
+ \sum_{j=0}^{n-1}jr^j
+ =\frac{r-nr^n+(n-1)r^{n+1}}{(1-r)^2}.
+\]
+Subtracting the $j=1$ term $r$ yields
+\begin{equation}\label{eq:varying-geometric-closed}
+ \boxed{H_{\mathrm{var}}(n;z)=\begin{cases}
+ r^n-1-r+\dfrac{r-nr^n+(n-1)r^{n+1}}{(1-r)^2},&r\ne1,\\[9pt]
+ \dfrac{n(n-1)}2-1,&r=1.
+ \end{cases}}
+\end{equation}
+At $z=-1$, the terms become the integers from $2$ to $n-1$:
+\begin{equation}\label{eq:varying-threshold-sum}
+ \boxed{H_{\mathrm{var}}(n;-1)=\sum_{j=2}^{n-1}j
+               =\frac{n(n-1)}2-1.}
+\end{equation}
+Thus the fixed-coefficient sum grows linearly with $n$, while the
+index-weighted sum grows quadratically. For $n=2,3,4,5,6$, the latter
+values are $0,2,5,9,14$, respectively. As with
+\eqref{eq:fixed-geometric-closed}, the $r=1$ value is the continuous
+limit of the polynomial sum.
+
+\subsection{Why the sums collapse at a wrap threshold}
+Now use the phase point from \eqref{eq:scaled-input-phase}:
+\begin{equation}\label{eq:sum-scaled-phase}
+ z=Z_\theta(k)=\exp\bigl(\ii(\theta-\ln k)\bigr).
+\end{equation}
+The cancellation condition $r=-z=1$ means $z=-1$. Equivalently,
+\begin{equation}\label{eq:sum-threshold-condition}
+ \theta-\ln k\equiv\pi\pmod{2\pi}
+ \quad\Longleftrightarrow\quad
+ k=\ee^{\theta+(2m+1)\pi},\qquad m\in\Z.
+\end{equation}
+These are exactly the wrap thresholds in
+\eqref{eq:scaled-intervals}. At each such scale,
+\begin{equation}\label{eq:sum-threshold-values}
+ \boxed{H(T,n;Z_\theta(k))=T(n-2),\qquad
+ H_{\mathrm{var}}(n;Z_\theta(k))=\frac{n(n-1)}2-1.}
+\end{equation}
+The phase sum itself is a polynomial in $z$ and is continuous through
+$z=-1$; the discontinuity belongs to the selected logarithm used in
+$G(k;\theta)$, whose threshold value is $\ee^\pi$ under the declared
+convention. For $\theta=0$, the first threshold above $1$ is
+$k=\ee^\pi\approx23.14069263$; the previously examined scale $24$
+lies just beyond it. The coefficient $T$ in the sums and the input
+scale $k$ are independent parameters.
+
 \section{Examples}
 For $x=5,7,11$, take $y=1/x$ and $v=1/\sqrt y=\sqrt x$.
 Then $v^{2\ii}=\ee^{\ii\ln x}$, and since
@@ -1082,7 +1201,8 @@ their recovery of $\ee$, the common $\pi/6$ representation, cubic
 index parity and reciprocal relations, all six residue-class
 representations and their $\pi/3$ steps, as well as
 the combined phase-and-scale formula, its periodicities and
-angle-dependent thresholds, and
+angle-dependent thresholds, fixed-coefficient and index-weighted
+finite sums and their collapse at the same thresholds, and
 thresholds using their exact integer indices. These checks supplement
 the proofs; the interval inequalities establish the endpoint values.
 
@@ -1105,6 +1225,20 @@ checked the derivations and branch conventions, and prepared and ran
 the accompanying numerical verification. The review described here
 is AI-assisted mathematical checking, not external peer review.
 
+\ifdefined\IncludePrivateSource
+\clearpage
+\appendix
+\section{Original author-provided source image}
+The original photograph is reproduced unchanged below. It is included
+only in this local source-image edition. The public edition uses
+the mathematical transcription in Figure~\ref{fig:sum-source-transcription}.
+\begin{center}
+\includegraphics[width=\linewidth]{images/author_sum_original.png}
+\end{center}
+The fixed-coefficient interpretation, the varying-index interpretation,
+and the connection to the logarithmic cut are derived separately in
+the main text.
+\fi
 \clearpage
 \begin{thebibliography}{9}
 \bibitem{nist-def}

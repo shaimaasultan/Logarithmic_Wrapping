@@ -1,0 +1,2 @@
+# Preserve PDFs byte-for-byte, including PDFs without early binary markers.
+*.pdf binary

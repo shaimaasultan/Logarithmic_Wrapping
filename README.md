@@ -553,6 +553,52 @@ This zero-angle comparison is distinct from class index $`\ell=0`$, whose angle 
 
 Using $`-\pi/6`$ instead of $`11\pi/6`$ in class 5 changes the wrap count from 0 to 1 at scale 24, producing the same output. **24 is an example scale; it is not a universal wrap threshold.**
 
+## Finite sums at the wrap thresholds
+
+The author's source image uses the base $`\beta=-1/2-\sqrt1/2=-1`$. Its calculator examples have a fixed coefficient $`T=7`$ and constant term $`-1`$. With a separate summation index $`j`$,
+
+```math
+f(T,n)=(-1)^n\beta^n-1+T\sum_{j=2}^{n-1}(-1)^j\beta^j
+=T(n-2),\qquad n\ge2.
+```
+
+The factors cancel because $`(-1)^j\beta^j=1`$. This gives $`0,7,14,21,28`$ for $`T=7`$ and $`n=2,3,4,5,6`$. The photo's general notation reuses a parameter as a summation index; the fixed coefficient and varying coefficient give different sums. Choosing the source's alternative constant $`+1`$ would increase the results by 2.
+
+For a general complex base $`z`$, put $`r=-z`$. The fixed-coefficient formula is
+
+```math
+H(T,n;z)=r^n-1+T\sum_{j=2}^{n-1}r^j
+=\begin{cases}
+r^n-1+T\dfrac{r^2-r^n}{1-r},&r\ne1,\\[6pt]
+T(n-2),&r=1.
+\end{cases}
+```
+
+If the coefficient varies as $`j`$ instead, then
+
+```math
+H_{\mathrm{var}}(n;z)=r^n-1+\sum_{j=2}^{n-1}jr^j
+=\begin{cases}
+r^n-1-r+\dfrac{r-nr^n+(n-1)r^{n+1}}{(1-r)^2},&r\ne1,\\[8pt]
+\dfrac{n(n-1)}2-1,&r=1.
+\end{cases}
+```
+
+At $`z=-1`$, the varying-index values for $`n=2,3,4,5,6`$ are $`0,2,5,9,14`$. The fixed-coefficient sum grows linearly in $`n`$; the varying-index sum grows quadratically.
+
+Substituting the scaled phase point $`z=Z_\theta(k)`$ makes the cancellation condition exactly the logarithmic wrap condition:
+
+```math
+z=-1\quad\Longleftrightarrow\quad
+\theta-\ln k\equiv\pi\pmod{2\pi}
+\quad\Longleftrightarrow\quad
+k=e^{\theta+(2m+1)\pi},\qquad m\in\mathbb{Z}.
+```
+
+At each threshold the two sums equal $`T(n-2)`$ and $`n(n-1)/2-1`$, respectively. The polynomial sums remain continuous; the jump is in the principal-logarithm transformation. The sum coefficient $`T`$ and input scale $`k`$ are separate parameters.
+
+The public paper contains a typeset mathematical transcription of the source image. The local source-image edition also retains the original photograph, whose account panel is excluded from the public repository.
+
 ## Examples
 
 | Input $`S`$ | Exact output $`F(S)`$ | Approximate output |
@@ -582,7 +628,7 @@ For $`y=1/x\gt 0`$, the principal value $`F(y)`$ equals $`x`$ exactly when $`e^{
 | [Paper PDF](reciprocal_wrapping_shaimaa_said_soltan.pdf) | Formatted manuscript with proofs, examples, and references |
 | [LaTeX source](reciprocal_wrapping_shaimaa_said_soltan.tex) | Editable manuscript |
 | [Verification script](verify_formulas.py) | Reproducible checks using the Python standard library |
-| [Verification results](verification_results.json) | Recorded results of 89,773 passing checks |
+| [Verification results](verification_results.json) | Recorded results of 91,913 passing checks |
 
 Run the checks with Python 3:
 

@@ -371,6 +371,34 @@ check_close(scaled_log(-math.pi/6,math.log(24))[0],
             'combined_scaling_class_five_angle_representatives')
 assert scaled_log(-math.pi/6,math.log(24))[1] == 1
 
+for _ in range(1000):
+    n = rng.randint(2, 35)
+    coefficient = rng.uniform(-10,10)
+    z = cmath.exp(1j*rng.uniform(-math.pi,math.pi))
+    ratio = -z
+    # Evaluate the source expression independently, before combining signs.
+    fixed_direct = (-1)**n*z**n-1+coefficient*sum((-1)**j*z**j for j in range(2,n))
+    fixed_closed = ratio**n-1+coefficient*(ratio**2-ratio**n)/(1-ratio)
+    varying_direct = (-1)**n*z**n-1+sum(j*(-1)**j*z**j for j in range(2,n))
+    varying_closed = ratio**n-1-ratio+(ratio-n*ratio**n+(n-1)*ratio**(n+1))/(1-ratio)**2
+    check_close(fixed_closed, fixed_direct, 'fixed_coefficient_geometric_sum',tol=2e-9)
+    check_close(varying_closed, varying_direct, 'varying_index_geometric_sum',tol=2e-8)
+for n in range(2,51):
+    fixed = (-1)**n*(-1)**n-1+7*sum((-1)**j*(-1)**j for j in range(2,n))
+    varying = (-1)**n*(-1)**n-1+sum(j*(-1)**j*(-1)**j for j in range(2,n))
+    assert fixed == 7*(n-2)
+    assert varying == n*(n-1)//2-1
+    counts['exact_fixed_coefficient_threshold_sum'] = counts.get('exact_fixed_coefficient_threshold_sum',0)+1
+    counts['exact_varying_index_threshold_sum'] = counts.get('exact_varying_index_threshold_sum',0)+1
+for residue in range(6):
+    theta_over_pi = Fraction(2*residue+1,6)
+    for m in range(-3,4):
+        log_scale_over_pi = theta_over_pi+2*m+1
+        phase_over_pi = theta_over_pi-log_scale_over_pi
+        assert phase_over_pi.denominator == 1 and phase_over_pi.numerator%2 == 1
+        # At these exact odd angles the phase point is -1, so ratio=1.
+        counts['exact_phase_sum_wrap_threshold_coincidence'] = counts.get('exact_phase_sum_wrap_threshold_coincidence',0)+1
+
 report = {'status': 'passed', 'seed': 20261202, 'checks': counts,
           'total_checks': sum(counts.values()),
           'maximum_relative_error': max_error,
