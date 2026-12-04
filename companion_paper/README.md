@@ -10,6 +10,8 @@ This companion paper gives a self-contained derivation of finite reciprocal prod
 - [Independent verification](verify_harmonic_bridge.py)
 - [Recorded verification results](verification_results.json)
 
+The paper includes the original GeoGebra screenshots from pages 7 and 8 of the author's *On Harmonic Series* manuscript as supporting examples. Figure 1 shows the normalized product 4096; Figure 2 shows the alternate normalization 4096/13. The screenshots were extracted unchanged from the source PDF; their captions explain the endpoint convention and their correspondence with the proved identities. The two image files are in [figures](figures/) and are required when compiling the LaTeX source.
+
 The finite identities encode classification after composite exclusion. They do not remove the need to classify composites or prove that infinitely many twin primes exist. The source manuscript *On Harmonic Series* is credited in the paper; its original personal contact details are not reproduced.
 
 Python 3.10 or later, standard library only:

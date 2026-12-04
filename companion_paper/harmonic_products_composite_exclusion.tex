@@ -3,7 +3,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[margin=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
-\usepackage{verbatim}
+\usepackage{verbatim,graphicx}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,
  pdftitle={Finite Harmonic Products, Composite Exclusion, and Powers-of-Two Prime-Count Encodings},
  pdfauthor={shaimaa said soltan}}
@@ -234,6 +234,42 @@ The exponent is $M-1=N/2-1=12$. If instead the source uses
 the largest odd denominator $25$ as an endpoint variable,
 the same count is $(25-1)/2=12$. Distinguishing these two
 endpoint conventions resolves the exponent ambiguity.
+
+\clearpage
+\subsection{Supporting GeoGebra examples from the source manuscript}
+Figures~\ref{fig:source-geogebra-odd2} and
+\ref{fig:source-geogebra-odd1} reproduce the two original embedded
+GeoGebra screenshots from pages~7 and~8 of \cite{source}, respectively.
+They provide numerical examples of the exact finite identities proved
+above. The images are reproduced unchanged; their source labels
+\texttt{Prime}, \texttt{Composit}, \texttt{Odd2}, and \texttt{Odd1}
+correspond here to $Q_{\rm p}(13)$, $Q_{\rm c}(13)$, $D_{13}$,
+and $U_{13}$, respectively.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{figures/geogebra_source_page7.png}
+\caption{Original GeoGebra example from page~7 of \cite{source}.
+At cutoff $26$, the eight odd-prime factors and four odd-composite
+factors, multiplied by \texttt{Odd2}, give
+$D_{13}Q_{\rm p}(13)Q_{\rm c}(13)=4096=2^{12}$.
+This supports the worked example in \eqref{eq:example-combined};
+the general identity is proved in Theorem~\ref{thm:normalized}.}
+\label{fig:source-geogebra-odd2}
+\end{figure}
+\clearpage
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth,height=.74\textheight,keepaspectratio]
+ {figures/geogebra_source_page8.png}
+\caption{Original GeoGebra example from page~8 of \cite{source}.
+The same prime and composite factors, now multiplied by
+\texttt{Odd1}, give $U_{13}Q_{\rm p}(13)Q_{\rm c}(13)=4096/13$.
+The screenshot's endpoint $25$ is the largest odd denominator;
+its exponent $25/2-1/2=12$ and denominator $25/2+1/2=13$
+agree with $M=13$ and the fixed cutoff $N=26$.}
+\label{fig:source-geogebra-odd1}
+\end{figure}
+\clearpage
 
 \section{Powers-of-two prime-count encoding}
 \begin{definition}
