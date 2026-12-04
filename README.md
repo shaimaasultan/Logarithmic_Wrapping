@@ -809,6 +809,12 @@ pdflatex -interaction=nonstopmode -halt-on-error reciprocal_wrapping_shaimaa_sai
 
 The verification checks compare the formulas with direct complex evaluation, multiplicative periodicity, coefficient identities, reciprocal recovery, and exact threshold indices. They also check all three normalized bases, the raw intermediate $`-1-i`$, modular-angle root cycles for degrees 1 through 40, and successive roots and principal-root selection for $`1\le n\le12`$ and $`1\le r\le8`$. Additional checks cover integer-numerator parity, repetition modulo 12, and all primes below 1,000, including the exception 2. Floating-point evaluation close to a threshold can select the wrong side of the jump; the exact endpoints follow from the stated argument convention and the proofs.
 
+## Companion paper: harmonic products and composite exclusion
+
+[Finite Harmonic Products, Composite Exclusion, and Powers-of-Two Prime-Count Encodings](companion_paper/harmonic_products_composite_exclusion.pdf) develops the harmonic-product connection in a separate, self-contained paper. It includes proofs, explicit endpoints, distinct-composite counting through the sum, binary prime-count and twin-center ratios, complex-power connections, the cutoff-26 example, and a code appendix. **Author: shaimaa said soltan; written and reviewed by GPT (OpenAI), with an explicit contribution statement.**
+
+[Source, implementation, and verification](companion_paper/README.md) accompany the paper. All 9,005 recorded checks passed. These identities encode prime classification after composite exclusion and do not independently resolve that classification or the infinitude of twin primes.
+
 ## Mathematical background and credits
 
 The results are elementary consequences of standard complex logarithms and powers, presented as a unified account of this construction. References include the NIST Digital Library of Mathematical Functions: [definitions](https://dlmf.nist.gov/4.2), [special values](https://dlmf.nist.gov/4.4), and [identities](https://dlmf.nist.gov/4.8).

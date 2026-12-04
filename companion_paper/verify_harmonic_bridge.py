@@ -1,0 +1,111 @@
+"""Independent reproducibility checks for the companion paper."""
+
+import cmath
+import json
+import math
+from fractions import Fraction
+from pathlib import Path
+from harmonic_bridge import (binary_exponent, exact_products, f,
+                             partition, twin_center)
+
+counts = {}
+
+
+def check(condition, label):
+    if not condition:
+        raise AssertionError(label)
+    counts[label] = counts.get(label, 0) + 1
+
+
+def close(actual, expected, label):
+    check(abs(actual-expected) <= 2e-11 * max(1, abs(expected)), label)
+
+
+# An independent Eratosthenes sieve, not multiplication-row membership.
+limit = 2001
+prime = bytearray([1]) * (limit + 1)
+prime[:2] = bytes([0, 0])
+for p in range(2, math.isqrt(limit) + 1):
+    if prime[p]:
+        for multiple in range(p*p, limit+1, p):
+            prime[multiple] = 0
+
+for M in range(1, 1001):
+    primes, composites = partition(M)
+    expected = {t for t in range(3, 2*M, 2) if prime[t]}
+    check(primes == expected, 'prime_sets_against_sieve')
+    check(composites == set(range(3, 2*M, 2)) - expected,
+          'distinct_composite_sets_against_sieve')
+    check(len(primes) + len(composites) == M-1, 'count_partition')
+    check(binary_exponent(M) == len(expected), 'binary_exponents')
+    if M >= 2:
+        step = binary_exponent(M) - binary_exponent(M-1)
+        check(step == int(bool(prime[2*M-1])), 'single_prime_increment')
+        result = twin_center(M)
+        expected_count = int(bool(prime[2*M-1])) + int(bool(prime[2*M+1]))
+        check(result['binary_ratio'] == 2**expected_count,
+              'twin_ratio_against_sieve')
+        check(result['both_prime'] == (expected_count == 2),
+              'twin_classification_against_sieve')
+
+for M in range(1, 101):
+    v = exact_products(M)
+    primes, composites = partition(M)
+    O = v['Qp'] * v['Qc']
+    check(v['E'] * O == Fraction(1, 2*M), 'reciprocal_product')
+    check(v['D'] * O == 2**(M-1), 'normalized_odd2_product')
+    check(v['U'] * O == Fraction(2**(M-1), M), 'normalized_odd1_product')
+    check(v['D'] == M * v['U'], 'odd2_to_odd1_ratio')
+    check(v['U'] == 2**M * v['E'], 'normalized_even_product')
+    Dp = math.prod((Fraction(2*p, p-1) for p in primes), start=Fraction(1))
+    Dc = math.prod((Fraction(2*c, c-1) for c in composites), start=Fraction(1))
+    check(Dp * v['Qp'] == 2**len(primes), 'prime_normalized_product')
+    check(Dc * v['Qc'] == 2**len(composites), 'composite_normalized_product')
+    check(Dp * Dc == v['D'], 'split_normalization')
+
+v = exact_products(13)
+for key, expected in {'Qp': Fraction(221184, 676039),
+                      'Qc': Fraction(512, 675),
+                      'D': Fraction(16900975, 1024),
+                      'U': Fraction(16900975, 13312)}.items():
+    check(v[key] == expected, 'cutoff_26_source_values')
+check(partition(50)[1].__contains__(45), 'duplicate_product_45_present')
+
+for d in range(2, 30):
+    for b in range(2, 30):
+        check(f(d, b+2) == d*b, 'sum_factor_witness')
+for q in range(1, 101):
+    for sign in (-1, 1):
+        close(cmath.exp(1j*math.pi*(6*q+sign)/6),
+              (-1)**q * cmath.exp(sign*1j*math.pi/6),
+              'relative_angle_classes')
+for m in range(2, 201):
+    s = Fraction(m-1, m)
+    phase = cmath.exp(-1j*math.log(float(s)))
+    close(cmath.exp(-1j*cmath.log(phase)), Fraction(m, m-1),
+          'individual_reciprocal_complex_power')
+u = cmath.exp(1j*math.pi/6)
+for exponent in range(16):
+    close(cmath.exp((-6j*exponent*math.log(2)/math.pi)*cmath.log(u)),
+          2**exponent, 'binary_complex_power_representation')
+
+for bad in (0, -1, 1.5, True):
+    try:
+        partition(bad)
+    except ValueError:
+        check(True, 'invalid_cutoff_index_rejected')
+    else:
+        raise AssertionError(('invalid argument accepted', bad))
+
+report = {
+    'status': 'passed', 'checks': counts,
+    'total_checks': sum(counts.values()),
+    'independent_sieve_limit': limit,
+    'partition_cutoff_indices_M': [1, 1000],
+    'exact_product_indices_M': [1, 100],
+    'twin_center_indices_M': [2, 1000],
+    'arithmetic': 'integer and Fraction; complex checks use a tolerance',
+}
+Path(__file__).with_name('verification_results.json').write_text(
+    json.dumps(report, indent=2) + '\n', encoding='utf-8')
+print(json.dumps(report, indent=2))
