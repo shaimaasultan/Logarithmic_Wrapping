@@ -24,6 +24,8 @@ Sections 2.1–2.2 define inclusive termwise counts, tabulate the first nine den
 
 Beside the termwise image, a boxed identity also displays H_L = (1/2) times the sum of 2^(P_N+C_N) / (2^(r_N-1) N), with r_N = floor((N-1)/2) = P_N+C_N. The separate count R_N = r_N+1 includes the integer 1, giving P_N+C_N+1 = R_N. The inner summands are exactly 2/N.
 
+The same explanation now shows that the multiplication chain begins with (1-1/2) = 1/2. In the inclusive count convention, 1/N = (1/2) [2^(P_N+C_N+1) / (2^(R_N-1) N)]: the numerator exponent exceeds the denominator exponent by one, while the +1 in P_N+C_N+1 = R_N counts the integer 1. The original chain formula applies for N >= 2; the normalized count identity also covers N = 1.
+
 Sections 4.1–4.3 give the general multiplication formulas for the odd-prime factors, distinct odd-composite factors, Odd1, and Odd2. They derive the source's equations (2.1.6.1)–(2.1.6.2), the count P + C + 1 = N/2, and the powers-of-two identities (2.1.7)–(2.1.8), with explicit cutoff and list indices.
 
 The finite identities encode classification after composite exclusion. They do not remove the need to classify composites or prove that infinitely many twin primes exist. The source manuscript *On Harmonic Series* is credited in the paper; its original personal contact details are not reproduced.

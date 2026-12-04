@@ -221,6 +221,29 @@ describe the equality through those partial sums, but extracting
 $\sin45^\circ$ does not produce a finite sum, alter convergence,
 or establish a zeta functional equation.
 
+\subsection{The multiplication-chain convention and the extra one}
+The factor $1/2$ also appears directly in the original product:
+\begin{equation}\label{eq:chain-initial-half}
+ \frac1N=\left(1-\frac12\right)
+ \prod_{x=3}^{N}\left(1-\frac1x\right)
+ =\frac12\prod_{x=3}^{N}\left(1-\frac1x\right),\qquad N\ge2.
+\end{equation}
+Using the count that includes $1$, the intended exponent balance is
+\begin{equation}\label{eq:chain-count-exponent-balance}
+ \boxed{\frac1N=\frac12
+ \left(\frac{2^{\widehat P_N+\widehat C_N+1}}
+ {2^{R_N-1}\,N}\right),\qquad
+ R_N=\widehat P_N+\widehat C_N+1.}
+\end{equation}
+This normalized identity holds also for $N=1$. The numerator
+exponent exceeds the denominator exponent by exactly one:
+$(\widehat P_N+\widehat C_N+1)-(R_N-1)=1$.
+Thus the inner expression is $2/N$. The multiplication chain
+supplies its first factor $1/2$; the extra one in the count
+identity records the integer $1$, which is neither prime nor
+composite. This convention is consistent with $r_N=R_N-1$;
+it changes neither the counts nor any harmonic term.
+
 \begin{figure}[htbp]
 \centering
 \begin{minipage}{\linewidth}
