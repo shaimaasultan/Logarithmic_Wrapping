@@ -617,6 +617,25 @@ H\!\left(T,m+2;Z\!\left(e^{(2m+1)\pi}\right)\right)=mT.
 
 Each successive indexed sum increases by $`T`$. Since $`N(S_m)=m+1`$, it also equals $`T(N(S_m)-1)`$. This counts thresholds through the explicit choice $`n=m+2`$: the repeated wrapped value alone cannot recover the threshold index. Holding $`n`$ fixed gives the same $`T(n-2)`$ at every threshold.
 
+### Constant gaps independent of n
+
+Because $`f(T,n)=T(n-2)`$ is linear in n, for integers $`n\ge2`$ and $`h\ge0`$,
+
+```math
+f(T,n+h)-f(T,n)=hT.
+```
+
+In particular,
+
+```math
+f(T,n)-f(T,n+2)=-2T,\qquad
+f(T,n+2)-f(T,n)=2T.
+```
+
+The gap is independent of the starting index n. For nonzero T, dividing the forward gap by T gives 2. These identities also hold for $`H(T,n;Z(S_m))`$ at every wrap threshold, where $`Z(S_m)=-1`$.
+
+For T = 1, the outputs are $`f(1,n)=n-2`$ and $`f(1,n+2)=n`$. They form a twin-prime pair exactly when both endpoints are prime: n = 13 gives (11, 13), while n = 15 gives (13, 15). The gap supplies the spacing; both endpoints still require composite exclusion. For positive integer $`T\ge2`$ and $`n\ge4`$, both outputs are composite and the output gap is 2T.
+
 ## Modular-angle candidates and composite exclusion
 
 For odd positive $`T`$, put $`\ell=(T-1)/2`$. Then
