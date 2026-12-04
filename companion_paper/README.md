@@ -6,6 +6,12 @@ This companion paper gives a self-contained derivation of finite reciprocal prod
 
 **Parity convention:** P counts odd primes; C counts only odd composites, with c > 1, c < 2M, c = 1 modulo 2, and c composite. The termwise counts use the inclusive upper bound c <= t. Even(M) = E_M handles the other parity: the prime 2 and all even composites through 2M. Every even integer greater than 2 is composite. Odd1 and Odd2 normalize the same odd denominators; they are not disjoint integer classes. The integer 1 is neither prime nor composite. Thus the termwise composite count remains zero through denominator 8 and first increases at 9.
 
+| Denominator group | Examples | Treatment |
+|---|---|---|
+| Even integers | 2, 4, 6, 8, ... | Even product E_M |
+| Odd primes | 3, 5, 7, 11, ... | Prime product and count P_M |
+| Odd composites | 9, 15, 21, 25, ... | Composite product and count C_M |
+
 - [Paper PDF](harmonic_products_composite_exclusion.pdf)
 - [Editable LaTeX source](harmonic_products_composite_exclusion.tex)
 - [Exact-arithmetic implementation](harmonic_bridge.py)
