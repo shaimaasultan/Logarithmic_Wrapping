@@ -1236,6 +1236,71 @@ $10\,000$ with a sieve of Eratosthenes and verify each composite
 factor witness. They also check repeated angles, prime squares,
 small inputs, and integer arithmetic beyond floating-point precision.
 
+\section{Powers representing a prescribed positive target}
+The following formulas determine the power corresponding to a given
+target $p>1$, including a prescribed prime. They also hold for composite
+targets and therefore do not replace the divisor criterion above.
+
+\subsection{The reference angle $\pi/6$}
+Use the reference point $u=\cos(\pi/6)+\ii\sin(\pi/6)$ from
+\eqref{eq:common-sixth-point}, whose selected logarithm is
+$\Log u=\ii\pi/6$. Then
+\begin{equation}\label{eq:target-reference-power}
+ \boxed{p=u^{-\ii a_p},\qquad a_p=\frac{6\ln p}{\pi}.}
+\end{equation}
+Indeed, direct evaluation of the complex power gives
+$\exp((-\ii a_p)(\ii\pi/6))=\exp(\ln p)=p$.
+To express this through the original wrapping map, take
+$S_*=\ee^{-\pi/6}$. Its phase is $u$, and hence
+\begin{equation}\label{eq:target-reference-wrap}
+ F(S_*)=u^{-\ii}=\ee^{\pi/6},\qquad
+ \boxed{p=F(S_*)^{\,6\ln p/\pi}.}
+\end{equation}
+The final power here is an ordinary positive-real power. For example,
+$11=u^{-6\ii\ln11/\pi}$ and $35=u^{-6\ii\ln35/\pi}$.
+Both are representations of an already specified target.
+
+\subsection{The general successive-root formula}
+Use the roots in \eqref{eq:successive-trig} (Equation~(41)) with
+positive integers $n,r$, $0\le k<n$, and $0\le j<r$. Write
+\begin{equation}\label{eq:target-root-angle}
+ \theta_{k,j}=\frac{\pi(2k+1+2nj)}{nr},\qquad
+ w_{k,j}=\cos\theta_{k,j}+\ii\sin\theta_{k,j}.
+\end{equation}
+These ranges give $0<\theta_{k,j}<2\pi$. Define its principal angle by
+\begin{equation}\label{eq:target-principal-angle}
+ \alpha_{k,j}=\begin{cases}
+ \theta_{k,j},&0<\theta_{k,j}\le\pi,\\
+ \theta_{k,j}-2\pi,&\pi<\theta_{k,j}<2\pi.
+ \end{cases}
+\end{equation}
+No such angle is zero, and $\Log w_{k,j}=\ii\alpha_{k,j}$.
+Consequently the required power for any target $p>1$ is
+\begin{equation}\label{eq:target-general-power}
+ \boxed{p=(\cos\theta_{k,j}+\ii\sin\theta_{k,j})^
+                {-\ii\ln p/\alpha_{k,j}}.}
+\end{equation}
+This follows by multiplying the exponent by the selected logarithm:
+$(-\ii\ln p/\alpha_{k,j})(\ii\alpha_{k,j})=\ln p$.
+The principal-angle correction matters when $\theta_{k,j}>\pi$.
+Equivalently, with $S_{k,j}=\ee^{-\theta_{k,j}}$,
+$F(S_{k,j})=\ee^{\alpha_{k,j}}$ and
+$p=F(S_{k,j})^{\ln p/\alpha_{k,j}}$.
+
+For the first root, $k=j=0$, the angle is $\pi/(nr)$ and already
+belongs to the selected interval, including $nr=1$. Thus
+\begin{equation}\label{eq:target-first-root-power}
+ \boxed{p=\left(\cos\frac{\pi}{nr}+\ii\sin\frac{\pi}{nr}\right)^
+                     {-\ii nr\ln p/\pi}.}
+\end{equation}
+Taking $nr=6$ recovers \eqref{eq:target-reference-power}.
+For a negative principal angle, for example $n=3,r=2,k=2,j=1$,
+the displayed angle is $11\pi/6$, its principal angle is $-\pi/6$,
+and \eqref{eq:target-general-power} becomes
+$p=(\cos(11\pi/6)+\ii\sin(11\pi/6))^{6\ii\ln p/\pi}$.
+These identities use $\ln p$ as input; they assign an exponent to a
+known target rather than generate or identify primes.
+
 \section{Examples}
 For $x=5,7,11$, take $y=1/x$ and $v=1/\sqrt y=\sqrt x$.
 Then $v^{2\ii}=\ee^{\ii\ln x}$, and since

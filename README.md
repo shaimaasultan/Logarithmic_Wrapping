@@ -661,6 +661,43 @@ python -m unittest -v test_composite_exclusion.py
 
 The result for 35 includes divisor 5, cofactor 7, sum index 9, and H = 35. [The independent tests](test_composite_exclusion.py) compare inputs 0 through 10,000 with a sieve and verify all composite factor witnesses, repeated-angle examples, and integer boundary cases. Trial division takes up to a number of trial steps proportional to the square root of T; this implementation is intended for mathematical demonstration.
 
+## Powers representing a prescribed target
+
+For a given target $`p>1`$, including a known prime, use $`u=\cos(\pi/6)+i\sin(\pi/6)`$ with principal logarithm $`i\pi/6`$:
+
+```math
+p=u^{-i a_p},\qquad a_p=\frac{6\ln p}{\pi}.
+```
+
+Equivalently, $`F(e^{-\pi/6})=e^{\pi/6}`$ and $`p=F(e^{-\pi/6})^{6\ln p/\pi}`$.
+
+For the general successive roots of Equation (41), let
+
+```math
+\theta_{k,j}=\frac{\pi(2k+1+2nj)}{nr},\qquad
+w_{k,j}=\cos\theta_{k,j}+i\sin\theta_{k,j},
+\quad 0\le k<n,\quad0\le j<r.
+```
+
+With positive integers n and r, these angles lie strictly between 0 and $`2\pi`$. Use the principal angle to choose the exponent:
+
+```math
+\alpha_{k,j}=\begin{cases}
+\theta_{k,j},&0<\theta_{k,j}\le\pi,\\
+\theta_{k,j}-2\pi,&\pi<\theta_{k,j}<2\pi,
+\end{cases}
+\qquad
+p=w_{k,j}^{-i\ln p/\alpha_{k,j}}.
+```
+
+No angle in this family has principal angle zero. At $`S=e^{-\theta_{k,j}}`$, $`F(S)=e^{\alpha_{k,j}}`$ and $`p=F(S)^{\ln p/\alpha_{k,j}}`$. For the first root, k = j = 0, this simplifies to
+
+```math
+p=\left(\cos\frac{\pi}{nr}+i\sin\frac{\pi}{nr}\right)^{-i nr\ln p/\pi}.
+```
+
+Taking nr = 6 recovers the reference-angle formula. For an angle $`11\pi/6`$, the principal angle is $`-\pi/6`$, so the exponent is instead $`6i\ln p/\pi`$. Direct multiplication of each exponent by its selected logarithm gives $`\ln p`$, proving the identities. They represent known targets using ln p and apply to composites as well; the divisor test remains necessary to identify primes.
+
 ## Examples
 
 | Input $`S`$ | Exact output $`F(S)`$ | Approximate output |
