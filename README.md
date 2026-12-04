@@ -599,6 +599,24 @@ At each threshold the two sums equal $`T(n-2)`$ and $`n(n-1)/2-1`$, respectively
 
 The public paper contains a typeset mathematical transcription of the source image. The local source-image edition also retains the original photograph, whose account panel is excluded from the public repository.
 
+### Successive multiples at successive thresholds
+
+For the unshifted phase $`Z(S)=\exp(-i\ln S)`$, enumerate the thresholds by $`S_m=e^{(2m+1)\pi}`$, with $`m=0,1,2,\ldots`$. Each has $`Z(S_m)=-1`$, $`r=1`$, and $`F(S_m)=e^\pi`$. Explicitly choosing the sum index $`n=m+2`$ gives
+
+```math
+H\!\left(T,m+2;Z\!\left(e^{(2m+1)\pi}\right)\right)=mT.
+```
+
+| Threshold index m | Input S_m | Sum index n | Sum for T = 7 |
+|---:|:---:|---:|---:|
+| 0 | $`e^\pi`$ | 2 | 0 |
+| 1 | $`e^{3\pi}`$ | 3 | 7 |
+| 2 | $`e^{5\pi}`$ | 4 | 14 |
+| 3 | $`e^{7\pi}`$ | 5 | 21 |
+| 4 | $`e^{9\pi}`$ | 6 | 28 |
+
+Each successive indexed sum increases by $`T`$. Since $`N(S_m)=m+1`$, it also equals $`T(N(S_m)-1)`$. This counts thresholds through the explicit choice $`n=m+2`$: the repeated wrapped value alone cannot recover the threshold index. Holding $`n`$ fixed gives the same $`T(n-2)`$ at every threshold.
+
 ## Examples
 
 | Input $`S`$ | Exact output $`F(S)`$ | Approximate output |

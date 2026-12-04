@@ -1109,6 +1109,44 @@ $k=\ee^\pi\approx23.14069263$; the previously examined scale $24$
 lies just beyond it. The coefficient $T$ in the sums and the input
 scale $k$ are independent parameters.
 
+\subsection{Successive multiples indexed by successive thresholds}
+For the unshifted phase $Z(S)=\exp(-\ii\ln S)$, enumerate the
+thresholds above $1$ by
+\begin{equation}\label{eq:enumerated-thresholds}
+ S_m=\ee^{(2m+1)\pi},\qquad m=0,1,2,\ldots.
+\end{equation}
+At every such input, $Z(S_m)=-1$, $r=-Z(S_m)=1$, and
+$F(S_m)=\ee^\pi$. To associate one successive multiple of $T$ with
+each successive threshold, explicitly choose the sum index $n=m+2$.
+Then \eqref{eq:sum-threshold-values} gives
+\begin{equation}\label{eq:threshold-indexed-multiples}
+ \boxed{H\!\left(T,m+2;Z\!\left(\ee^{(2m+1)\pi}\right)\right)=mT.}
+\end{equation}
+Consequently the difference between successive indexed sums is $T$.
+For $T=7$, the first values are shown in Table~\ref{tab:threshold-multiples}.
+\begin{table}[htbp]
+\centering
+\caption{Successive multiples assigned to successive wrap thresholds.}
+\label{tab:threshold-multiples}
+\begin{tabular}{cccc}
+\toprule
+Threshold index $m$ & Input $S_m$ & Sum index $n=m+2$ & Sum value \\
+\midrule
+0 & $\ee^\pi$ & 2 & 0 \\
+1 & $\ee^{3\pi}$ & 3 & 7 \\
+2 & $\ee^{5\pi}$ & 4 & 14 \\
+3 & $\ee^{7\pi}$ & 5 & 21 \\
+4 & $\ee^{9\pi}$ & 6 & 28 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The wrap count from \eqref{eq:pieces} at $S_m$ is $N(S_m)=m+1$.
+Thus the same indexed sum equals $T(N(S_m)-1)$.
+This counting rule retains the external index $m$: the repeated phase
+$Z(S_m)=-1$ and repeated transformed value $F(S_m)=\ee^\pi$ alone
+cannot distinguish the thresholds. If $n$ is held fixed instead, the
+sum is the same $T(n-2)$ at every threshold.
+
 \section{Examples}
 For $x=5,7,11$, take $y=1/x$ and $v=1/\sqrt y=\sqrt x$.
 Then $v^{2\ii}=\ee^{\ii\ln x}$, and since
